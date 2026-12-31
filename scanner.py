@@ -700,19 +700,14 @@ def detect_neighbor_in_image(
     }
 
 
-def _window_title_matches_game(title: str) -> bool:
-    t = title.strip().lower()
-    if not t:
-        return False
-    if "hub" in t or "antigravity" in t or "browser" in t or "wiki" in t:
-        return False
-    return t in ("petitplanet", "petit planet") or t.startswith("petitplanet")
-
-
 def get_foreground_window_rect(
     exe_name: str = "PetitPlanet.exe",
 ) -> tuple[int, int, int, int] | None:
+    """Return foreground window rect ONLY if its exact executable basename matches exe_name."""
     if os.name != "nt":
+        return None
+    target_exe = os.path.basename(str(exe_name or "").strip()).lower()
+    if not target_exe:
         return None
     _ensure_dpi_awareness()
     try:
@@ -732,17 +727,10 @@ def get_foreground_window_rect(
                     buf_len = ctypes.wintypes.DWORD(1024)
                     buf = ctypes.create_unicode_buffer(buf_len.value)
                     if kernel32.QueryFullProcessImageNameW(h_proc, 0, buf, ctypes.byref(buf_len)):
-                        if os.path.basename(buf.value).lower() == exe_name.lower():
+                        if os.path.basename(buf.value).lower() == target_exe:
                             matched = True
                 finally:
                     kernel32.CloseHandle(h_proc)
-        if not matched:
-            length = user32.GetWindowTextLengthW(hwnd)
-            if 0 < length < 120:
-                tbuf = ctypes.create_unicode_buffer(length + 1)
-                user32.GetWindowTextW(hwnd, tbuf, length + 1)
-                if _window_title_matches_game(tbuf.value):
-                    matched = True
         if not matched:
             return None
         rect = ctypes.wintypes.RECT()
@@ -758,6 +746,7 @@ def get_foreground_window_rect(
 
 
 def is_process_foreground(exe_name: str = "PetitPlanet.exe") -> bool:
+    """Return True ONLY when the exact executable basename owns the foreground window."""
     return get_foreground_window_rect(exe_name=exe_name) is not None
 
 

@@ -18,12 +18,21 @@ APP_SCRIPT = BASE_DIR / "app.py"
 
 MUTEX_NAME = r"Local\PetitPlanetHub_Watcher_Mutex"
 GAME_EXE_NAME = "PetitPlanet.exe"
+ALLOWED_GAME_EXES = frozenset({"petitplanet.exe"})
 HUB_PORTS = [8799] + list(range(8800, 8820))
 POLL_INTERVAL_SEC = 4.0
 
 ERROR_ALREADY_EXISTS = 183
 TH32CS_SNAPPROCESS = 0x00000002
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 INVALID_HANDLE_VALUE = wintypes.HANDLE(-1).value
+MIN_GAME_WINDOW_WIDTH = 200
+MIN_GAME_WINDOW_HEIGHT = 150
+
+
+def is_allowed_game_executable(exe_name: str) -> bool:
+    """Strictly allow ONLY the exact PetitPlanet.exe basename."""
+    return Path(str(exe_name or "").strip()).name.lower() in ALLOWED_GAME_EXES
 
 
 class PROCESSENTRY32W(ctypes.Structure):
@@ -55,11 +64,22 @@ def _get_kernel32():
     k32.CreateMutexW.restype = wintypes.HANDLE
     k32.GetLastError.argtypes = []
     k32.GetLastError.restype = wintypes.DWORD
+    k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.QueryFullProcessImageNameW.argtypes = [
+        wintypes.HANDLE,
+        wintypes.DWORD,
+        wintypes.LPWSTR,
+        wintypes.PDWORD,
+    ]
+    k32.QueryFullProcessImageNameW.restype = wintypes.BOOL
     return k32
 
 
 def is_game_running(exe_name: str = GAME_EXE_NAME) -> bool:
-    """Check via Win32 CreateToolhelp32Snapshot if the game executable is running."""
+    """Check via Win32 CreateToolhelp32Snapshot if an allowed game executable is running."""
+    if not is_allowed_game_executable(exe_name):
+        return False
     if sys.platform != "win32":
         return False
 
@@ -68,7 +88,7 @@ def is_game_running(exe_name: str = GAME_EXE_NAME) -> bool:
     if snapshot == INVALID_HANDLE_VALUE or not snapshot:
         return False
 
-    target = exe_name.lower()
+    target = Path(str(exe_name).strip()).name.lower()
     entry = PROCESSENTRY32W()
     entry.dwSize = ctypes.sizeof(PROCESSENTRY32W)
 
@@ -83,6 +103,66 @@ def is_game_running(exe_name: str = GAME_EXE_NAME) -> bool:
         return False
     finally:
         kernel32.CloseHandle(snapshot)
+
+
+def has_visible_game_window(exe_name: str = GAME_EXE_NAME) -> bool:
+    """Verify a visible, non-stub top-level window belongs to an exact allowed game executable."""
+    if not is_allowed_game_executable(exe_name):
+        return False
+    if sys.platform != "win32":
+        return False
+
+    target = Path(str(exe_name).strip()).name.lower()
+    user32 = ctypes.windll.user32
+    kernel32 = _get_kernel32()
+    enum_proc_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    user32.EnumWindows.argtypes = [enum_proc_type, wintypes.LPARAM]
+    user32.EnumWindows.restype = wintypes.BOOL
+    user32.IsWindowVisible.argtypes = [wintypes.HWND]
+    user32.IsWindowVisible.restype = wintypes.BOOL
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, wintypes.LPDWORD]
+    user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+    user32.GetWindowRect.argtypes = [wintypes.HWND, wintypes.LPRECT]
+    user32.GetWindowRect.restype = wintypes.BOOL
+
+    found = [False]
+
+    def _cb(hwnd: int, _lparam: int) -> bool:
+        if not user32.IsWindowVisible(hwnd):
+            return True
+        rect = wintypes.RECT()
+        if not user32.GetWindowRect(hwnd, ctypes.byref(rect)):
+            return True
+        if rect.left <= -30000 and rect.right <= -30000:
+            return True
+        width = int(rect.right) - int(rect.left)
+        height = int(rect.bottom) - int(rect.top)
+        if width < MIN_GAME_WINDOW_WIDTH or height < MIN_GAME_WINDOW_HEIGHT:
+            return True
+        pid = wintypes.DWORD(0)
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        if not pid.value:
+            return True
+        h_proc = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid.value)
+        if not h_proc:
+            return True
+        try:
+            buf_len = wintypes.DWORD(1024)
+            buf = ctypes.create_unicode_buffer(buf_len.value)
+            if kernel32.QueryFullProcessImageNameW(h_proc, 0, buf, ctypes.byref(buf_len)):
+                if Path(buf.value).name.lower() == target and target in ALLOWED_GAME_EXES:
+                    found[0] = True
+                    return False
+        finally:
+            kernel32.CloseHandle(h_proc)
+        return True
+
+    try:
+        user32.EnumWindows(enum_proc_type(_cb), 0)
+    except Exception:
+        return False
+    return found[0]
 
 
 def ping_hub_port(port: int, timeout: float = 0.4) -> dict | None:
@@ -211,10 +291,12 @@ def run_watcher() -> int:
 
     try:
         while True:
-            game_running = is_game_running(GAME_EXE_NAME)
+            allowed_exe = is_allowed_game_executable(GAME_EXE_NAME)
+            proc_running = allowed_exe and is_game_running(GAME_EXE_NAME)
+            game_ready = proc_running and has_visible_game_window(GAME_EXE_NAME)
             hub_port = find_running_hub_port()
 
-            if game_running:
+            if game_ready:
                 if hub_port is not None:
                     # Do not auto-relaunch if user manually closes an already running hub
                     launched_for_current_game_session = True
@@ -222,7 +304,7 @@ def run_watcher() -> int:
                     if _launch_hub():
                         launched_for_current_game_session = True
                         we_auto_launched = True
-            else:
+            elif not proc_running:
                 if launched_for_current_game_session:
                     if we_auto_launched and hub_port is not None:
                         _close_auto_launched_hub(hub_port)

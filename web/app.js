@@ -71,7 +71,7 @@
       remote_manifest_url: "",
       data_version: "2026.12.30.1"
     },
-    appVersion: "6.0.1",
+    appVersion: "0.6.2",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -550,16 +550,25 @@
     $("#reset-countdown").textContent = resetCountdown();
 
     const isPill = Boolean(state.data.pill_mode);
+    const isDark = state.data.theme === "dark";
     document.body.classList.toggle("is-pill", isPill);
     document.body.classList.toggle("is-neighbor-card", isPill && Boolean(state.activeNeighbor));
-    document.body.classList.toggle("theme-dark", state.data.theme === "dark");
+    document.body.classList.toggle("theme-dark", isDark);
     $("#btn-auto-watch").classList.toggle("is-on", Boolean(state.data.auto_neighbor_watch));
+
+    const btnTheme = $("#btn-theme-quick");
+    if (btnTheme) {
+      btnTheme.innerHTML = isDark ? SVG_SUN : SVG_MOON;
+      const lbl = isDark ? "Mudar para modo claro" : "Ativar Noite Estrelada";
+      btnTheme.title = lbl;
+      btnTheme.setAttribute("aria-label", lbl);
+    }
 
     const sl = $("#opacity-slider");
     if (document.activeElement !== sl) sl.value = String(state.data.opacity ?? 0.96);
 
     const optDark = $("#opt-dark-theme");
-    if (optDark) optDark.checked = state.data.theme === "dark";
+    if (optDark) optDark.checked = isDark;
     const optSound = $("#opt-sound");
     if (optSound) optSound.checked = state.data.sound_enabled !== false;
     $("#opt-alt-tab").checked = state.data.auto_hide_on_alt_tab !== false;
@@ -813,7 +822,17 @@
       triggerEl.innerHTML = nowGifted ? SVG_CHECK : "";
       triggerPop(triggerEl);
       const row = triggerEl.closest(".item-row");
-      if (row) row.classList.toggle("is-done", nowGifted);
+      if (row) {
+        row.classList.toggle("is-done", nowGifted);
+        if (nowGifted) {
+          const heart = row.querySelector(".nb-heart");
+          if (heart) {
+            heart.classList.remove("is-heartbeat");
+            void heart.offsetWidth;
+            heart.classList.add("is-heartbeat");
+          }
+        }
+      }
     }
     const nbCount = $("#nb-gifted-count");
     if (nbCount) {
@@ -1170,6 +1189,10 @@
         </div>`;
     }
 
+    const moodHtml = p === "night"
+      ? `<div class="period-mood-strip is-night" role="note">${SVG_MOON}<span>Noite tranquila · Bom momento para raros noturnos</span></div>`
+      : `<div class="period-mood-strip is-day" role="note">${SVG_SUN}<span>Dia claro · Bom momento para insetos e rio</span></div>`;
+
     return `
       <div class="view-stage">
         ${doughHtml}
@@ -1190,6 +1213,7 @@
           </div>
           <span class="period-badge">${p === "day" ? SVG_SUN : SVG_MOON} ${periodShiftCountdown()}</span>
         </div>
+        ${moodHtml}
         <div class="section-label">
           <span>Disponíveis agora <span class="mono-num" style="margin-left:4px;opacity:0.75">${list.length}</span></span>
           <button class="sort-pill" id="btn-agora-sort" type="button" title="Trocar ordenação">${sortLabels[state.agoraSort] || "Preço ↓"}</button>
@@ -1477,6 +1501,35 @@
       </div>`;
   }
 
+  let _themeSwitchTimer = null;
+  function applyThemeSwitch(nextTheme) {
+    const target = nextTheme === "dark" ? "dark" : "light";
+    if (state.data.theme === target) return;
+    document.body.classList.add("theme-switching");
+    clearTimeout(_themeSwitchTimer);
+    _themeSwitchTimer = setTimeout(() => {
+      document.body.classList.remove("theme-switching");
+    }, 260);
+    state.data.theme = target;
+    syncChrome();
+    playChime("click");
+    patchState({ theme: target }, false);
+  }
+
+  function applyStagger(container) {
+    if (!container || _prefersReducedMotion()) return;
+    const activeTag = (document.activeElement?.tagName || "").toLowerCase();
+    if (activeTag === "input" || activeTag === "textarea") return;
+    const nodes = container.querySelectorAll(
+      state.activeTab === "omnifolio" ? ".album-card.is-open .tile" : ".item-row"
+    );
+    nodes.forEach((node, idx) => {
+      if (idx > 8) return;
+      node.style.setProperty("--stagger", String(idx));
+      node.classList.add("stagger-in");
+    });
+  }
+
   function renderTab() {
     updateTabIndicator();
     const el = $("#content");
@@ -1484,6 +1537,7 @@
     else if (state.activeTab === "omnifolio") el.innerHTML = renderOmnifolio();
     else if (state.activeTab === "vizinhos") el.innerHTML = renderVizinhos();
     else el.innerHTML = renderDiarias();
+    if (["agora", "omnifolio", "vizinhos"].includes(state.activeTab)) applyStagger(el);
     bindTab();
   }
 
@@ -1855,6 +1909,8 @@
   function bindGlobal() {
     // Hydrate crisp inline SVG chrome icons
     $("#btn-collapse").innerHTML = SVG_COLLAPSE;
+    const btnThemeInit = $("#btn-theme-quick");
+    if (btnThemeInit) btnThemeInit.innerHTML = state.data.theme === "dark" ? SVG_SUN : SVG_MOON;
     $("#btn-settings").innerHTML = SVG_GEAR;
     $("#btn-close").innerHTML = SVG_CLOSE;
     $("#btn-nb-close").innerHTML = SVG_CLOSE_SM;
@@ -1915,8 +1971,15 @@
     $("#btn-guide-close").addEventListener("click", () => { $("#guide-modal").hidden = true; });
     $("#guide-modal").addEventListener("click", (e) => { if (e.target.id === "guide-modal") $("#guide-modal").hidden = true; });
 
+    const btnThemeQuick = $("#btn-theme-quick");
+    if (btnThemeQuick) {
+      btnThemeQuick.addEventListener("click", () => {
+        applyThemeSwitch(state.data.theme === "dark" ? "light" : "dark");
+      });
+    }
+
     const optDark = $("#opt-dark-theme");
-    if (optDark) optDark.addEventListener("change", (e) => patchState({ theme: e.target.checked ? "dark" : "light" }, false));
+    if (optDark) optDark.addEventListener("change", (e) => applyThemeSwitch(e.target.checked ? "dark" : "light"));
     const optSound = $("#opt-sound");
     if (optSound) optSound.addEventListener("change", (e) => {
       patchState({ sound_enabled: e.target.checked }, false).then(() => { if (e.target.checked) playChime("click"); });
@@ -2053,7 +2116,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "6.0.1";
+      state.appVersion = boot.app_version || "0.6.2";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

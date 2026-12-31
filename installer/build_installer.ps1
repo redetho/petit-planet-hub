@@ -33,8 +33,8 @@ if ($LASTEXITCODE -ne 0 -or -not (Test-Path $ExeOut)) {
 $ExeSize = (Get-Item $ExeOut).Length
 Write-Host "[OK] $ExeOut ($ExeSize bytes)"
 
-Write-Host "[2/2] Gerando PetitPlanetHub-v6.0.0-Portatil.zip..."
-$ZipOut = Join-Path $Dist 'PetitPlanetHub-v6.0.0-Portatil.zip'
+Write-Host "[2/2] Gerando PetitPlanetHub-v0.6.2-Portatil.zip..."
+$ZipOut = Join-Path $Dist 'PetitPlanetHub-v0.6.2-Portatil.zip'
 if (Test-Path $ZipOut) { Remove-Item -Force $ZipOut }
 
 $StageRoot = Join-Path $env:TEMP ('pph_zip_stage_' + [Guid]::NewGuid().ToString('N'))

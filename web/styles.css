@@ -826,7 +826,7 @@ body.is-pill.is-neighbor-card .pill-neighbor-card { display: flex !important; }
   text-align: center;
   transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-micro), opacity 180ms var(--ease-micro);
 }
-.tile:hover { transform: translateY(-2px); }
+.tile:hover { transform: translateY(-1px); }
 .tile:active { transform: scale(0.97); }
 .tile.is-common { border-color: var(--r-common-border); }
 .tile.is-rare { border-color: var(--r-rare-border); }
@@ -1599,9 +1599,9 @@ kbd {
   border: 1px solid var(--line);
   flex-shrink: 0;
   cursor: pointer;
-  transition: transform 120ms var(--ease-micro), background 140ms ease;
+  transition: transform 140ms var(--ease-out), background 140ms var(--ease-micro), border-color 140ms var(--ease-micro);
 }
-.hunt-chip:hover { background: var(--hover); }
+.hunt-chip:hover { background: var(--hover); border-color: var(--line-strong); transform: translateY(-1px); }
 .hunt-chip:active { transform: scale(0.96); }
 .hunt-chip img {
   width: 22px;
@@ -1731,95 +1731,599 @@ kbd {
    All text tokens verified WCAG AA >= 4.5:1
    ========================================================================= */
 body.theme-dark {
+  color-scheme: dark;
+
   --bg: #151923;
   --surface: #1D2331;
   --surface-soft: #22293A;
-  --hover: #272F43;
-  --line: #2F384D;
-  --line-strong: #3E4A65;
+  --hover: #293247;
+  --line: #303A50;
+  --line-strong: #43506B;
   --ink: #F2EEE6;
-  --ink-soft: #D6D0C5;
-  --muted: #A9B2C6;
-  --subtle: #8C96AC;
+  --ink-soft: #DDD7CB;
+  --muted: #B0B9CD;
+  --subtle: #949EB4;
 
-  --sage: #69C489;
-  --sage-soft: rgba(105, 196, 137, 0.16);
-  --sage-border: rgba(105, 196, 137, 0.36);
-  --terra: #F08A73;
-  --terra-soft: rgba(240, 138, 115, 0.16);
-  --terra-border: rgba(240, 138, 115, 0.38);
+  --sage: #6ED091;
+  --sage-soft: rgba(110, 208, 145, 0.16);
+  --sage-border: rgba(110, 208, 145, 0.38);
+  --terra: #F4957F;
+  --terra-soft: rgba(244, 149, 127, 0.16);
+  --terra-border: rgba(244, 149, 127, 0.40);
 
-  --r-common: #C1C7D4;
-  --r-common-bg: rgba(193, 199, 212, 0.12);
-  --r-common-border: rgba(193, 199, 212, 0.28);
-  --r-rare: #C5A8FA;
+  --r-common: #C7CEDB;
+  --r-common-bg: rgba(199, 206, 219, 0.12);
+  --r-common-border: rgba(199, 206, 219, 0.30);
+  --r-rare: #CBB0FB;
   --r-rare-bg: rgba(168, 128, 245, 0.18);
-  --r-rare-border: rgba(197, 168, 250, 0.38);
-  --r-legend: #F4C653;
-  --r-legend-bg: rgba(244, 198, 83, 0.16);
-  --r-legend-border: rgba(244, 198, 83, 0.40);
+  --r-rare-border: rgba(203, 176, 251, 0.40);
+  --r-legend: #F6CB5B;
+  --r-legend-bg: rgba(246, 203, 91, 0.16);
+  --r-legend-border: rgba(246, 203, 91, 0.42);
 
-  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.26);
-  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.50);
 }
 
-body.theme-dark .urgency-chip.is-night {
-  background: rgba(130, 158, 245, 0.18);
-  color: #C3D4FF;
-  border-color: rgba(130, 158, 245, 0.34);
+/* Native inputs, selects & dropdown options in dark mode */
+body.theme-dark select,
+body.theme-dark input,
+body.theme-dark .input,
+body.theme-dark .select {
+  color-scheme: dark;
+  background-color: #1A202E;
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
-body.theme-dark .urgency-chip.is-day {
-  background: rgba(244, 198, 83, 0.18);
-  color: #F7D47A;
-  border-color: rgba(244, 198, 83, 0.34);
+body.theme-dark .input::placeholder,
+body.theme-dark input::placeholder {
+  color: var(--subtle);
+  opacity: 1;
 }
-body.theme-dark .detail-hero.biome-ocean {
-  background: linear-gradient(175deg, #163047 0%, #1B3B54 58%, #1D2331 100%);
+body.theme-dark .input:focus,
+body.theme-dark .select:focus {
+  border-color: var(--sage);
 }
-body.theme-dark .detail-hero.biome-river {
-  background: linear-gradient(175deg, #153438 0%, #1B4146 58%, #1D2331 100%);
+body.theme-dark select option {
+  background-color: #1D2331;
+  color: #F2EEE6;
 }
-body.theme-dark .detail-hero.biome-shore {
-  background: linear-gradient(175deg, #332E24 0%, #1E3440 58%, #1D2331 100%);
+body.theme-dark .opacity-slider {
+  accent-color: #F2EEE6;
+  color-scheme: dark;
 }
-body.theme-dark .detail-hero.biome-forest {
-  background: linear-gradient(175deg, #1D3124 0%, #243C2B 58%, #1D2331 100%);
+body.theme-dark .search-wrap .search-icon {
+  color: var(--muted);
 }
-body.theme-dark .detail-hero.biome-snow {
-  background: linear-gradient(175deg, #1F2A42 0%, #273552 58%, #1D2331 100%);
+body.theme-dark .search-clear:hover {
+  background: var(--hover);
+  color: var(--ink);
 }
-body.theme-dark .detail-hero.biome-sky {
-  background: linear-gradient(175deg, #1F2D4A 0%, #283A5E 58%, #1D2331 100%);
+
+/* Chrome, pills, banners, tabs, footer & keys in dark mode */
+body.theme-dark .ghost-pill {
+  background: var(--surface);
+  border-color: var(--line-strong);
 }
-body.theme-dark .detail-hero.biome-neighbor {
-  background: linear-gradient(175deg, #362C1E 0%, #2A241C 60%, #1D2331 100%);
+body.theme-dark .topbar {
+  background: #1A202E;
+  border-bottom-color: var(--line);
 }
-body.theme-dark .detail-photo-frame {
-  background: #232A3B;
+body.theme-dark .app-logo {
+  border-color: var(--line-strong);
 }
-body.theme-dark .photo-frame img,
-body.theme-dark .tile-img-wrap img {
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+body.theme-dark .tabs {
+  background: #1A202E;
+  border-bottom-color: var(--line);
+}
+body.theme-dark .tab {
+  color: var(--muted);
+}
+body.theme-dark .tab:hover {
+  color: var(--ink);
+}
+body.theme-dark .tab.is-active {
+  color: var(--ink);
+}
+body.theme-dark .tab-indicator::after {
+  background: var(--r-legend);
+}
+body.theme-dark .statusbar {
+  background: #1A202E;
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+body.theme-dark .footer-hints,
+body.theme-dark .reset-line {
+  color: var(--muted);
+}
+body.theme-dark .period-badge {
+  color: var(--ink-soft);
+}
+body.theme-dark kbd,
+body.theme-dark .pill-kbd {
+  background: #232B3D;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .pill-kbd:hover {
+  background: #2C364D;
+  color: var(--ink);
+}
+body.theme-dark .alert-chip {
+  background: var(--terra-soft);
+  border-color: var(--terra-border);
+  color: #FFB4A2;
+}
+body.theme-dark .pill-extra {
+  background: rgba(246, 203, 91, 0.20);
+  border-color: rgba(246, 203, 91, 0.44);
+  color: #FCE08B;
+}
+body.theme-dark .pill-extra.is-timer {
+  background: rgba(110, 208, 145, 0.20);
+  border-color: rgba(110, 208, 145, 0.42);
+  color: #96E3B1;
+}
+body.theme-dark .pill-extra.is-alert {
+  background: rgba(244, 149, 127, 0.22);
+  border-color: rgba(244, 149, 127, 0.46);
+  color: #FFB8A7;
+}
+body.theme-dark .pill-neighbor-card {
+  background: linear-gradient(155deg, #27221B 0%, #1D2331 58%, #2E271A 100%);
+  border-color: rgba(246, 203, 91, 0.34);
+}
+body.theme-dark .neighbor-banner {
+  background: linear-gradient(120deg, #27221B 0%, #1D2331 60%, #302819 100%);
+  border-bottom-color: rgba(246, 203, 91, 0.36);
+}
+body.theme-dark .pn-foot {
+  border-top-color: var(--line);
+}
+body.theme-dark .pn-avoid {
+  color: #FFB4A2;
+}
+body.theme-dark .pn-avoid.is-liked {
+  color: #8FE0AB;
+}
+
+/* Surfaces, albums, rows, tiles & cards in dark mode */
+body.theme-dark .omni-progress,
+body.theme-dark .album-card,
+body.theme-dark .album-head,
+body.theme-dark .info-card,
+body.theme-dark .tip-box,
+body.theme-dark .hunt-strip,
+body.theme-dark .card-section {
+  background: var(--surface);
+  border-color: var(--line);
+}
+body.theme-dark .album-head:hover {
+  background: var(--surface-soft);
+}
+body.theme-dark .album-body {
+  background: #171C27;
+  border-top-color: var(--line);
+}
+body.theme-dark .item-row {
+  border-bottom-color: var(--line);
+}
+body.theme-dark .item-row:hover {
+  background: var(--hover);
+}
+body.theme-dark .item-row.is-done {
+  opacity: 0.68;
+}
+body.theme-dark .item-row.is-done .item-title {
+  text-decoration-color: var(--subtle);
+}
+body.theme-dark .tile {
+  background: #1E2534;
+}
+body.theme-dark .tile:hover {
+  background: #232B3D;
+}
+body.theme-dark .tile:not(.is-caught) .tile-img-wrap {
+  opacity: 0.88;
+  filter: saturate(0.75) brightness(1.06);
+}
+body.theme-dark .tile:not(.is-caught) .tile-name {
+  color: var(--muted);
+}
+body.theme-dark .tile-check {
+  background: rgba(21, 25, 35, 0.86);
+  border-color: rgba(176, 185, 205, 0.44);
+}
+body.theme-dark .tile-check:hover {
+  border-color: var(--ink);
+}
+body.theme-dark .check-btn {
+  background: #191F2C;
+  border-color: #526182;
+}
+body.theme-dark .check-btn:hover {
+  border-color: var(--ink);
+}
+body.theme-dark .npc-badge {
+  background: #242C3E;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .tip-box {
+  color: var(--ink-soft);
+}
+body.theme-dark .tip-box.is-avoid {
+  background: rgba(244, 149, 127, 0.14);
+  border-color: rgba(244, 149, 127, 0.38);
+  color: #FFC0B1;
+}
+body.theme-dark .toolbar {
+  background: var(--surface);
+  border-bottom-color: var(--line);
+}
+body.theme-dark .chip-bar {
+  background: var(--surface);
+  border-bottom-color: var(--line);
+}
+body.theme-dark .chip-bar.is-compact {
+  background: var(--surface-soft);
+}
+body.theme-dark .progress-track {
+  background: #141821;
+  border-color: var(--line);
+}
+body.theme-dark .progress-track.is-mini {
+  background: #283145;
+  border: none;
+}
+
+/* Buttons, switches, chips, tags & step controls in dark mode */
+body.theme-dark .switch {
+  background: #43506B;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+body.theme-dark .switch:checked {
+  background: #2B7A4A;
+}
+body.theme-dark .btn-outline {
+  background: #232B3D;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+body.theme-dark .btn-outline:hover {
+  background: #2C364D;
+  border-color: #566586;
 }
 body.theme-dark .btn-solid {
   background: #F2EEE6;
   border-color: #F2EEE6;
   color: #151923;
 }
+body.theme-dark .btn-solid:hover {
+  opacity: 0.92;
+}
 body.theme-dark .btn-solid.is-sage {
-  background: #3A9A5E;
-  border-color: #3A9A5E;
+  background: #2B7A4A;
+  border-color: #2B7A4A;
   color: #FFFFFF;
+}
+body.theme-dark .filter-chip {
+  background: #1C2230;
+  border-color: var(--line);
+  color: var(--muted);
+}
+body.theme-dark .filter-chip:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 body.theme-dark .filter-chip.is-active {
   background: #F2EEE6;
   border-color: #F2EEE6;
   color: #151923;
 }
+/* High specificity override so rarity active chips keep crisp dark ink on pastel/gold fills */
+body.theme-dark .filter-chip.is-xs.is-rarity-common.is-active {
+  background: var(--r-common);
+  border-color: var(--r-common);
+  color: #151923;
+}
+body.theme-dark .filter-chip.is-xs.is-rarity-rare.is-active {
+  background: var(--r-rare);
+  border-color: var(--r-rare);
+  color: #151923;
+}
+body.theme-dark .filter-chip.is-xs.is-rarity-legendary.is-active {
+  background: var(--r-legend);
+  border-color: var(--r-legend);
+  color: #151923;
+}
+body.theme-dark .sort-pill,
+body.theme-dark .det-step-btn,
+body.theme-dark .detail-pin-btn {
+  background: #232B3D;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .sort-pill:hover,
+body.theme-dark .det-step-btn:hover,
+body.theme-dark .detail-pin-btn:hover {
+  background: #2C364D;
+  color: var(--ink);
+}
+body.theme-dark .detail-pin-btn.is-pinned {
+  background: rgba(246, 203, 91, 0.18);
+  border-color: rgba(246, 203, 91, 0.44);
+  color: #FCE08B;
+}
+body.theme-dark .btn-repeat {
+  background: rgba(110, 208, 145, 0.18);
+  border-color: rgba(110, 208, 145, 0.42);
+  color: #96E3B1;
+}
+body.theme-dark .tag {
+  background: #232B3D;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .tag.is-sage {
+  background: rgba(110, 208, 145, 0.16);
+  border-color: rgba(110, 208, 145, 0.40);
+  color: #96E3B1;
+}
+body.theme-dark .tag.is-gold {
+  background: rgba(246, 203, 91, 0.16);
+  border-color: rgba(246, 203, 91, 0.42);
+  color: #FCE08B;
+}
+body.theme-dark .tag.is-terra {
+  background: rgba(244, 149, 127, 0.16);
+  border-color: rgba(244, 149, 127, 0.42);
+  color: #FFB8A7;
+}
+body.theme-dark .tag.is-liked {
+  background: #242C3E;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .tag.is-recipe-link {
+  background: rgba(246, 203, 91, 0.14);
+  border-color: rgba(246, 203, 91, 0.40);
+  color: #F7F1E2;
+}
+body.theme-dark .tag.is-recipe-link:hover {
+  background: #2C364D;
+  border-color: var(--r-legend);
+  color: #FFFFFF;
+}
+
+/* Drawers, modals, recipes, wood calculator & Dreamcrown diagram */
+body.theme-dark .drawer-backdrop {
+  background: rgba(7, 10, 16, 0.60);
+}
+body.theme-dark .drawer,
+body.theme-dark .modal-card {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+body.theme-dark .drawer-head {
+  border-bottom-color: var(--line);
+}
+body.theme-dark .recipe-card {
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+body.theme-dark .recipe-card.is-highlight {
+  background: rgba(246, 203, 91, 0.14);
+  border-color: var(--r-legend);
+  box-shadow: 0 0 0 2px rgba(246, 203, 91, 0.22);
+}
+body.theme-dark .recipe-eff {
+  color: #8FE0AB;
+}
+body.theme-dark .wood-calc-row {
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+body.theme-dark .dc-cell {
+  background: #1A202E;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+body.theme-dark .dc-cell.is-plump {
+  background: rgba(246, 203, 91, 0.18);
+  border-color: rgba(246, 203, 91, 0.46);
+  color: #FCE08B;
+}
+body.theme-dark .dc-cell.is-strange {
+  background: rgba(203, 176, 251, 0.18);
+  border-color: rgba(203, 176, 251, 0.46);
+  color: #DFCDFF;
+}
+
+/* Image frames & silhouettes in dark mode (soft translucent rim so dark fish/bugs pop) */
+body.theme-dark .detail-photo-frame {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%),
+    rgba(27, 33, 47, 0.86);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+}
+body.theme-dark .detail-photo-frame.is-round {
+  border-color: rgba(246, 203, 91, 0.48);
+}
+body.theme-dark .photo-frame {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 72%),
+    var(--r-common-bg);
+}
+body.theme-dark .photo-frame.is-rare {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(203, 176, 251, 0.12) 0%, rgba(203, 176, 251, 0) 72%),
+    var(--r-rare-bg);
+}
+body.theme-dark .photo-frame.is-legendary {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(246, 203, 91, 0.14) 0%, rgba(246, 203, 91, 0) 72%),
+    var(--r-legend-bg);
+}
+body.theme-dark .photo-frame.is-plant {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(110, 208, 145, 0.12) 0%, rgba(110, 208, 145, 0) 72%),
+    var(--sage-soft);
+}
+body.theme-dark .tile-img-wrap {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 74%),
+    rgba(199, 206, 219, 0.09);
+}
+body.theme-dark .tile.is-rare .tile-img-wrap {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(203, 176, 251, 0.12) 0%, rgba(203, 176, 251, 0) 74%),
+    rgba(168, 128, 245, 0.14);
+}
+body.theme-dark .tile.is-legendary .tile-img-wrap {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(246, 203, 91, 0.14) 0%, rgba(246, 203, 91, 0) 74%),
+    rgba(246, 203, 91, 0.13);
+}
+body.theme-dark .tile.is-plant .tile-img-wrap {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(110, 208, 145, 0.12) 0%, rgba(110, 208, 145, 0) 74%),
+    rgba(110, 208, 145, 0.12);
+}
+body.theme-dark .recipe-img,
+body.theme-dark .avatar,
+body.theme-dark .hunt-chip img {
+  background: #252E42;
+  border-color: var(--line-strong);
+}
+body.theme-dark .photo-frame img,
+body.theme-dark .tile-img-wrap img,
+body.theme-dark .detail-photo-frame img,
+body.theme-dark .recipe-img {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.38));
+}
+
+body.theme-dark .urgency-chip.is-night {
+  background: rgba(130, 158, 245, 0.20);
+  color: #C9D9FF;
+  border-color: rgba(130, 158, 245, 0.38);
+}
+body.theme-dark .urgency-chip.is-day {
+  background: rgba(246, 203, 91, 0.20);
+  color: #FAE08F;
+  border-color: rgba(246, 203, 91, 0.38);
+}
+
+/* Detail Hero — Rich Dark Mode Biomes, Borders & Readable Text */
+body.theme-dark .detail-name {
+  color: #F6F2E9;
+}
+body.theme-dark .detail-en {
+  color: #DBD5C8;
+  opacity: 0.90;
+}
+body.theme-dark .detail-album {
+  background: rgba(21, 25, 35, 0.74);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ECE7DC;
+}
+body.theme-dark .rarity-pill.is-common {
+  background: rgba(21, 25, 35, 0.72);
+  border-color: rgba(199, 206, 219, 0.36);
+  color: #DFE5F0;
+}
+body.theme-dark .rarity-pill.is-rare {
+  background: rgba(34, 24, 58, 0.76);
+  border-color: rgba(203, 176, 251, 0.44);
+  color: #E2D1FF;
+}
+body.theme-dark .rarity-pill.is-legendary {
+  background: rgba(44, 33, 14, 0.76);
+  border-color: rgba(246, 203, 91, 0.46);
+  color: #FCE292;
+}
+body.theme-dark .detail-hero.biome-ocean {
+  background: linear-gradient(175deg, #142D44 0%, #193A54 58%, #1D2331 100%);
+  border-color: #2A5270;
+}
+body.theme-dark .detail-hero.biome-river {
+  background: linear-gradient(175deg, #143236 0%, #1A4046 58%, #1D2331 100%);
+  border-color: #27575A;
+}
+body.theme-dark .detail-hero.biome-shore {
+  background: linear-gradient(175deg, #2E2A22 0%, #1C323E 58%, #1D2331 100%);
+  border-color: #464B4A;
+}
+body.theme-dark .detail-hero.biome-forest {
+  background: linear-gradient(175deg, #192E22 0%, #213A2A 58%, #1D2331 100%);
+  border-color: #315239;
+}
+body.theme-dark .detail-hero.biome-snow {
+  background: linear-gradient(175deg, #1D2840 0%, #263554 58%, #1D2331 100%);
+  border-color: #3B4E73;
+}
+body.theme-dark .detail-hero.biome-sky {
+  background: linear-gradient(175deg, #1D2B48 0%, #273A60 58%, #1D2331 100%);
+  border-color: #384F7A;
+}
+body.theme-dark .detail-hero.biome-neighbor {
+  background: linear-gradient(175deg, #352B1D 0%, #29221A 60%, #1D2331 100%);
+  border-color: #5C4A2B;
+}
+
+/* Enhanced Magical Ambient Atmospheres in Noite Estrelada */
+body.theme-dark .biome-ocean .detail-ambient::before {
+  background:
+    linear-gradient(118deg, transparent 16%, rgba(186, 224, 255, 0.22) 31%, transparent 45%),
+    linear-gradient(126deg, transparent 50%, rgba(164, 208, 255, 0.16) 63%, transparent 76%);
+}
+body.theme-dark .biome-ocean .amb-wave,
+body.theme-dark .biome-river .amb-wave {
+  opacity: 0.24;
+}
+body.theme-dark .biome-ocean .amb-bubble {
+  border-color: rgba(188, 226, 255, 0.62);
+  background: rgba(162, 212, 255, 0.18);
+  box-shadow: 0 0 8px rgba(154, 212, 255, 0.28);
+}
+body.theme-dark .biome-river .amb-ripple {
+  background: rgba(166, 238, 228, 0.45);
+  box-shadow: 0 0 8px rgba(132, 228, 214, 0.26);
+}
+body.theme-dark .biome-shore .amb-foam {
+  background: rgba(190, 214, 232, 0.16);
+  border-top-color: rgba(214, 232, 248, 0.44);
+}
+body.theme-dark .biome-forest .amb-mote {
+  background: radial-gradient(circle, rgba(255, 236, 150, 0.98) 0%, rgba(246, 203, 91, 0.54) 48%, rgba(246, 203, 91, 0) 76%);
+  box-shadow: 0 0 10px 2px rgba(246, 203, 91, 0.45);
+}
+body.theme-dark .biome-snow .amb-flake {
+  color: rgba(226, 240, 255, 0.96);
+  filter: drop-shadow(0 0 5px rgba(176, 212, 255, 0.58));
+}
+body.theme-dark .biome-sky .amb-cloud {
+  color: rgba(184, 204, 242, 0.22);
+  filter: drop-shadow(0 2px 10px rgba(114, 146, 212, 0.20));
+}
+body.theme-dark .biome-sky .amb-twinkle {
+  color: rgba(252, 224, 138, 0.92);
+  filter: drop-shadow(0 0 6px rgba(246, 203, 91, 0.65));
+}
+body.theme-dark .biome-neighbor .amb-halo {
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 138, 0.34) 0%,
+    rgba(246, 194, 92, 0.18) 38%,
+    rgba(246, 194, 92, 0) 72%
+  );
+}
+
 body.theme-dark .check-btn.is-checked,
 body.theme-dark .tile-check.is-checked {
-  background: #3A9A5E;
-  border-color: #3A9A5E;
+  background: #2B7A4A;
+  border-color: #2B7A4A;
   color: #FFFFFF;
 }
 body.theme-dark .toast {
@@ -2183,4 +2687,166 @@ body.theme-dark .tag.is-loved {
 }
 body.theme-dark .nb-heart {
   color: #FF8DA8;
+}
+
+/* =========================================================================
+   v6.2 — Theme Switch Transition, Period Mood Strip & GPU-Only Micro-Motion
+   ========================================================================= */
+
+/* Smooth 220ms fade on explicit color properties only */
+body.theme-switching,
+body.theme-switching .app-shell,
+body.theme-switching .topbar,
+body.theme-switching .tabs,
+body.theme-switching .toolbar,
+body.theme-switching .chip-bar,
+body.theme-switching .card-section,
+body.theme-switching .omni-progress,
+body.theme-switching .album-card,
+body.theme-switching .album-head,
+body.theme-switching .album-body,
+body.theme-switching .tile,
+body.theme-switching .info-card,
+body.theme-switching .tip-box,
+body.theme-switching .statusbar,
+body.theme-switching .drawer,
+body.theme-switching .modal-card,
+body.theme-switching .detail-sheet,
+body.theme-switching .detail-nav,
+body.theme-switching .ghost-pill,
+body.theme-switching .period-mood-strip {
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+/* Quick Theme Button icon transition */
+#btn-theme-quick svg {
+  transition: transform 220ms var(--ease-spring), opacity 160ms var(--ease-micro);
+}
+#btn-theme-quick:hover svg {
+  transform: rotate(16deg) scale(1.06);
+}
+
+/* Cozy 1-line Period Mood Strip in Agora */
+.period-mood-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 10px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+}
+.period-mood-strip svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.period-mood-strip.is-day {
+  background: #FDF7E8;
+  border-color: #ECDCB4;
+  color: #6B4D0F;
+}
+.period-mood-strip.is-night {
+  background: #EEF1FB;
+  border-color: #CED6EE;
+  color: #2E3F73;
+}
+body.theme-dark .period-mood-strip.is-day {
+  background: rgba(246, 203, 91, 0.14);
+  border-color: rgba(246, 203, 91, 0.34);
+  color: #FAE094;
+}
+body.theme-dark .period-mood-strip.is-night {
+  background: rgba(130, 158, 245, 0.14);
+  border-color: rgba(130, 158, 245, 0.34);
+  color: #CEDBFF;
+}
+
+/* Staggered GPU-only row/tile entrance (capped at index 8, 16ms step) */
+.stagger-in {
+  animation: rowFadeIn 220ms var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger, 0) * 16ms);
+}
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft heartbeat pop on neighbor heart when gift is delivered */
+.nb-heart.is-heartbeat {
+  animation: heartPulse 460ms var(--ease-spring);
+}
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  28% { transform: scale(1.48); }
+  52% { transform: scale(0.92); }
+  76% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Gentle GPU-only shimmer accent on 100% complete album ratio badge */
+.album-ratio.is-complete {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--sage-soft);
+  border: 1px solid var(--sage-border);
+  overflow: hidden;
+}
+.album-ratio.is-complete::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: albumShimmer 3.8s var(--ease-out) infinite;
+}
+body.theme-dark .album-ratio.is-complete::after {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(198, 255, 218, 0.34) 50%,
+    transparent 80%
+  );
+}
+@keyframes albumShimmer {
+  0%, 62% { transform: translateX(-120%); opacity: 0; }
+  72% { opacity: 1; }
+  94% { transform: translateX(120%); opacity: 0.9; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in,
+  .nb-heart.is-heartbeat,
+  .album-ratio.is-complete::after {
+    animation: none !important;
+  }
+  .album-ratio.is-complete::after {
+    opacity: 0 !important;
+  }
+  #btn-theme-quick svg,
+  body.theme-switching,
+  body.theme-switching * {
+    transition-duration: 0.01ms !important;
+  }
 }

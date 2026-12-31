@@ -4,6 +4,8 @@ import collections
 import ctypes
 import ctypes.wintypes as wintypes
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import re
@@ -350,12 +352,33 @@ def test_real_user_state_integrity() -> str:
 
 
 def test_app_constants_and_focus_matrix() -> str:
-    assert hub_app.APP_VERSION == "6.0.1", f"Expected APP_VERSION=6.0.1, got {hub_app.APP_VERSION}"
+    assert hub_app.APP_VERSION == "0.6.2", f"Expected APP_VERSION=0.6.2, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
     assert "SetCurrentProcessExplicitAppUserModelID" in app_src, (
         "SetCurrentProcessExplicitAppUserModelID not found in app.py"
+    )
+
+    # Strict game_watcher.pyw ALLOWED_GAME_EXES assertions
+    watcher_path = ROOT / "game_watcher.pyw"
+    loader = importlib.machinery.SourceFileLoader("game_watcher_mod", str(watcher_path))
+    spec = importlib.util.spec_from_loader("game_watcher_mod", loader)
+    assert spec is not None and spec.loader is not None
+    gw = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gw)
+    assert hasattr(gw, "ALLOWED_GAME_EXES")
+    assert gw.is_allowed_game_executable("FortniteClient-Win64-Shipping.exe") is False
+    assert gw.is_allowed_game_executable("EpicGamesLauncher.exe") is False
+    assert gw.is_allowed_game_executable("chrome.exe") is False
+    assert gw.is_allowed_game_executable("PetitPlanet.exe") is True
+
+    # Fullscreen non-game foreground hides overlay even when manual_open=True
+    ctrl_fs = hub_app.HubController(headless=True)
+    ctrl_fs.manual_open = True
+    ctrl_fs.auto_hidden = False
+    assert ctrl_fs.evaluate_focus_visibility("other", False, True, other_fullscreen=True) == "hide", (
+        "other_fullscreen=True must hide even when manual_open=True"
     )
 
     # Full 48-case Cartesian matrix for evaluate_focus_visibility
@@ -399,7 +422,7 @@ def test_app_constants_and_focus_matrix() -> str:
                                 )
                             assert ctrl.manual_open == manual_open
 
-    return f"APP_VERSION=6.0.1, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), {checked}/48 focus cases OK"
+    return f"APP_VERSION=0.6.2, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs OK, {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -449,7 +472,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "6.0.1", f"Bad version: {ping}"
+            assert ping["version"] == "0.6.2", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -543,14 +566,14 @@ def test_frontend_and_port_hygiene() -> str:
     assert not re.search(r"transition\s*:\s*all\b", styles_css, re.IGNORECASE), (
         "'transition: all' found in web/styles.css"
     )
-    for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title"):
-        assert token in index_html, f"v6.0 element '{token}' missing in web/index.html"
+    for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title", "btn-theme-quick"):
+        assert token in index_html, f"v0.6.2 element '{token}' missing in web/index.html"
     for token in (
-        "theme-dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
+        "theme-dark", "color-scheme: dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
         ".biome-ocean .detail-ambient::before", "::-webkit-scrollbar", "is-recipe-link",
-        "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle",
+        "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle", "period-mood-strip",
     ):
-        assert token in styles_css, f"v6.0 style '{token}' missing in web/styles.css"
+        assert token in styles_css, f"v0.6.2 style '{token}' missing in web/styles.css"
     assert ".biome-ocean .ambient-layer::before" not in styles_css, (
         "Broken selector .biome-ocean .ambient-layer::before still present"
     )
@@ -559,7 +582,7 @@ def test_frontend_and_port_hygiene() -> str:
         "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
         "SVG_HEART", "Ama (máximo vínculo)", "Gosta (alternativas fáceis)",
     ):
-        assert token in app_js, f"v6.0.1 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v0.6.2 feature '{token}' missing in web/app.js"
     nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
     nb_map = {n["id"]: n for n in nbs}
     core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
@@ -609,9 +632,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "6.0.1",
+            "0.6.2",
             "--data-version",
-            "2026.12.30.7",
+            "2026.12.30.8",
         ],
         capture_output=True,
         text=True,
@@ -621,8 +644,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "6.0.1"
-    assert manifest.get("data_version") == "2026.12.30.7"
+    assert manifest.get("app_version") == "0.6.2"
+    assert manifest.get("data_version") == "2026.12.30.8"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -637,7 +660,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=6.0.1, data=2026.12.30.7)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.8)"
 
 
 def main() -> int:

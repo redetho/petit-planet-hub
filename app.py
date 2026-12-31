@@ -24,7 +24,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "6.0.1"
+APP_VERSION = "0.6.2"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -72,8 +72,19 @@ SW_SHOW = 5
 GAME_EXE_NAME = "PetitPlanet.exe"
 FOCUS_POLL_INTERVAL_SEC = 0.45
 AUTO_HIDE_CACHE_TTL_SEC = 2.0
+MONITOR_DEFAULTTONEAREST = 2
+_DESKTOP_SHELL_CLASSES = frozenset({"Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"})
 TH32CS_SNAPPROCESS = 0x00000002
 INVALID_HANDLE_VALUE = wintypes.HANDLE(-1).value
+
+
+class _MONITORINFO(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", wintypes.DWORD),
+        ("rcMonitor", wintypes.RECT),
+        ("rcWork", wintypes.RECT),
+        ("dwFlags", wintypes.DWORD),
+    ]
 
 MOD_CONTROL = 0x0002
 MOD_SHIFT = 0x0004
@@ -645,7 +656,7 @@ class HubController:
             self.set_auto_hidden(False, activate=False)
 
     def get_foreground_kind(self) -> str:
-        """Return 'game' | 'self' | 'other' based on the active foreground window."""
+        """Return 'game' | 'self' | 'other'. 'game' matches ONLY exact PetitPlanet.exe."""
         if sys.platform != "win32":
             return "other"
         try:
@@ -667,7 +678,7 @@ class HubController:
                 buf = ctypes.create_unicode_buffer(length + 1)
                 user32.GetWindowTextW(hwnd, buf, length + 1)
                 title = buf.value or ""
-                if title == APP_TITLE or "Petit Planet Hub" in title:
+                if title == APP_TITLE:
                     return "self"
                 with self._lock:
                     if title in self._wiki_titles:
@@ -676,8 +687,68 @@ class HubController:
             return "other"
         return "other"
 
+    def is_foreground_fullscreen_other(self) -> bool:
+        """Return True when fg_kind == 'other' and that window covers >=96% of its monitor."""
+        if sys.platform != "win32":
+            return False
+        if self.get_foreground_kind() != "other":
+            return False
+        try:
+            user32 = ctypes.windll.user32
+            user32.GetForegroundWindow.argtypes = []
+            user32.GetForegroundWindow.restype = wintypes.HWND
+            user32.IsWindowVisible.argtypes = [wintypes.HWND]
+            user32.IsWindowVisible.restype = wintypes.BOOL
+            user32.IsIconic.argtypes = [wintypes.HWND]
+            user32.IsIconic.restype = wintypes.BOOL
+            user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+            user32.GetClassNameW.restype = ctypes.c_int
+            user32.GetWindowRect.argtypes = [wintypes.HWND, wintypes.LPRECT]
+            user32.GetWindowRect.restype = wintypes.BOOL
+            user32.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
+            user32.MonitorFromWindow.restype = wintypes.HMONITOR
+            user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(_MONITORINFO)]
+            user32.GetMonitorInfoW.restype = wintypes.BOOL
+            hwnd = user32.GetForegroundWindow()
+            if not hwnd:
+                return False
+            if not user32.IsWindowVisible(hwnd) or user32.IsIconic(hwnd):
+                return False
+            cls_buf = ctypes.create_unicode_buffer(128)
+            if user32.GetClassNameW(hwnd, cls_buf, 128) > 0:
+                if cls_buf.value in _DESKTOP_SHELL_CLASSES:
+                    return False
+            rect = wintypes.RECT()
+            if not user32.GetWindowRect(hwnd, ctypes.byref(rect)):
+                return False
+            if rect.left <= -30000 and rect.right <= -30000:
+                return False
+            if rect.right <= rect.left or rect.bottom <= rect.top:
+                return False
+            hmon = user32.MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST)
+            if not hmon:
+                return False
+            mi = _MONITORINFO()
+            mi.cbSize = ctypes.sizeof(_MONITORINFO)
+            if not user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
+                return False
+            mon = mi.rcMonitor
+            mon_w = int(mon.right) - int(mon.left)
+            mon_h = int(mon.bottom) - int(mon.top)
+            if mon_w <= 0 or mon_h <= 0:
+                return False
+            inter_w = max(0, min(int(rect.right), int(mon.right)) - max(int(rect.left), int(mon.left)))
+            inter_h = max(0, min(int(rect.bottom), int(mon.bottom)) - max(int(rect.top), int(mon.top)))
+            return (inter_w * inter_h) >= (0.96 * mon_w * mon_h)
+        except Exception:
+            return False
+
     def evaluate_focus_visibility(
-        self, fg_kind: str, game_running: bool, auto_hide_enabled: bool
+        self,
+        fg_kind: str,
+        game_running: bool,
+        auto_hide_enabled: bool,
+        other_fullscreen: bool = False,
     ) -> str | None:
         """Pure visibility decision: 'hide', 'show', or None."""
         with self._lock:
@@ -689,7 +760,11 @@ class HubController:
             if fg_kind == "self":
                 return None
             if fg_kind == "other":
+                if other_fullscreen and not self.auto_hidden:
+                    return "hide"
                 if game_running and not self.manual_open and not self.auto_hidden:
+                    return "hide"
+                if self.auto_launched and not game_running and not self.manual_open and not self.auto_hidden:
                     return "hide"
             return None
 
@@ -1216,13 +1291,19 @@ def _safe_hotkey_neighbor_scan(controller: HubController) -> None:
 
 
 def _focus_visibility_loop(controller: HubController) -> None:
-    """Auto-hide Hub when Alt+Tabbing away from PetitPlanet.exe to another app."""
+    """Auto-hide Hub when Alt+Tabbing away from PetitPlanet.exe or another fullscreen app is active."""
     while not controller.stop_event.wait(FOCUS_POLL_INTERVAL_SEC):
         try:
             auto_hide_enabled = controller.get_auto_hide_enabled()
             fg_kind = controller.get_foreground_kind()
             game_running = (fg_kind == "game") or is_game_running(GAME_EXE_NAME)
-            action = controller.evaluate_focus_visibility(fg_kind, game_running, auto_hide_enabled)
+            other_fullscreen = (fg_kind == "other") and controller.is_foreground_fullscreen_other()
+            action = controller.evaluate_focus_visibility(
+                fg_kind,
+                game_running,
+                auto_hide_enabled,
+                other_fullscreen=other_fullscreen,
+            )
             if action == "hide":
                 controller.set_auto_hidden(True)
             elif action == "show":
@@ -1327,6 +1408,8 @@ def main(argv: list[str] | None = None) -> int:
     import webview
 
     state = storage.load_state()
+    initial_theme = str(state.get("theme", "light")).strip().lower()
+    initial_bg = "#151923" if initial_theme == "dark" else "#F6F3EC"
     initial_pill = bool(state.get("pill_mode", False))
     init_w, init_h = PILL_SIZE if initial_pill else FULL_SIZE
     left, top, right, _bottom = _get_work_area()
@@ -1345,7 +1428,7 @@ def main(argv: list[str] | None = None) -> int:
         frameless=True,
         easy_drag=False,
         on_top=bool(state.get("always_on_top", True)),
-        background_color="#F7F5F0",
+        background_color=initial_bg,
     )
     controller.attach_window(window)
 

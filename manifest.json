@@ -1,8 +1,8 @@
 {
   "app_name": "Petit Planet Hub",
-  "app_version": "0.6.5",
-  "data_version": "2026.12.30.13",
-  "updated_at": "2026-12-30T23:55:32",
+  "app_version": "0.6.6",
+  "data_version": "2026.12.30.14",
+  "updated_at": "2026-12-31T00:02:41",
   "notes": "Atualização do Petit Planet Hub.",
   "files": {
     "data/creatures.json": {
@@ -11,8 +11,8 @@
       "kind": "data"
     },
     "data/neighbors.json": {
-      "sha256": "c0dcfdba0d1ad872d77ca973d589d659801b4d41d6d6c7f12a6698741f57570a",
-      "size": 14291,
+      "sha256": "48eb9159fa78b9cd1a1cfdd99bf5c9330d6e794062ebac811e9d9062d2de4205",
+      "size": 14669,
       "kind": "data"
     },
     "data/crops_flowers.json": {
@@ -26,18 +26,18 @@
       "kind": "data"
     },
     "web/index.html": {
-      "sha256": "508bf7f0686d3ca3f5779522b7657f52eb62165b6c0b774523d7a4df3186bb43",
-      "size": 9898,
+      "sha256": "db14cf9d1fc92178622a62df541fe1251500d7c6f07e302bac745bc529f927cb",
+      "size": 10568,
       "kind": "app"
     },
     "web/styles.css": {
-      "sha256": "3e8990af865f1af653fc9ce7fe068eefb7a96f652c95a1f6e40f59f6a938e04e",
-      "size": 77594,
+      "sha256": "3fc9a55e500f20249858ccab06581b6d706f60cde62a84d65301a6bf29dc96ce",
+      "size": 79967,
       "kind": "app"
     },
     "web/app.js": {
-      "sha256": "260ac4367324808d0174278b244a561087796cf761094819c07d3632705ba071",
-      "size": 113734,
+      "sha256": "78def9c293b251867984c855279ebf25df03d0c768a7e1127179b0e71d463461",
+      "size": 115046,
       "kind": "app"
     },
     "web/icon.png": {
@@ -51,7 +51,7 @@
       "kind": "app"
     },
     "app.py": {
-      "sha256": "49197fc80840d7c85c73699a4a47d6fa98a9e682ca1617448bf456eef02a562c",
+      "sha256": "f0d4dd50b74adb020c5da5818731f4f8ebcc4bf9042d1ae5870ddeb6283f14a8",
       "size": 67263,
       "kind": "app"
     },
@@ -61,7 +61,7 @@
       "kind": "app"
     },
     "storage.py": {
-      "sha256": "e131b39baddca7cccc5937234e068143c690b74c9d2d048873b3e59d75b79a6e",
+      "sha256": "b6435d931a3010c948ea4b28b15e2fec1c54c4ccee4c574bcc384d112c07c208",
       "size": 20798,
       "kind": "app"
     },

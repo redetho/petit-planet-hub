@@ -26,7 +26,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "0.6.5"
+APP_VERSION = "0.6.6"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -41,7 +41,7 @@ MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 # Tight, exact sizes so there is ZERO empty box around the Ghost Pill!
 FULL_SIZE = (410, 680)
 PILL_SIZE = (212, 42)
-PILL_NEIGHBOR_SIZE = (368, 214)
+PILL_NEIGHBOR_SIZE = (392, 304)
 PILL_REST_OPACITY = 0.44
 PILL_ACTIVE_OPACITY = 0.98
 EDGE_MARGIN = 16

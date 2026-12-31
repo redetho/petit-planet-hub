@@ -19,8 +19,8 @@
       "Apple": "https://meowdb.com/db/petit-planet/item-icons/apple.webp",
       "Bamboo Log": "https://meowdb.com/db/petit-planet/item-icons/bamboo-log.webp"
     },
-    "liked_tags": ["Decoração de Fazenda", "Verde", "Bambu", "Frutas"],
-    "disliked": "—",
+    "liked_tags": ["Decoração de Fazenda", "Verde", "Vermelho", "Bambu", "Fertilizante"],
+    "disliked": "Preto · Plástico",
     "tip_pt": "Muito fácil de agradar logo no começo com Maçã e Tora de Bambu."
   },
   {
@@ -43,8 +43,8 @@
       "Rustic Dog House": "https://meowdb.com/db/petit-planet/furniture-icons/rustic-dog-house.webp",
       "Golden Daikabutomaru Statue": "https://meowdb.com/db/petit-planet/furniture-icons/golden-daikabutomaru-statue.webp"
     },
-    "liked_tags": ["Besouros", "Peixes", "Roupas Clássicas"],
-    "disliked": "—",
+    "liked_tags": ["Besouros", "Amarelo", "Madeira", "Decoração Urbana", "Esportivo"],
+    "disliked": "Peixes · Clássico",
     "tip_pt": "Guarde sempre Besouros Kabuto extras para presente máximo todo dia."
   },
   {
@@ -70,8 +70,8 @@
       "Sunny Orange Sneakers": "https://meowdb.com/db/petit-planet/wardrobe/thumb/sunny-orange-sneakers.webp",
       "Golden Savanna Tumbleweed": "https://meowdb.com/db/petit-planet/furniture-icons/golden-savanna-tumbleweed.webp"
     },
-    "liked_tags": ["Grelhados", "Marrom", "Fazenda"],
-    "disliked": "Banheiras (Bathtub)",
+    "liked_tags": ["Marrom", "Grelhados", "Fibra Natural"],
+    "disliked": "Banheiras · Bebidas · Salada de Campo",
     "tip_pt": "Prefere itens de fazenda, grelhados e tom marrom. Evite banheiras!"
   },
   {
@@ -91,8 +91,8 @@
       "Caterpillar Fungus Herbal Remedy": "https://meowdb.com/db/petit-planet/dishes/caterpillar-fungus-herbal-remedy.webp",
       "Cloudherder's Hatmaking Chest": "https://meowdb.com/db/petit-planet/furniture-icons/cloudherders-hatmaking-chest.webp"
     },
-    "liked_tags": ["Vermelho", "Fibra Natural", "Chapéus (Headwear)"],
-    "disliked": "Besouros (Beetle)",
+    "liked_tags": ["Vermelho", "Laranja", "Romântico", "Fibra Natural", "Chapéus", "Frutos do Mar", "Grelhados"],
+    "disliked": "Besouros · Metal",
     "tip_pt": "Ama remédio herbal e baú chapeleiro. Nunca dê besouros!"
   },
   {
@@ -114,8 +114,8 @@
       "Peach Grove Master Plum Blossom Poles": "https://meowdb.com/db/petit-planet/furniture-icons/peach-grove-master-plum-blossom-poles.webp",
       "Professional Projector": "https://meowdb.com/db/petit-planet/furniture-icons/professional-projector.webp"
     },
-    "liked_tags": ["Contém Fruta", "Chás & Sucos", "Artes Marciais"],
-    "disliked": "—",
+    "liked_tags": ["Preto", "Branco", "Chinelos", "Contém Fruta"],
+    "disliked": "Pimenta · Lixeira Creme",
     "tip_pt": "Quando não tiver os móveis que ela ama, Aromatic Fruit Tea funciona muito bem."
   },
   {
@@ -139,8 +139,8 @@
       "Harborlight Signal Mood Light": "https://meowdb.com/db/petit-planet/furniture-icons/harborlight-signal-mood-light.webp",
       "Harborlight Charging Bookcase": "https://meowdb.com/db/petit-planet/furniture-icons/harborlight-charging-bookcase.webp"
     },
-    "liked_tags": ["Óculos (Glasses)", "Frutos do Mar", "Moderno"],
-    "disliked": "Itens de Vidro (Glass)",
+    "liked_tags": ["Ensopados", "Madeira", "Óculos", "Multicolorido"],
+    "disliked": "Vidro · Notebook",
     "tip_pt": "Carapulcra Stew é o favorito mais prático sem gastar móveis caros. Evite vidro!"
   },
   {
@@ -164,8 +164,8 @@
       "Chic Black Cat-Eye Sunglasses": "https://meowdb.com/db/petit-planet/wardrobe/thumb/chic-black-cat-eye-sunglasses.webp",
       "Avocuddle Experimental Planter Box": "https://meowdb.com/db/petit-planet/furniture-icons/avocuddle-experimental-planter-box.webp"
     },
-    "liked_tags": ["Frutas de Árvore", "Estudo", "Fresco"],
-    "disliked": "—",
+    "liked_tags": ["Frutas", "Decoração de Fazenda", "Madeira", "Fio / Lã", "Verde"],
+    "disliked": "Erva Silvestre (Wildgrass) · Material de Estudo",
     "tip_pt": "Abacate é o presente máximo mais simples para dar diariamente."
   },
   {
@@ -188,8 +188,8 @@
       "Leisurely Pause Tea Stove": "https://meowdb.com/db/petit-planet/furniture-icons/leisurely-pause-tea-stove.webp",
       "Crane of Longevity Calligraphy Set": "https://meowdb.com/db/petit-planet/furniture-icons/crane-of-longevity-calligraphy-set.webp"
     },
-    "liked_tags": ["Doces", "Pratos de Carne", "Branco / Preto"],
-    "disliked": "—",
+    "liked_tags": ["Branco", "Preto", "Sobremesas", "Banheiras", "Fontes / Água"],
+    "disliked": "Pratos de Carne",
     "tip_pt": "Di San Xian e Semente de Pinheiro rendem vínculo máximo."
   },
   {
@@ -204,8 +204,7 @@
       "Sleepymoon Nightgown"
     ],
     "liked_gifts": [
-      "Flores silvestres (0 energia)",
-      "Frutos do Mar"
+      "Flores silvestres (0 energia)"
     ],
     "gift_icons": {
       "Wildgrass": "https://meowdb.com/db/petit-planet/item-icons/wildgrass.webp",
@@ -213,8 +212,8 @@
       "Fluffy Clouds Plushie": "https://meowdb.com/db/petit-planet/furniture-icons/fluffy-clouds-plushie.webp",
       "Sleepymoon Nightgown": "https://meowdb.com/db/petit-planet/wardrobe/thumb/sleepymoon-nightgown.webp"
     },
-    "liked_tags": ["Flores", "Pelúcias", "Metal", "Costeiras"],
-    "disliked": "—",
+    "liked_tags": ["Pelúcias", "Azul", "Branco", "Vestidos", "Flores", "Contém Tomate"],
+    "disliked": "Metal · Criaturas Costeiras · Frutos do Mar",
     "tip_pt": "Wildgrass custa 0 energia e ainda conta como presente amado!"
   },
   {
@@ -234,8 +233,8 @@
       "Goldflux Ore": "https://meowdb.com/db/petit-planet/item-icons/goldflux-ore.webp",
       "BBQ Meatshrooms": "https://meowdb.com/db/petit-planet/dishes/bbq-meatshrooms.webp"
     },
-    "liked_tags": ["Pratos de Carne/Peixe", "Vegetais", "Roupas Clássicas"],
-    "disliked": "—",
+    "liked_tags": ["Verde", "Pedra", "Pratos de Carne", "Turquesa", "Geladeira"],
+    "disliked": "Pratos Vegetarianos · Plástico · Clássico",
     "tip_pt": "BBQ Meatshrooms e Goldflux Ore dão vínculo máximo; sopa de peixe serve de alternativa."
   },
   {
@@ -253,8 +252,8 @@
       "Borboletas capturadas",
       "Itens roxos"
     ],
-    "liked_tags": ["Roxo", "Livros", "Astronomia", "Borboletas"],
-    "disliked": "Itens rústicos pesados",
+    "liked_tags": ["Roxo", "Borboletas", "Estantes", "Escrivaninhas", "Vestidos"],
+    "disliked": "Criaturas Costeiras · Abacaxi",
     "tip_pt": "Adora tudo ligado a estrelas, livros, cor roxa e borboletas capturadas."
   },
   {

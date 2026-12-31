@@ -69,9 +69,9 @@
       sound_enabled: true,
       theme: "light",
       remote_manifest_url: "",
-      data_version: "2026.12.30.13"
+      data_version: "2026.12.30.14"
     },
-    appVersion: "0.6.5",
+    appVersion: "0.6.6",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -725,6 +725,12 @@
     return `<span class="tag ${tierCls}">${img}${esc(text)}</span>`;
   }
 
+  function splitAvoidItems(raw) {
+    const str = String(raw || "").trim();
+    if (!str || str === "—" || str === "-") return [];
+    return str.split(/\s*[·,]\s*/).map((s) => s.trim()).filter((s) => s && s !== "—");
+  }
+
   function renderNeighborPopups() {
     const nb = state.activeNeighbor;
     const isPill = Boolean(state.data.pill_mode);
@@ -741,37 +747,50 @@
     }
     const gifted = (state.data.gifted_neighbors || []).includes(nb.id);
     const av = imgSrc("neighbor", nb.name, nb.image_url, nb.aliases);
-    const hasAvoid = Boolean(nb.disliked && nb.disliked !== "—");
-    const avoid = hasAvoid ? `Evitar: ${nb.disliked}` : "";
-    const likedTags = (nb.liked_tags || []).slice(0, 2).join(" · ");
+    const likedTags = Array.isArray(nb.liked_tags) ? nb.liked_tags.filter(Boolean) : [];
+    const avoidItems = splitAvoidItems(nb.disliked);
 
     $("#neighbor-banner").hidden = false;
     $("#nb-avatar").src = av;
     $("#nb-name").textContent = nb.name;
     $("#nb-source").textContent = state.activeNeighborSource;
-    $("#nb-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map((g) => giftChip(g, nb, "loved")).join("");
-    const likedAlt = (nb.liked_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
-    const extraLine = avoid || (likedAlt ? `Gosta: ${likedAlt}` : "");
-    $("#nb-extra").textContent = extraLine;
-    $("#nb-extra").hidden = !extraLine;
+    $("#nb-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 4).map((g) => giftChip(g, nb, "loved")).join("");
+    const nbTagsRow = $("#nb-tags-row");
+    if (nbTagsRow) {
+      if (likedTags.length) {
+        nbTagsRow.innerHTML = `<strong>Tags que gosta:</strong> ${esc(likedTags.join(" · "))}`;
+        nbTagsRow.hidden = false;
+      } else {
+        nbTagsRow.textContent = "";
+        nbTagsRow.hidden = true;
+      }
+    }
+    const nbAvoidRow = $("#nb-avoid-row");
+    if (nbAvoidRow) {
+      nbAvoidRow.innerHTML = `<strong>O que evitar:</strong> ${esc(avoidItems.length ? avoidItems.join(" · ") : "Nenhum conhecido")}`;
+      nbAvoidRow.hidden = false;
+    }
     $("#btn-nb-gift").textContent = gifted ? "Entregue" : "Feito";
     $("#btn-nb-gift").classList.toggle("is-sage", gifted);
 
     $("#pn-avatar").src = av;
     $("#pn-name").textContent = nb.name;
     $("#pn-role").textContent = nb.role_pt || "";
-    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 4).map((g) => giftChip(g, nb, "loved")).join("");
-    const pnAvoid = $("#pn-avoid");
-    if (hasAvoid) {
-      pnAvoid.textContent = avoid;
-      pnAvoid.classList.remove("is-liked");
-    } else if (likedTags) {
-      pnAvoid.textContent = `Tags: ${likedTags}`;
-      pnAvoid.classList.add("is-liked");
-    } else {
-      pnAvoid.textContent = "";
-      pnAvoid.classList.remove("is-liked");
+    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 5).map((g) => giftChip(g, nb, "loved")).join("");
+    const pnTagsSec = $("#pn-tags-sec");
+    const pnTags = $("#pn-tags");
+    if (pnTagsSec && pnTags) {
+      pnTagsSec.hidden = !likedTags.length;
+      pnTags.innerHTML = likedTags.map((t) => `<span class="pn-tag-chip is-liked-tag">${esc(t)}</span>`).join("");
     }
+    const pnAvoid = $("#pn-avoid");
+    if (pnAvoid) {
+      pnAvoid.innerHTML = avoidItems.length
+        ? avoidItems.map((a) => `<span class="pn-tag-chip is-avoid-tag">${esc(a)}</span>`).join("")
+        : `<span class="pn-tag-chip is-none">Nenhum conhecido</span>`;
+    }
+    const pnStatus = $("#pn-status");
+    if (pnStatus) pnStatus.textContent = gifted ? "Presente entregue hoje" : "Presente diário pendente";
     $("#btn-pn-gift").textContent = gifted ? "Entregue" : "Feito";
     $("#btn-pn-gift").classList.toggle("is-sage", gifted);
   }
@@ -1062,6 +1081,8 @@
       const isNpc = isNonGiftableNpc(item);
       const gifted = (state.data.gifted_neighbors || []).includes(item.id);
       const src = imgSrc("neighbor", item.name, item.image_url, item.aliases);
+      const likedTags = Array.isArray(item.liked_tags) ? item.liked_tags.filter(Boolean) : [];
+      const avoidItems = splitAvoidItems(item.disliked);
       bodyHtml = `
         <div class="detail-hero biome-neighbor">
           ${ambientBackdropHtml("neighbor")}
@@ -1070,22 +1091,29 @@
           <div class="detail-en">${esc(item.role_pt || "")}</div>
         </div>
         <div>
-          <div class="section-label is-loved-label" style="padding:2px 2px 6px">${SVG_HEART} Ama (máximo vínculo)</div>
+          <div class="section-label is-loved-label" style="padding:2px 2px 6px">${SVG_HEART} Favoritos (máximo vínculo)</div>
           <div class="gift-list">${(item.loved_gifts || []).map((g) => giftChip(g, item, "loved")).join("")}</div>
+        </div>
+        ${likedTags.length ? `
+          <div>
+            <div class="section-label" style="padding:2px 2px 6px">Tags que gosta</div>
+            <div class="gift-list">${likedTags.map((t) => `<span class="pn-tag-chip is-liked-tag">${esc(t)}</span>`).join("")}</div>
+          </div>` : ""}
+        <div class="tip-box is-avoid">
+          <div class="pn-sec-label is-avoid" style="margin-bottom:5px">O que evitar</div>
+          <div class="pn-chips">${avoidItems.length ? avoidItems.map((a) => `<span class="pn-tag-chip is-avoid-tag">${esc(a)}</span>`).join("") : `<span class="pn-tag-chip is-none">Nenhum conhecido</span>`}</div>
         </div>
         ${(item.liked_gifts || []).length ? `
           <div>
             <div class="section-label" style="padding:2px 2px 6px">Gosta (alternativas fáceis)</div>
             <div class="gift-list">${item.liked_gifts.map((g) => giftChip(g, item, "liked")).join("")}</div>
           </div>` : ""}
-        ${(item.liked_tags || []).length ? `<div class="info-card"><div class="info-k">Estilos que gosta</div><div class="info-v">${esc(item.liked_tags.join(" · "))}</div></div>` : ""}
-        ${item.disliked && item.disliked !== "—" ? `<div class="tip-box is-avoid"><strong>Evitar:</strong> ${esc(item.disliked)}</div>` : ""}
         ${item.tip_pt ? `<div class="tip-box">${esc(item.tip_pt)}</div>` : ""}
         <div class="detail-actions">
           ${isNpc
             ? `<span class="npc-badge" style="padding:8px 12px;display:inline-flex;align-items:center">NPC fixo</span>`
             : `<button class="btn-solid ${gifted ? "is-sage" : ""}" id="det-toggle" type="button">${gifted ? `${SVG_CHECK} Presente dado hoje` : "Marcar presente dado"}</button>`}
-          <button class="btn-outline" id="det-pill-preview" type="button" title="Fixar na Pílula (368×214)">Pílula</button>
+          <button class="btn-outline" id="det-pill-preview" type="button" title="Fixar na Pílula (392×304)">Pílula</button>
           <button class="btn-outline" id="det-wiki" type="button">${SVG_EXT} Wiki</button>
         </div>`;
     }
@@ -2275,7 +2303,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "0.6.5";
+      state.appVersion = boot.app_version || "0.6.6";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

@@ -414,7 +414,7 @@ def test_app_constants_and_focus_matrix() -> str:
     assert "cv2" not in sys.modules and "numpy" not in sys.modules, (
         "cv2/numpy leaked into sys.modules before any legacy call"
     )
-    assert hub_app.APP_VERSION == "0.6.5", f"Expected APP_VERSION=0.6.5, got {hub_app.APP_VERSION}"
+    assert hub_app.APP_VERSION == "0.6.6", f"Expected APP_VERSION=0.6.6, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
@@ -499,7 +499,7 @@ def test_app_constants_and_focus_matrix() -> str:
     assert hub_app.evaluate_auto_neighbor_transition(None, "yunguo", 0, gifted_ids={"yunguo"}) == (None, 0, None)
     assert hub_app.evaluate_auto_neighbor_transition("yunguo", "yunguo", 0, gifted_ids={"yunguo"}) == (None, 0, "clear")
 
-    return f"APP_VERSION=0.6.5, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs+auto-dismiss+skip-gifted OK, {checked}/48 focus cases OK"
+    return f"APP_VERSION=0.6.6, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs+auto-dismiss+skip-gifted OK, {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -549,7 +549,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "0.6.5", f"Bad version: {ping}"
+            assert ping["version"] == "0.6.6", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -644,23 +644,23 @@ def test_frontend_and_port_hygiene() -> str:
         "'transition: all' found in web/styles.css"
     )
     for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title", "btn-theme-quick"):
-        assert token in index_html, f"v0.6.5 element '{token}' missing in web/index.html"
+        assert token in index_html, f"v0.6.6 element '{token}' missing in web/index.html"
     for token in (
         "theme-dark", "color-scheme: dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
         ".biome-ocean .detail-ambient::before", "::-webkit-scrollbar", "is-recipe-link",
         "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle", "period-mood-strip",
     ):
-        assert token in styles_css, f"v0.6.5 style '{token}' missing in web/styles.css"
+        assert token in styles_css, f"v0.6.6 style '{token}' missing in web/styles.css"
     assert ".biome-ocean .ambient-layer::before" not in styles_css, (
         "Broken selector .biome-ocean .ambient-layer::before still present"
     )
     for token in (
         "btn-agora-missing", "data-timer-repeat", "Caçando agora", "Só noite", "Só dia",
         "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
-        "SVG_HEART", "Ama (máximo vínculo)", "Gosta (alternativas fáceis)",
+        "SVG_HEART", "Favoritos (máximo vínculo)", "Tags que gosta", "O que evitar", "Gosta (alternativas fáceis)",
         "neighbor_cleared", "btn-toggle-service-npcs",
     ):
-        assert token in app_js, f"v0.6.5 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v0.6.6 feature '{token}' missing in web/app.js"
     nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
     nb_map = {n["id"]: n for n in nbs}
     core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
@@ -671,6 +671,10 @@ def test_frontend_and_port_hygiene() -> str:
         assert nb.get("gift_icons"), f"{nid} missing gift_icons"
         for k, u in nb["gift_icons"].items():
             assert str(u).startswith("https://meowdb.com/"), f"{nid} bad gift_icon URL for {k}: {u}"
+    for nid in (*core_nbs, "frostia"):
+        nb = nb_map[nid]
+        assert nb.get("liked_tags"), f"{nid} missing liked_tags"
+        assert nb.get("disliked") and str(nb["disliked"]).strip() != "—", f"{nid} missing disliked"
 
     # 5. node --check web/app.js exits 0
     node_exe = shutil.which("node")
@@ -710,9 +714,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "0.6.5",
+            "0.6.6",
             "--data-version",
-            "2026.12.30.13",
+            "2026.12.30.14",
         ],
         capture_output=True,
         text=True,
@@ -722,8 +726,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "0.6.5"
-    assert manifest.get("data_version") == "2026.12.30.13"
+    assert manifest.get("app_version") == "0.6.6"
+    assert manifest.get("data_version") == "2026.12.30.14"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -738,7 +742,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.5, data=2026.12.30.13)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.6, data=2026.12.30.14)"
 
 
 def main() -> int:

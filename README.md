@@ -1,4 +1,4 @@
-# Petit Planet Hub v0.6.5
+# Petit Planet Hub v0.6.6
 
 Overlay leve e gratuito em **PT-BR** para **Petit Planet** (Windows 10/11). Sem anúncios, sem Overwolf e sem ler a memória do jogo.
 

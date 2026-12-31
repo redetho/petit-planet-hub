@@ -1,0 +1,23 @@
+# Progresso e caches locais (nunca sobem pro GitHub)
+data/user_state.json
+data/img_cache/
+data/wiki_image_index.json
+data/meowdb_image_index.json
+data/.watcher.lock
+.update_backup/
+
+# Python / venv / build
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+
+# Logs, temporários, testes legados com caminhos locais e atalho local
+*.log
+*.tmp
+Petit Planet Hub.lnk
+tests/verify_app.py
+tests/verify_v3.py

@@ -1,0 +1,84 @@
+{
+  "app_name": "Petit Planet Hub",
+  "app_version": "6.0.0",
+  "data_version": "2026.12.30.6",
+  "updated_at": "2026-12-30T21:18:46",
+  "notes": "Atualização do Petit Planet Hub.",
+  "files": {
+    "data/creatures.json": {
+      "sha256": "c5bca7310cbd428a9432b1aa9d06268b4707627184493d544c0e79b2a6fc4c80",
+      "size": 207898,
+      "kind": "data"
+    },
+    "data/neighbors.json": {
+      "sha256": "4b521629ccabd225be5a73efce52622134ebdfe6fbff1a6fa0e2f250d5bfc1ce",
+      "size": 8478,
+      "kind": "data"
+    },
+    "data/crops_flowers.json": {
+      "sha256": "93f42c0fe13daa0cb3bb94c6299b176f81984c8c252a0845b21b81795eb70a7f",
+      "size": 5891,
+      "kind": "data"
+    },
+    "data/recipes.json": {
+      "sha256": "459825c9d342f549dffe62e63c6394bf1a96b6aa64086427deafe51c90dfec66",
+      "size": 6442,
+      "kind": "data"
+    },
+    "web/index.html": {
+      "sha256": "cea72490b1157f36c14c198aea051a067ccc1420613ea85feda7a6ef8f6a2068",
+      "size": 9769,
+      "kind": "app"
+    },
+    "web/styles.css": {
+      "sha256": "2c0f2e8a8e29a3ddd1378b1b08aee0cc1d1b4220ee7af4d98f5155c343e8e090",
+      "size": 54911,
+      "kind": "app"
+    },
+    "web/app.js": {
+      "sha256": "754d072726472b9001285493bc6a8189c0e6e87c57c1e4511ddd58d0975a2868",
+      "size": 102596,
+      "kind": "app"
+    },
+    "web/icon.png": {
+      "sha256": "605f03ef7e892d7283cb3a4f1d20dba97db2ca3113fe13d03f4600608896677f",
+      "size": 122772,
+      "kind": "app"
+    },
+    "web/app.ico": {
+      "sha256": "34c9cec038a370f8f012ede686616721ff6a6a414a189fdae113964e2483ee66",
+      "size": 178195,
+      "kind": "app"
+    },
+    "app.py": {
+      "sha256": "61038ee6ca8cf25d5fdad735d4cc3365fdad1d6dd2866e7c4e411d015f1dd5ec",
+      "size": 55426,
+      "kind": "app"
+    },
+    "scanner.py": {
+      "sha256": "7083578f11e54e58e81bc605934857709304389448f6bce75fa9e130d0154c0c",
+      "size": 30639,
+      "kind": "app"
+    },
+    "storage.py": {
+      "sha256": "cbab85c4824748e0cf9c1f7f5c6443ed6b3962dc5af0d333f23f879835167940",
+      "size": 18407,
+      "kind": "app"
+    },
+    "image_resolver.py": {
+      "sha256": "39ea01eaa63fbdb2fa32fd240fbc3c14240135fe2197965825aca9509f3ac5c6",
+      "size": 17126,
+      "kind": "app"
+    },
+    "updater.py": {
+      "sha256": "ef22f43c97a9e2e87274c2796418c1126cd177d89febafaa0073272a1b6a2d58",
+      "size": 11250,
+      "kind": "app"
+    },
+    "game_watcher.pyw": {
+      "sha256": "d35347fbe560bfab3dcd4c8bb38eddfb784700a00a5e5e71c0f98c72a028891a",
+      "size": 8044,
+      "kind": "app"
+    }
+  }
+}

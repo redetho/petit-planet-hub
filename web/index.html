@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petit Planet Hub</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- GHOST PILL (fills 100% of 212x42 — zero outer box) -->
+  <div id="ghost-pill" class="ghost-pill" hidden>
+    <div id="pill-compact" class="pill-compact">
+      <div class="pill-drag pywebview-drag-region" id="pill-drag-area">
+        <span id="pill-status-dot" class="status-dot"></span>
+        <span id="pill-clock" class="mono-num">--:--</span>
+        <span id="pill-sep" class="pill-sep" aria-hidden="true">·</span>
+        <span id="pill-season">Inverno</span>
+        <span id="pill-extra" class="pill-extra mono-num" hidden></span>
+      </div>
+      <button id="btn-pill-expand" class="pill-kbd no-drag" type="button" title="Expandir (Ctrl+T)">Ctrl+T</button>
+    </div>
+
+    <!-- PILL NEIGHBOR CARD (336x174) -->
+    <div id="pill-neighbor-card" class="pill-neighbor-card" hidden>
+      <div class="pn-head pywebview-drag-region">
+        <img id="pn-avatar" class="avatar avatar-sm" alt="" />
+        <div class="pn-meta">
+          <div id="pn-name" class="pn-name">Vizinho</div>
+          <div id="pn-role" class="pn-role"></div>
+        </div>
+        <button id="btn-pn-close" class="icon-btn no-drag" type="button" title="Fechar"></button>
+      </div>
+      <div id="pn-gifts" class="pn-gifts"></div>
+      <div class="pn-foot">
+        <span id="pn-avoid" class="pn-avoid"></span>
+        <button id="btn-pn-gift" class="btn-solid btn-xs no-drag" type="button">Feito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL OVERLAY (410x680 — Calm, Cozy, Zero Clutter) -->
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-drag pywebview-drag-region">
+        <img src="/icon.png" alt="Petit Planet Hub" class="app-logo" />
+        <span id="header-clock" class="clock mono-num">--:--</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span id="header-season" class="header-season">Inverno</span>
+        <span id="header-alert" class="alert-chip" hidden></span>
+      </div>
+      <div class="topbar-actions no-drag">
+        <button id="btn-auto-watch" class="pill-toggle" type="button" title="Auto-detectar vizinho">
+          <span class="toggle-dot"></span>Auto
+        </button>
+        <input id="opacity-slider" class="opacity-slider no-drag" type="range" min="0.45" max="1" step="0.01" value="0.96" title="Opacidade da janela" aria-label="Opacidade" />
+        <button id="btn-collapse" class="icon-btn" type="button" title="Modo Pílula (Ctrl+T)" aria-label="Modo Pílula"></button>
+        <button id="btn-settings" class="icon-btn" type="button" title="Ajustes" aria-label="Ajustes"></button>
+        <button id="btn-close" class="icon-btn danger" type="button" title="Fechar" aria-label="Fechar"></button>
+      </div>
+    </header>
+
+    <!-- Auto Neighbor Quick Banner -->
+    <section id="neighbor-banner" class="neighbor-banner" hidden>
+      <img id="nb-avatar" class="avatar avatar-md" alt="" />
+      <div class="nb-body">
+        <div class="nb-title-row">
+          <strong id="nb-name">Vizinho</strong>
+          <span id="nb-source" class="tag">Auto</span>
+        </div>
+        <div id="nb-gifts" class="nb-gifts"></div>
+        <div id="nb-extra" class="nb-extra" hidden></div>
+      </div>
+      <div class="nb-actions">
+        <button id="btn-nb-gift" class="btn-solid btn-xs" type="button">Feito</button>
+        <button id="btn-nb-close" class="icon-btn" type="button" title="Dispensar" aria-label="Dispensar"></button>
+      </div>
+    </section>
+
+    <!-- 4 Simple Tabs with Sliding Indicator -->
+    <nav class="tabs" role="tablist" aria-label="Seções principais">
+      <button class="tab is-active" data-tab="agora" role="tab" aria-selected="true" type="button">Agora</button>
+      <button class="tab" data-tab="omnifolio" role="tab" aria-selected="false" type="button">Omnifólio</button>
+      <button class="tab" data-tab="vizinhos" role="tab" aria-selected="false" type="button">Vizinhos</button>
+      <button class="tab" data-tab="diarias" role="tab" aria-selected="false" type="button">Diárias</button>
+      <span id="tab-indicator" class="tab-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <!-- Scrollable Tab Content -->
+    <main id="content" class="content"></main>
+
+    <!-- Ambient Detail Slide-Over Sheet -->
+    <div id="detail-sheet" class="detail-sheet" hidden role="dialog" aria-modal="true" aria-label="Detalhes do item"></div>
+
+    <!-- Dreamcrown & Flowers Guide Modal -->
+    <div id="guide-modal" class="drawer-backdrop is-center" hidden role="dialog" aria-modal="true" aria-label="Guia Dreamcrown e Flores">
+      <div class="modal-card">
+        <div class="drawer-head">
+          <strong id="guide-modal-title">Guia Dreamcrown &amp; Flores</strong>
+          <button id="btn-guide-close" class="icon-btn" type="button" aria-label="Fechar guia"></button>
+        </div>
+        <div id="guide-modal-body" class="drawer-body"></div>
+      </div>
+    </div>
+
+    <footer class="statusbar">
+      <span id="reset-line" class="reset-line">Reset 08:00 · <span id="reset-countdown" class="mono-num">--</span></span>
+      <span class="footer-hints"><kbd>Ctrl+T</kbd> Pílula · <kbd>Ctrl+K</kbd> Busca</span>
+    </footer>
+  </div>
+
+  <!-- Settings & Remote Updater Drawer -->
+  <div id="settings-backdrop" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Ajustes">
+    <div class="drawer">
+      <div class="drawer-head">
+        <strong>Ajustes</strong>
+        <button id="btn-settings-close" class="icon-btn" type="button" aria-label="Fechar ajustes"></button>
+      </div>
+      <div class="drawer-body">
+        <div class="setting-group">
+          <div class="group-title">Exibição</div>
+          <label class="setting-row">
+            <span>Tema Noite Estrelada</span>
+            <input id="opt-dark-theme" class="switch" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>Sons suaves</span>
+            <input id="opt-sound" class="switch" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>Esconder no Alt+Tab</span>
+            <input id="opt-alt-tab" class="switch" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>Sempre no topo</span>
+            <input id="opt-pin" class="switch" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>Auto-detectar vizinhos</span>
+            <input id="opt-auto-watch" class="switch" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>Mostrar meta de Dough</span>
+            <input id="opt-show-dough" class="switch" type="checkbox" />
+          </label>
+          <div class="setting-row">
+            <span>Estação atual</span>
+            <select id="opt-season" class="select select-sm">
+              <option value="spring">Primavera</option>
+              <option value="summer">Verão</option>
+              <option value="autumn">Outono</option>
+              <option value="winter">Inverno</option>
+            </select>
+          </div>
+          <div class="setting-actions">
+            <button id="btn-restore-dailies" class="btn-outline btn-xs" type="button">Restaurar diárias</button>
+            <button id="btn-clear-img-cache" class="btn-outline btn-xs" type="button">Limpar cache de fotos</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="group-title">Atalhos</div>
+          <div class="shortcut-grid">
+            <div class="shortcut-item"><kbd>1</kbd>–<kbd>4</kbd><span>Trocar aba</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+K</kbd><span>Buscar</span></div>
+            <div class="shortcut-item"><kbd>←</kbd><kbd>→</kbd><span>Folhear</span></div>
+            <div class="shortcut-item"><kbd>P</kbd><span>Caçar</span></div>
+            <div class="shortcut-item"><kbd>Esc</kbd><span>Voltar</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+T</kbd><span>Pílula</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Shift+V</kbd><span>Vizinho</span></div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="group-title">Atualização Remota (GitHub)</div>
+          <input id="opt-manifest-url" class="input" type="url" placeholder="https://raw.githubusercontent.com/.../manifest.json" />
+          <div class="setting-actions">
+            <button id="btn-update-save" class="btn-outline btn-xs" type="button">Verificar</button>
+            <button id="btn-update-apply" class="btn-solid btn-xs" type="button" hidden>Atualizar</button>
+          </div>
+          <div id="update-status" class="meta-muted">v6.0.0</div>
+        </div>
+
+        <div class="setting-group">
+          <div class="group-title">Backup JSON</div>
+          <div class="setting-actions">
+            <button id="btn-export-json" class="btn-outline btn-xs" type="button">Exportar</button>
+            <label class="btn-outline btn-xs file-btn">Importar<input id="input-import-json" type="file" accept=".json" hidden /></label>
+          </div>
+          <div id="cache-stats-line" class="meta-muted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+[
+  {
+    "id": "yunguo",
+    "name": "Yunguo",
+    "aliases": ["Yunguo", "Yun guo"],
+    "role_pt": "Companheira inicial do planeta",
+    "loved_gifts": [
+      "Apple (Maçã)",
+      "Bamboo Log (Tora de Bambu)",
+      "Bamboo Apple Slushie",
+      "Granny's Veggie Fried Rice",
+      "Apple Bamboo Fertilizer"
+    ],
+    "liked_tags": ["Bambu", "Frutas", "Caseiro"],
+    "disliked": "—",
+    "tip_pt": "Muito fácil de agradar logo no começo com maçãs e bambu."
+  },
+  {
+    "id": "isaki",
+    "name": "Isaki",
+    "aliases": ["Isaki"],
+    "role_pt": "Treinador de besouros",
+    "loved_gifts": [
+      "Kabuto Beetle (Besouro Kabuto)",
+      "Qualquer Besouro (Any Beetle)",
+      "Kabuto Rice Bun",
+      "Rustic Dog House",
+      "Golden Daikabutomaru Statue"
+    ],
+    "liked_tags": ["Besouros", "Insetos", "Rústico"],
+    "disliked": "—",
+    "tip_pt": "Guarde sempre Besouros Kabuto extras para presentear todo dia."
+  },
+  {
+    "id": "msafiri",
+    "name": "Msafiri",
+    "aliases": ["Msafiri"],
+    "role_pt": "Fazendeiro rústico",
+    "loved_gifts": [
+      "Grainharvester's Haystacks",
+      "Yellowbloom Potted Cactus",
+      "Rustic Wooden Fence (Brown)"
+    ],
+    "liked_tags": ["Rústico", "Marrom", "Fazenda"],
+    "disliked": "Banheiras (Bathtubs)",
+    "tip_pt": "Prefere itens de fazenda e madeira em tom marrom. Evite banheiras!"
+  },
+  {
+    "id": "dorjelang",
+    "name": "Dorjelang",
+    "aliases": ["Dorjelang", "Dorje"],
+    "role_pt": "Especialista em ervas e grelhados",
+    "loved_gifts": [
+      "Caterpillar Fungus Herbal Remedy",
+      "Cloudherder's Hatmaking Chest",
+      "Sizzling Mixed Fruit Skewers (Grilled)",
+      "Steamed Seafood (Frutos do Mar no Vapor)"
+    ],
+    "liked_tags": ["Ervas", "Grelhado", "Frutos do Mar"],
+    "disliked": "—",
+    "tip_pt": "Steamed Seafood do farm de praia já serve como presente top."
+  },
+  {
+    "id": "manna",
+    "name": "Manna",
+    "aliases": ["Manna"],
+    "role_pt": "Tecnologia e bebidas frutadas",
+    "loved_gifts": [
+      "Professional Projector",
+      "Peach Grove Master Wooden Dummy",
+      "Aromatic Fruit Tea (Chá Frutado)",
+      "Dazzling Juice"
+    ],
+    "liked_tags": ["Chás", "Sucos", "Profissional/Tech"],
+    "disliked": "—",
+    "tip_pt": "Aromatic Fruit Tea é barato de fazer e sobe vínculo rápido."
+  },
+  {
+    "id": "harpeno",
+    "name": "Harpeno",
+    "aliases": ["Harpeno"],
+    "role_pt": "Fã de infraestrutura moderna e mariscos",
+    "loved_gifts": [
+      "EV Charging Station",
+      "Carapulcra",
+      "Steamed Seafood",
+      "Rustic Wooden Fence"
+    ],
+    "liked_tags": ["Moderno", "Frutos do Mar", "Madeira"],
+    "disliked": "—",
+    "tip_pt": "Steamed Seafood resolve fácil sem gastar móveis caros."
+  },
+  {
+    "id": "tika",
+    "name": "Tika",
+    "aliases": ["Tika"],
+    "role_pt": "Amante de frutas de árvore",
+    "loved_gifts": [
+      "Avocado Mango (Manga-Abacate)",
+      "Plum (Ameixa)",
+      "Frutas frescas de árvore (variadas)"
+    ],
+    "liked_tags": ["Frutas de Árvore", "Fresco"],
+    "disliked": "—",
+    "tip_pt": "Sempre colha frutas das árvores para dar diariamente à Tika."
+  },
+  {
+    "id": "heyu",
+    "name": "Heyu",
+    "aliases": ["Heyu"],
+    "role_pt": "Doces e sementes de pinheiro",
+    "loved_gifts": [
+      "Welcoming Pine Seed (Semente de Pinheiro)",
+      "Wheat Cake (Bolo de Trigo)"
+    ],
+    "liked_tags": ["Doces", "Sementes"],
+    "disliked": "—",
+    "tip_pt": "Trigo (1 dia) virando Wheat Cake é barato e eficiente."
+  },
+  {
+    "id": "medowlyn",
+    "name": "Medowlyn",
+    "aliases": ["Medowlyn", "Meadowlyn"],
+    "role_pt": "Apaixonada por flores silvestres",
+    "loved_gifts": [
+      "Wildgrass Flowers (Qualquer flor silvestre)"
+    ],
+    "liked_tags": ["Flores", "Silvestre"],
+    "disliked": "—",
+    "tip_pt": "Colher flor custa 0 energia — presente mais fácil do jogo!"
+  },
+  {
+    "id": "rebella",
+    "name": "Rebella",
+    "aliases": ["Rebella"],
+    "role_pt": "Fã de sopas e pratos salgados",
+    "loved_gifts": [
+      "Catch of the Day Soup (Carne, Peixe, Leite, Ovo ou Ouriço)",
+      "Steamed Egg with Hamburg Steak"
+    ],
+    "liked_tags": ["Sopas", "Peixes", "Ovos/Carne"],
+    "disliked": "—",
+    "tip_pt": "Use direto o Catch of the Day Soup do seu farm de pesca!"
+  },
+  {
+    "id": "frostia",
+    "name": "Frostia",
+    "aliases": ["Frostia"],
+    "role_pt": "Estudiosa mística de astronomia (raposa de 3 caudas)",
+    "loved_gifts": [
+      "Glistening Fruit Pie",
+      "Snowcone Plushie",
+      "Quill Pen & Astrology Book",
+      "Realm of Stars Ballgown"
+    ],
+    "liked_tags": ["Roxo", "Livros", "Astronomia", "Borboletas"],
+    "disliked": "Itens rústicos pesados",
+    "tip_pt": "Adora tudo ligado a estrelas, livros, cor roxa e borboletas capturadas."
+  },
+  {
+    "id": "mobai",
+    "name": "Mobai",
+    "aliases": ["Mobai", "Mo Bai"],
+    "role_pt": "Coordenador do planeta (NPC fixo / sem trilha diária)",
+    "loved_gifts": [
+      "Não usa trilha de presentes diários (NPC de serviço)",
+      "Missões de infraestrutura do planeta"
+    ],
+    "liked_tags": ["Planejamento", "Construção", "Loomi"],
+    "disliked": "—",
+    "tip_pt": "NPC central de gestão do planeta: fale com ele para desbloquear melhorias e Stardash."
+  },
+  {
+    "id": "elsasani",
+    "name": "Elsasani",
+    "aliases": ["Elsasani", "Elsa"],
+    "role_pt": "Piloto da Starsea Voyage (NPC fixo)",
+    "loved_gifts": [
+      "Não usa trilha de presentes diários (Piloto de Viagem)",
+      "Expedições Starsea Voyage"
+    ],
+    "liked_tags": ["Starsea", "Corrida", "Ilhotas"],
+    "disliked": "—",
+    "tip_pt": "Gerencia viagens para ilhotas (Hexia, Taffeh, Ilhotas sazonais). Fale com ela para explorar!"
+  },
+  {
+    "id": "trixie",
+    "name": "Trixie",
+    "aliases": ["Trixie"],
+    "role_pt": "Coordenadora de eventos e Galactic Bazaar",
+    "loved_gifts": [
+      "Não usa trilha de presentes diários (NPC de Eventos)",
+      "Eventos de temporada & Parades"
+    ],
+    "liked_tags": ["Eventos", "Galactic Bazaar", "Decoração"],
+    "disliked": "—",
+    "tip_pt": "Anuncia eventos sazonais e atividades no Galactic Bazaar."
+  },
+  {
+    "id": "glenn",
+    "name": "Glenn",
+    "aliases": ["Glenn"],
+    "role_pt": "Mercador da loja geral (Hot Pick diário)",
+    "loved_gifts": [
+      "Compra diária de Hot Pick (2× Dough)",
+      "Sementes & itens da loja"
+    ],
+    "liked_tags": ["Comércio", "Hot Pick", "Sementes"],
+    "disliked": "—",
+    "tip_pt": "Confira o item em dobro (2× Dough) do Glenn todo dia antes de vender tudo!"
+  },
+  {
+    "id": "amelie",
+    "name": "Amelie",
+    "aliases": ["Amelie", "Amélie"],
+    "role_pt": "Vizinha viajante de confeitaria e chás florais",
+    "loved_gifts": [
+      "Aromatic Fruit Tea",
+      "Wheat Cake",
+      "Flores Tingidas (Roseate / Lilac)",
+      "Doces de fruta"
+    ],
+    "liked_tags": ["Chás", "Confeitaria", "Flores", "Pastel"],
+    "disliked": "Pratos muito apimentados",
+    "tip_pt": "Aromatic Fruit Tea e flores tingidas do jardim são fáceis de manter em estoque."
+  },
+  {
+    "id": "luno",
+    "name": "Luno",
+    "aliases": ["Luno"],
+    "role_pt": "Colecionador noturno de conchas e vaga-lumes",
+    "loved_gifts": [
+      "Vaga-Lume / Mariposas noturnas",
+      "Ostra-Pérola / Conchas raras",
+      "Steamed Seafood"
+    ],
+    "liked_tags": ["Noturno", "Praia", "Luminoso"],
+    "disliked": "—",
+    "tip_pt": "Mais ativo à noite; mariscos da varredura noturna rendem ótimo vínculo."
+  },
+  {
+    "id": "kiki",
+    "name": "Kiki",
+    "aliases": ["Kiki"],
+    "role_pt": "Artista botânica e decoradora",
+    "loved_gifts": [
+      "Radiant / Dreamcrown Crops",
+      "Flores coloridas (Jade / Azure)",
+      "Dazzling Juice"
+    ],
+    "liked_tags": ["Botânica", "Cores", "Sucos", "Arte"],
+    "disliked": "Lixo ou ervas daninhas",
+    "tip_pt": "Flores cultivadas e Dazzling Juice combinam bem com o perfil botânico."
+  },
+  {
+    "id": "bramble",
+    "name": "Bramble",
+    "aliases": ["Bramble"],
+    "role_pt": "Guardião da floresta e entalhador",
+    "loved_gifts": [
+      "Mushroom Soup (Sopa de Cogumelos)",
+      "Madeira trabalhada / Móveis rústicos",
+      "Besouros de tronco"
+    ],
+    "liked_tags": ["Floresta", "Cogumelos", "Madeira", "Rústico"],
+    "disliked": "Itens plásticos modernos",
+    "tip_pt": "Mushroom Soup (2× cogumelo) é super barata e combina com o gosto florestal."
+  }
+]

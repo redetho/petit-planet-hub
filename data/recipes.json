@@ -1,0 +1,141 @@
+{
+  "cooking_recipes": [
+    {
+      "id": "catch_of_the_day_soup",
+      "name_en": "Catch of the Day Soup",
+      "name_pt": "Sopa da Pesca do Dia",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 1 • Simples",
+      "ingredients": ["2× Peixe (água doce ou salgada)"],
+      "effect_pt": "+40 Energia • Aumenta valor em Dough (+30% com proficiência)",
+      "tip_pt": "Use peixes baratos (Anchova, Carpa, Barrigudinho) para lucrar mais e presentear Rebella."
+    },
+    {
+      "id": "steamed_seafood",
+      "name_en": "Steamed Seafood",
+      "name_pt": "Frutos do Mar no Vapor",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 2 • Simples",
+      "ingredients": ["2× Marisco / Fruto do Mar (Caranguejo, Camarão, Concha, Ouriço)"],
+      "effect_pt": "+45 Energia • Presente favorito de Dorjelang e Harpeno",
+      "tip_pt": "Transforme mariscos comuns da praia em prato pronto para lucro e amizade."
+    },
+    {
+      "id": "aromatic_fruit_tea",
+      "name_en": "Aromatic Fruit Tea",
+      "name_pt": "Chá Aromático de Frutas",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 1 • Simples",
+      "ingredients": ["2× Fruta (Maçã, Ameixa, Pitaya, Frutas de árvore)"],
+      "effect_pt": "+30 Energia • Presente favorito da Manna",
+      "tip_pt": "Receita barata de custo zero usando frutas das árvores do planeta."
+    },
+    {
+      "id": "bamboo_apple_slushie",
+      "name_en": "Bamboo Apple Slushie",
+      "name_pt": "Raspadinha de Maçã e Bambu",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Secreta • Sobremesa",
+      "ingredients": ["1× Broto de Bambu", "1× Fruta Roxa/Premium (Maçã de alta qualidade)"],
+      "effect_pt": "Restaura Energia + Buff Mighty Strike I • Favorito da Yunguo",
+      "tip_pt": "Excelente para recuperar energia rápido durante colheita e corte de madeira."
+    },
+    {
+      "id": "wheat_cake",
+      "name_en": "Wheat Cake",
+      "name_pt": "Bolo de Trigo",
+      "cookware": "Oven (Forno)",
+      "level": "Simples • Confeitaria",
+      "ingredients": ["1× Grão (Trigo)", "1× Ovo"],
+      "effect_pt": "+35 Energia • Presente favorito do Heyu",
+      "tip_pt": "Trigo cresce em 1 dia: ótimo ciclo rápido para presentear Heyu diariamente."
+    },
+    {
+      "id": "kabuto_rice_bun",
+      "name_en": "Kabuto Rice Bun",
+      "name_pt": "Pãozinho de Arroz Kabuto",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Secreta • Ensinada por Isaki",
+      "ingredients": ["1× Arroz Premium (Roxo)", "1× Fruta"],
+      "effect_pt": "Restaura Energia • Presente favorito do Isaki",
+      "tip_pt": "Receita desbloqueada com Isaki; use arroz de 1 dia de qualidade roxa."
+    },
+    {
+      "id": "dazzling_juice",
+      "name_en": "Dazzling Juice",
+      "name_pt": "Suco Deslumbrante",
+      "cookware": "Blender (Liquidificador)",
+      "level": "Bebida • Refrescante",
+      "ingredients": ["Frutas variadas (ex: Pitaya / Maracujá / Mirtilo)"],
+      "effect_pt": "Restaura Energia • Presente favorito da Manna",
+      "tip_pt": "Ótimo destino para sobras de frutas multi-colheita como Maracujá e Mirtilo."
+    },
+    {
+      "id": "sizzling_mixed_fruit_skewers",
+      "name_en": "Sizzling Mixed Fruit Skewers",
+      "name_pt": "Espetinho Grelhado de Frutas Mistas",
+      "cookware": "Grill (Grelha)",
+      "level": "Grelhado",
+      "ingredients": ["2× Frutas diferentes"],
+      "effect_pt": "Restaura Energia • Presente favorito do Dorjelang",
+      "tip_pt": "Fácil de preparar quando você já está colhendo frutas variadas."
+    },
+    {
+      "id": "grannys_veggie_fried_rice",
+      "name_en": "Granny's Veggie Fried Rice",
+      "name_pt": "Arroz Frito Caseiro da Vovó",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 8 • Banquete",
+      "ingredients": ["1× Cenoura", "1× Tomate", "1× Repolho", "1× Grão (Arroz ou Trigo)"],
+      "effect_pt": "Alta Energia + Valor elevado • Favorito da Yunguo",
+      "tip_pt": "Aproveita os vegetais multi-colheita do jardim em um único prato de alto valor."
+    },
+    {
+      "id": "mushroom_soup",
+      "name_en": "Mushroom Soup",
+      "name_pt": "Sopa de Cogumelos",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 1 • Simples",
+      "ingredients": ["2× Cogumelo"],
+      "effect_pt": "+30 Energia • Custo zero de energia para coletar",
+      "tip_pt": "Use cogumelos silvestres colhidos pelo mapa para energia barata."
+    },
+    {
+      "id": "jumbo_fish_temaki",
+      "name_en": "Jumbo Fish Temaki",
+      "name_pt": "Temaki Gigante de Peixe",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 5 • Assinatura",
+      "ingredients": ["1× Peixe de Água Salgada", "1× Vegetal", "1× Plump Rice (Arroz Roxo)"],
+      "effect_pt": "Alta Energia + Buff Quick Tilling II (ara mais rápido!)",
+      "tip_pt": "Prepare antes de replantar grandes canteiros para acelerar o trabalho na enxada."
+    },
+    {
+      "id": "seabreeze_lobster_stew",
+      "name_en": "Seabreeze Lobster Stew",
+      "name_pt": "Ensopado de Lagosta Brisa do Mar",
+      "cookware": "Cooking Pot (Panela)",
+      "level": "Lv. 8 • Banquete",
+      "ingredients": ["1× Lagosta (Rara+)", "1× Peixe de Água Doce", "1× Marisco", "1× Cogumelo"],
+      "effect_pt": "Buff Angler's Strength (facilita pesca de peixes raros)",
+      "tip_pt": "Guarde para sessões focadas em peixes dourados/raros como Celacanto e Atum."
+    }
+  ],
+  "economy_tips": [
+    {
+      "id": "proficiency_30",
+      "title_pt": "Proficiência Culinária (+30% de Dough)",
+      "summary_pt": "Subir proficiência na cozinha dá até +30% de valor nos pratos. Cozinhe peixes e mariscos comuns (20–60 Dough) para multiplicar o retorno; peixes muito raros (250+ Dough) geralmente valem mais vendidos crus."
+    },
+    {
+      "id": "galactic_bazaar",
+      "title_pt": "Galactic Bazaar & Hot Pick do Glenn",
+      "summary_pt": "Sempre cheque o Hot Pick do Glenn (paga 2× Dough pelo item do dia) e as barracas do Galactic Bazaar antes de liquidar seu estoque de frutas, pratos ou criaturas."
+    },
+    {
+      "id": "starsea_voyage",
+      "title_pt": "Starsea Voyage (Ilhotas Hexia / Taffeh / Sazonais)",
+      "summary_pt": "Use a Starsea Voyage com Elsasani para farmar espécies exclusivas de região (Hexia, Taffeh, Ilhotas de Neve) que não nascem no planeta base e pagam 180–310 Dough."
+    }
+  ]
+}

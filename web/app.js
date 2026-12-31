@@ -69,9 +69,9 @@
       sound_enabled: true,
       theme: "light",
       remote_manifest_url: "",
-      data_version: "2026.12.30.12"
+      data_version: "2026.12.30.13"
     },
-    appVersion: "0.6.4",
+    appVersion: "0.6.5",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -777,6 +777,9 @@
   }
 
   function showNeighborPopup(nb, source = "Auto") {
+    if ((source === "auto_watcher" || source === "Auto") && (state.data.gifted_neighbors || []).includes(nb.id)) {
+      return;
+    }
     state.activeNeighbor = nb;
     state.activeNeighborSource = source === "hotkey" ? "Ctrl+Shift+V" : source === "manual" ? "Manual" : "Auto";
     syncChrome();
@@ -927,6 +930,13 @@
       syncChrome();
       if (!triggerEl) renderTab();
       if (state.detail) renderDetail(false);
+      if (nowGifted && state.activeNeighbor?.id === id) {
+        setTimeout(() => {
+          if (state.activeNeighbor?.id === id && (state.data.gifted_neighbors || []).includes(id)) {
+            dismissNeighbor();
+          }
+        }, 550);
+      }
     } catch (e) {
       toast(e.message || "Erro ao salvar");
     }
@@ -2265,7 +2275,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "0.6.4";
+      state.appVersion = boot.app_version || "0.6.5";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

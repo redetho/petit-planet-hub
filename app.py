@@ -26,7 +26,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "0.6.4"
+APP_VERSION = "0.6.5"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -1470,10 +1470,14 @@ def evaluate_auto_neighbor_transition(
     miss_streak: int,
     *,
     miss_limit: int = 2,
+    gifted_ids: Any = None,
 ) -> tuple[str | None, int, str | None]:
     """Pure state transition for auto neighbor popup: returns (next_active_id, next_miss, action)."""
+    gifted_set = {str(g).strip().lower() for g in (gifted_ids or ())}
+    if active_id and str(active_id).strip().lower() in gifted_set:
+        return None, 0, "clear"
     det = str(detected_id or "").strip().lower()
-    if det and det not in NON_GIFTABLE_NPC_IDS:
+    if det and det not in NON_GIFTABLE_NPC_IDS and det not in gifted_set:
         if det != active_id:
             return det, 0, "show"
         return active_id, 0, None
@@ -1509,6 +1513,14 @@ def _auto_neighbor_watcher_loop(controller: HubController) -> None:
                     controller.emit_event("neighbor_cleared", {"source": "auto_watcher"})
                 continue
 
+            gifted_set = {str(g).strip().lower() for g in (state.get("gifted_neighbors") or [])}
+            if active_neighbor_id and active_neighbor_id in gifted_set:
+                active_neighbor_id = None
+                miss_streak = 0
+                controller.deactivate_neighbor_card_if_pill(state)
+                controller.emit_event("neighbor_cleared", {"source": "auto_watcher"})
+                continue
+
             pil_img = scanner.capture_dialogue_roi_image()
             curr_sig = scanner.compute_roi_signature(pil_img)
             changed = scanner.roi_changed(prev_sig, curr_sig)
@@ -1521,6 +1533,7 @@ def _auto_neighbor_watcher_loop(controller: HubController) -> None:
             neighbors = [
                 n for n in storage.load_neighbors()
                 if str(n.get("id", "")).strip().lower() not in NON_GIFTABLE_NPC_IDS
+                and str(n.get("id", "")).strip().lower() not in gifted_set
             ]
             result = scanner.detect_neighbor_from_pil(pil_img, neighbors)
             detected_id = None
@@ -1528,7 +1541,7 @@ def _auto_neighbor_watcher_loop(controller: HubController) -> None:
                 detected_id = str(result["neighbor"].get("id", "")).strip().lower() or None
 
             active_neighbor_id, miss_streak, action = evaluate_auto_neighbor_transition(
-                active_neighbor_id, detected_id, miss_streak, miss_limit=2
+                active_neighbor_id, detected_id, miss_streak, miss_limit=2, gifted_ids=gifted_set
             )
             if action == "show":
                 controller.activate_neighbor_card_if_pill(state)

@@ -12,10 +12,10 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Petit Planet Hub Instalador")]
-[assembly: AssemblyDescription("Instalador oficial em PT-BR para Petit Planet Hub v0.6.4")]
+[assembly: AssemblyDescription("Instalador oficial em PT-BR para Petit Planet Hub v0.6.5")]
 [assembly: AssemblyProduct("Petit Planet Hub")]
-[assembly: AssemblyVersion("0.6.4.0")]
-[assembly: AssemblyFileVersion("0.6.4.0")]
+[assembly: AssemblyVersion("0.6.5.0")]
+[assembly: AssemblyFileVersion("0.6.5.0")]
 
 namespace PetitPlanetHubInstaller
 {
@@ -24,8 +24,8 @@ namespace PetitPlanetHubInstaller
         public const string RepoZipUrl = "https://github.com/redetho/petit-planet-hub/archive/refs/heads/main.zip";
         public const string ManifestUrl = "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json";
         public const string PythonInstallerUrl = "https://www.python.org/ftp/python/3.13.2/python-3.13.2-amd64.exe";
-        public const string AppTitle = "Petit Planet Hub v0.6.4";
-        public const string DefaultDataVersion = "2026.12.30.12";
+        public const string AppTitle = "Petit Planet Hub v0.6.5";
+        public const string DefaultDataVersion = "2026.12.30.13";
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool AttachConsole(int dwProcessId);
@@ -414,7 +414,7 @@ namespace PetitPlanetHubInstaller
         private void DownloadFile(string url, string destPath)
         {
             HttpWebRequest req = (HttpWebRequest)WebRequest.Create(url);
-            req.UserAgent = "PetitPlanetHub-Installer/0.6.4";
+            req.UserAgent = "PetitPlanetHub-Installer/0.6.5";
             req.AllowAutoRedirect = true;
             req.Timeout = 60000;
             req.ReadWriteTimeout = 60000;

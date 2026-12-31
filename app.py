@@ -24,7 +24,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "6.0.0"
+APP_VERSION = "6.0.1"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent

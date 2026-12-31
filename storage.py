@@ -75,7 +75,7 @@ def default_state(now: datetime | None = None) -> dict[str, Any]:
         "theme": "light",
         "remote_manifest_url": "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json",
         "auto_check_updates": True,
-        "data_version": "2026.12.30.6",
+        "data_version": "2026.12.30.7",
     }
 
 

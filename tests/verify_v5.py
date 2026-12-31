@@ -350,7 +350,7 @@ def test_real_user_state_integrity() -> str:
 
 
 def test_app_constants_and_focus_matrix() -> str:
-    assert hub_app.APP_VERSION == "6.0.0", f"Expected APP_VERSION=6.0.0, got {hub_app.APP_VERSION}"
+    assert hub_app.APP_VERSION == "6.0.1", f"Expected APP_VERSION=6.0.1, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
@@ -399,7 +399,7 @@ def test_app_constants_and_focus_matrix() -> str:
                                 )
                             assert ctrl.manual_open == manual_open
 
-    return f"APP_VERSION=6.0.0, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), {checked}/48 focus cases OK"
+    return f"APP_VERSION=6.0.1, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -449,7 +449,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "6.0.0", f"Bad version: {ping}"
+            assert ping["version"] == "6.0.1", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -557,8 +557,19 @@ def test_frontend_and_port_hygiene() -> str:
     for token in (
         "btn-agora-missing", "data-timer-repeat", "Caçando agora", "Só noite", "Só dia",
         "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
+        "SVG_HEART", "Ama (máximo vínculo)", "Gosta (alternativas fáceis)",
     ):
-        assert token in app_js, f"v6.0 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v6.0.1 feature '{token}' missing in web/app.js"
+    nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
+    nb_map = {n["id"]: n for n in nbs}
+    core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
+    for nid in core_nbs:
+        nb = nb_map[nid]
+        assert nb.get("loved_gifts"), f"{nid} missing loved_gifts"
+        assert "liked_gifts" in nb, f"{nid} missing liked_gifts"
+        assert nb.get("gift_icons"), f"{nid} missing gift_icons"
+        for k, u in nb["gift_icons"].items():
+            assert str(u).startswith("https://meowdb.com/"), f"{nid} bad gift_icon URL for {k}: {u}"
 
     # 5. node --check web/app.js exits 0
     node_exe = shutil.which("node")
@@ -598,9 +609,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "6.0.0",
+            "6.0.1",
             "--data-version",
-            "2026.12.30.6",
+            "2026.12.30.7",
         ],
         capture_output=True,
         text=True,
@@ -610,8 +621,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "6.0.0"
-    assert manifest.get("data_version") == "2026.12.30.6"
+    assert manifest.get("app_version") == "6.0.1"
+    assert manifest.get("data_version") == "2026.12.30.7"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -626,7 +637,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=6.0.0, data=2026.12.30.6)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=6.0.1, data=2026.12.30.7)"
 
 
 def main() -> int:

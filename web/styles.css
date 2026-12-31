@@ -2138,3 +2138,49 @@ body.theme-dark .topbar > * {
   from { opacity: 0.42; }
   to { opacity: 0.92; }
 }
+
+/* Neighbor Loved (Ama) vs Liked (Gosta) gift hierarchy */
+.section-label.is-loved-label {
+  color: #B43757;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.section-label.is-loved-label svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+.tag.is-loved {
+  background: #FDEEF2;
+  border-color: #F2C4D0;
+  color: #591D2C;
+  font-weight: 600;
+}
+.tag.is-liked {
+  background: var(--surface-soft);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+.nb-heart {
+  display: inline-flex;
+  align-items: center;
+  color: #C84467;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.nb-heart svg {
+  width: 10px;
+  height: 10px;
+}
+body.theme-dark .section-label.is-loved-label {
+  color: #FF9EB5;
+}
+body.theme-dark .tag.is-loved {
+  background: rgba(232, 108, 140, 0.16);
+  border-color: rgba(242, 146, 172, 0.36);
+  color: #FFE4EA;
+}
+body.theme-dark .nb-heart {
+  color: #FF8DA8;
+}

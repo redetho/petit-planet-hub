@@ -32,6 +32,7 @@
   const SVG_COLLAPSE = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>`;
   const SVG_GEAR = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`;
   const SVG_STAR = `<svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.9 6.03 6.64.94-4.82 4.67 1.15 6.61L12 17.5l-5.87 3.15 1.15-6.61L2.46 9.37l6.64-.94L12 2.4z"/></svg>`;
+  const SVG_HEART = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
   const SVG_SUN = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
   const SVG_MOON = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>`;
   const SVG_SCAN = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -70,7 +71,7 @@
       remote_manifest_url: "",
       data_version: "2026.12.30.1"
     },
-    appVersion: "6.0.0",
+    appVersion: "6.0.1",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -621,13 +622,17 @@
     }) || null;
   }
 
-  function giftChip(text) {
+  function giftChip(text, nb = null, tier = "loved") {
+    const clean = cleanGift(text);
+    const icons = nb?.gift_icons || {};
+    const directUrl = icons[text] || icons[clean] || null;
     const recipe = findRecipeByGift(text);
-    const img = `<img class="thumb-xs" src="${imgSrc("gift", cleanGift(text))}" alt="" loading="lazy" />`;
+    const tierCls = tier === "liked" ? "is-liked" : "is-loved";
+    const img = `<img class="thumb-xs" src="${imgSrc("gift", clean, directUrl)}" alt="" loading="lazy" />`;
     if (recipe) {
-      return `<button class="tag is-recipe-link no-drag" type="button" data-open-recipe="${esc(recipe.id)}" title="Ver receita: ${esc(recipe.name_pt || recipe.name_en)}">${img}${esc(text)}<span class="recipe-link-dot" aria-hidden="true">${SVG_SPARK}</span></button>`;
+      return `<button class="tag ${tierCls} is-recipe-link no-drag" type="button" data-open-recipe="${esc(recipe.id)}" title="Ver receita: ${esc(recipe.name_pt || recipe.name_en)}">${img}${esc(text)}<span class="recipe-link-dot" aria-hidden="true">${SVG_SPARK}</span></button>`;
     }
-    return `<span class="tag">${img}${esc(text)}</span>`;
+    return `<span class="tag ${tierCls}">${img}${esc(text)}</span>`;
   }
 
   function renderNeighborPopups() {
@@ -654,16 +659,18 @@
     $("#nb-avatar").src = av;
     $("#nb-name").textContent = nb.name;
     $("#nb-source").textContent = state.activeNeighborSource;
-    $("#nb-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map(giftChip).join("");
-    $("#nb-extra").textContent = avoid;
-    $("#nb-extra").hidden = !avoid;
+    $("#nb-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map((g) => giftChip(g, nb, "loved")).join("");
+    const likedAlt = (nb.liked_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
+    const extraLine = avoid || (likedAlt ? `Gosta: ${likedAlt}` : "");
+    $("#nb-extra").textContent = extraLine;
+    $("#nb-extra").hidden = !extraLine;
     $("#btn-nb-gift").textContent = gifted ? "Entregue" : "Feito";
     $("#btn-nb-gift").classList.toggle("is-sage", gifted);
 
     $("#pn-avatar").src = av;
     $("#pn-name").textContent = nb.name;
     $("#pn-role").textContent = nb.role_pt || "";
-    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map(giftChip).join("");
+    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map((g) => giftChip(g, nb, "loved")).join("");
     const pnAvoid = $("#pn-avoid");
     if (hasAvoid) {
       pnAvoid.textContent = avoid;
@@ -952,9 +959,14 @@
           <div class="detail-en">${esc(item.role_pt || "")}</div>
         </div>
         <div>
-          <div class="section-label" style="padding:2px 2px 6px">Presentes Favoritos</div>
-          <div class="gift-list">${(item.loved_gifts || []).map(giftChip).join("")}</div>
+          <div class="section-label is-loved-label" style="padding:2px 2px 6px">${SVG_HEART} Ama (máximo vínculo)</div>
+          <div class="gift-list">${(item.loved_gifts || []).map((g) => giftChip(g, item, "loved")).join("")}</div>
         </div>
+        ${(item.liked_gifts || []).length ? `
+          <div>
+            <div class="section-label" style="padding:2px 2px 6px">Gosta (alternativas fáceis)</div>
+            <div class="gift-list">${item.liked_gifts.map((g) => giftChip(g, item, "liked")).join("")}</div>
+          </div>` : ""}
         ${(item.liked_tags || []).length ? `<div class="info-card"><div class="info-k">Estilos que gosta</div><div class="info-v">${esc(item.liked_tags.join(" · "))}</div></div>` : ""}
         ${item.disliked && item.disliked !== "—" ? `<div class="tip-box is-avoid"><strong>Evitar:</strong> ${esc(item.disliked)}</div>` : ""}
         ${item.tip_pt ? `<div class="tip-box">${esc(item.tip_pt)}</div>` : ""}
@@ -1353,17 +1365,18 @@
     const giftedCount = giftable.filter((n) => giftedSet.has(n.id)).length;
     const list = state.neighbors.filter((n) => {
       if (!q) return true;
-      return `${n.name} ${n.role_pt || ""} ${(n.loved_gifts || []).join(" ")}`.toLowerCase().includes(q);
+      return `${n.name} ${n.role_pt || ""} ${(n.loved_gifts || []).join(" ")} ${(n.liked_gifts || []).join(" ")}`.toLowerCase().includes(q);
     });
     const rows = list.map((n) => {
       const isNpc = isNonGiftableNpc(n);
       const gifted = !isNpc && giftedSet.has(n.id);
+      const lovedPreview = (n.loved_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
       return `
         <div class="item-row ${gifted ? "is-done" : ""}" data-open-kind="neighbor" data-open-id="${esc(n.id)}">
           <img class="avatar avatar-md" src="${imgSrc("neighbor", n.name, n.image_url, n.aliases)}" alt="${esc(n.name)}" loading="lazy" />
           <div class="item-body">
             <div class="item-title">${esc(n.name)}</div>
-            <div class="item-sub">${esc((n.loved_gifts || []).slice(0, 2).map(cleanGift).join(" · "))}</div>
+            <div class="item-sub">${isNpc ? esc(lovedPreview) : `<span class="nb-heart" aria-hidden="true">${SVG_HEART}</span>${esc(lovedPreview)}`}</div>
           </div>
           ${isNpc
             ? `<span class="npc-badge">NPC</span>`
@@ -2040,7 +2053,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "6.0.0";
+      state.appVersion = boot.app_version || "6.0.1";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

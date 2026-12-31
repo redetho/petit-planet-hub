@@ -5,15 +5,23 @@
     "aliases": ["Yunguo", "Yun guo"],
     "role_pt": "Companheira inicial do planeta",
     "loved_gifts": [
+      "Granny's Veggie Fried Rice (Arroz Frito da Vovó)",
+      "Bamboo Apple Slushie (Raspadinha de Maçã e Bambu)",
       "Apple (Maçã)",
-      "Bamboo Log (Tora de Bambu)",
-      "Bamboo Apple Slushie",
-      "Granny's Veggie Fried Rice",
-      "Apple Bamboo Fertilizer"
+      "Bamboo Log (Tora de Bambu)"
     ],
-    "liked_tags": ["Bambu", "Frutas", "Caseiro"],
+    "liked_gifts": [
+      "Apple Bamboo Fertilizer (Fertilizante)"
+    ],
+    "gift_icons": {
+      "Granny's Veggie Fried Rice": "https://meowdb.com/db/petit-planet/dishes/grannys-veggie-fried-rice.webp",
+      "Bamboo Apple Slushie": "https://meowdb.com/db/petit-planet/dishes/bamboo-apple-slushie.webp",
+      "Apple": "https://meowdb.com/db/petit-planet/item-icons/apple.webp",
+      "Bamboo Log": "https://meowdb.com/db/petit-planet/item-icons/bamboo-log.webp"
+    },
+    "liked_tags": ["Decoração de Fazenda", "Verde", "Bambu", "Frutas"],
     "disliked": "—",
-    "tip_pt": "Muito fácil de agradar logo no começo com maçãs e bambu."
+    "tip_pt": "Muito fácil de agradar logo no começo com Maçã e Tora de Bambu."
   },
   {
     "id": "isaki",
@@ -22,125 +30,213 @@
     "role_pt": "Treinador de besouros",
     "loved_gifts": [
       "Kabuto Beetle (Besouro Kabuto)",
-      "Qualquer Besouro (Any Beetle)",
-      "Kabuto Rice Bun",
+      "Kabuto Rice Bun (Pãozinho de Arroz Kabuto)",
       "Rustic Dog House",
       "Golden Daikabutomaru Statue"
     ],
-    "liked_tags": ["Besouros", "Insetos", "Rústico"],
+    "liked_gifts": [
+      "Qualquer Besouro (Any Beetle)"
+    ],
+    "gift_icons": {
+      "Kabuto Beetle": "https://meowdb.com/db/petit-planet/aquatic/bugs/kabuto-beetle.webp",
+      "Kabuto Rice Bun": "https://meowdb.com/db/petit-planet/dishes/kabuto-rice-bun.webp",
+      "Rustic Dog House": "https://meowdb.com/db/petit-planet/furniture-icons/rustic-dog-house.webp",
+      "Golden Daikabutomaru Statue": "https://meowdb.com/db/petit-planet/furniture-icons/golden-daikabutomaru-statue.webp"
+    },
+    "liked_tags": ["Besouros", "Peixes", "Roupas Clássicas"],
     "disliked": "—",
-    "tip_pt": "Guarde sempre Besouros Kabuto extras para presentear todo dia."
+    "tip_pt": "Guarde sempre Besouros Kabuto extras para presente máximo todo dia."
   },
   {
     "id": "msafiri",
     "name": "Msafiri",
     "aliases": ["Msafiri"],
-    "role_pt": "Fazendeiro rústico",
+    "role_pt": "Guia de aventuras e fazenda",
     "loved_gifts": [
       "Grainharvester's Haystacks",
       "Yellowbloom Potted Cactus",
-      "Rustic Wooden Fence (Brown)"
+      "Handmade Tabby Cat Plushie",
+      "Sunny Orange Sneakers",
+      "Golden Savanna Tumbleweed"
     ],
-    "liked_tags": ["Rústico", "Marrom", "Fazenda"],
-    "disliked": "Banheiras (Bathtubs)",
-    "tip_pt": "Prefere itens de fazenda e madeira em tom marrom. Evite banheiras!"
+    "liked_gifts": [
+      "Rustic Wooden Fence (Marrom)",
+      "Pratos Grelhados (Grilled Dish)"
+    ],
+    "gift_icons": {
+      "Grainharvester's Haystacks": "https://meowdb.com/db/petit-planet/furniture-icons/grainharvesters-haystacks.webp",
+      "Yellowbloom Potted Cactus": "https://meowdb.com/db/petit-planet/furniture-icons/yellowbloom-potted-cactus.webp",
+      "Handmade Tabby Cat Plushie": "https://meowdb.com/db/petit-planet/furniture-icons/handmade-tabby-cat-plushie.webp",
+      "Sunny Orange Sneakers": "https://meowdb.com/db/petit-planet/wardrobe/thumb/sunny-orange-sneakers.webp",
+      "Golden Savanna Tumbleweed": "https://meowdb.com/db/petit-planet/furniture-icons/golden-savanna-tumbleweed.webp"
+    },
+    "liked_tags": ["Grelhados", "Marrom", "Fazenda"],
+    "disliked": "Banheiras (Bathtub)",
+    "tip_pt": "Prefere itens de fazenda, grelhados e tom marrom. Evite banheiras!"
   },
   {
     "id": "dorjelang",
     "name": "Dorjelang",
     "aliases": ["Dorjelang", "Dorje"],
-    "role_pt": "Especialista em ervas e grelhados",
+    "role_pt": "Chapeleiro e especialista em ervas",
     "loved_gifts": [
       "Caterpillar Fungus Herbal Remedy",
-      "Cloudherder's Hatmaking Chest",
-      "Sizzling Mixed Fruit Skewers (Grilled)",
+      "Cloudherder's Hatmaking Chest"
+    ],
+    "liked_gifts": [
+      "Sizzling Mixed Fruit Skewers (Grelhado)",
       "Steamed Seafood (Frutos do Mar no Vapor)"
     ],
-    "liked_tags": ["Ervas", "Grelhado", "Frutos do Mar"],
-    "disliked": "—",
-    "tip_pt": "Steamed Seafood do farm de praia já serve como presente top."
+    "gift_icons": {
+      "Caterpillar Fungus Herbal Remedy": "https://meowdb.com/db/petit-planet/dishes/caterpillar-fungus-herbal-remedy.webp",
+      "Cloudherder's Hatmaking Chest": "https://meowdb.com/db/petit-planet/furniture-icons/cloudherders-hatmaking-chest.webp"
+    },
+    "liked_tags": ["Vermelho", "Fibra Natural", "Chapéus (Headwear)"],
+    "disliked": "Besouros (Beetle)",
+    "tip_pt": "Ama remédio herbal e baú chapeleiro. Nunca dê besouros!"
   },
   {
     "id": "manna",
     "name": "Manna",
     "aliases": ["Manna"],
-    "role_pt": "Tecnologia e bebidas frutadas",
+    "role_pt": "Atriz de ação e artes marciais",
     "loved_gifts": [
-      "Professional Projector",
       "Peach Grove Master Wooden Dummy",
-      "Aromatic Fruit Tea (Chá Frutado)",
-      "Dazzling Juice"
+      "Peach Grove Master Plum Blossom Poles",
+      "Professional Projector"
     ],
-    "liked_tags": ["Chás", "Sucos", "Profissional/Tech"],
+    "liked_gifts": [
+      "Aromatic Fruit Tea (Chá Frutado)",
+      "Dazzling Juice (Suco Deslumbrante)"
+    ],
+    "gift_icons": {
+      "Peach Grove Master Wooden Dummy": "https://meowdb.com/db/petit-planet/furniture-icons/peach-grove-master-wooden-dummy.webp",
+      "Peach Grove Master Plum Blossom Poles": "https://meowdb.com/db/petit-planet/furniture-icons/peach-grove-master-plum-blossom-poles.webp",
+      "Professional Projector": "https://meowdb.com/db/petit-planet/furniture-icons/professional-projector.webp"
+    },
+    "liked_tags": ["Contém Fruta", "Chás & Sucos", "Artes Marciais"],
     "disliked": "—",
-    "tip_pt": "Aromatic Fruit Tea é barato de fazer e sobe vínculo rápido."
+    "tip_pt": "Quando não tiver os móveis que ela ama, Aromatic Fruit Tea funciona muito bem."
   },
   {
     "id": "harpeno",
     "name": "Harpeno",
     "aliases": ["Harpeno"],
-    "role_pt": "Fã de infraestrutura moderna e mariscos",
+    "role_pt": "Patrulheiro de rota e tecnologia",
     "loved_gifts": [
+      "Carapulcra Stew",
       "EV Charging Station",
-      "Carapulcra",
-      "Steamed Seafood",
+      "Harborlight Signal Mood Light",
+      "Harborlight Charging Bookcase"
+    ],
+    "liked_gifts": [
+      "Steamed Seafood (Frutos do Mar no Vapor)",
       "Rustic Wooden Fence"
     ],
-    "liked_tags": ["Moderno", "Frutos do Mar", "Madeira"],
-    "disliked": "—",
-    "tip_pt": "Steamed Seafood resolve fácil sem gastar móveis caros."
+    "gift_icons": {
+      "Carapulcra Stew": "https://meowdb.com/db/petit-planet/dishes/carapulcra-stew.webp",
+      "EV Charging Station": "https://meowdb.com/db/petit-planet/furniture-icons/ev-charging-station.webp",
+      "Harborlight Signal Mood Light": "https://meowdb.com/db/petit-planet/furniture-icons/harborlight-signal-mood-light.webp",
+      "Harborlight Charging Bookcase": "https://meowdb.com/db/petit-planet/furniture-icons/harborlight-charging-bookcase.webp"
+    },
+    "liked_tags": ["Óculos (Glasses)", "Frutos do Mar", "Moderno"],
+    "disliked": "Itens de Vidro (Glass)",
+    "tip_pt": "Carapulcra Stew é o favorito mais prático sem gastar móveis caros. Evite vidro!"
   },
   {
     "id": "tika",
     "name": "Tika",
     "aliases": ["Tika"],
-    "role_pt": "Amante de frutas de árvore",
+    "role_pt": "Estudante de agricultura",
     "loved_gifts": [
-      "Avocado Mango (Manga-Abacate)",
-      "Plum (Ameixa)",
-      "Frutas frescas de árvore (variadas)"
+      "Avocado (Abacate)",
+      "Fruit Fiesta Donut",
+      "Chic Black Cat-Eye Sunglasses",
+      "Avocuddle Experimental Planter Box"
     ],
-    "liked_tags": ["Frutas de Árvore", "Fresco"],
+    "liked_gifts": [
+      "Plum (Ameixa)",
+      "Frutas frescas de árvore"
+    ],
+    "gift_icons": {
+      "Avocado": "https://meowdb.com/db/petit-planet/item-icons/avocado.webp",
+      "Fruit Fiesta Donut": "https://meowdb.com/db/petit-planet/dishes/fruit-fiesta-donut.webp",
+      "Chic Black Cat-Eye Sunglasses": "https://meowdb.com/db/petit-planet/wardrobe/thumb/chic-black-cat-eye-sunglasses.webp",
+      "Avocuddle Experimental Planter Box": "https://meowdb.com/db/petit-planet/furniture-icons/avocuddle-experimental-planter-box.webp"
+    },
+    "liked_tags": ["Frutas de Árvore", "Estudo", "Fresco"],
     "disliked": "—",
-    "tip_pt": "Sempre colha frutas das árvores para dar diariamente à Tika."
+    "tip_pt": "Abacate é o presente máximo mais simples para dar diariamente."
   },
   {
     "id": "heyu",
     "name": "Heyu",
     "aliases": ["Heyu"],
-    "role_pt": "Doces e sementes de pinheiro",
+    "role_pt": "Estalajadeiro de águas termais",
     "loved_gifts": [
       "Welcoming Pine Seed (Semente de Pinheiro)",
+      "Di San Xian",
+      "Leisurely Pause Tea Stove",
+      "Crane of Longevity Calligraphy Set"
+    ],
+    "liked_gifts": [
       "Wheat Cake (Bolo de Trigo)"
     ],
-    "liked_tags": ["Doces", "Sementes"],
+    "gift_icons": {
+      "Welcoming Pine Seed": "https://meowdb.com/db/petit-planet/item-icons/welcoming-pine-seed.webp",
+      "Di San Xian": "https://meowdb.com/db/petit-planet/dishes/di-san-xian.webp",
+      "Leisurely Pause Tea Stove": "https://meowdb.com/db/petit-planet/furniture-icons/leisurely-pause-tea-stove.webp",
+      "Crane of Longevity Calligraphy Set": "https://meowdb.com/db/petit-planet/furniture-icons/crane-of-longevity-calligraphy-set.webp"
+    },
+    "liked_tags": ["Doces", "Pratos de Carne", "Branco / Preto"],
     "disliked": "—",
-    "tip_pt": "Trigo (1 dia) virando Wheat Cake é barato e eficiente."
+    "tip_pt": "Di San Xian e Semente de Pinheiro rendem vínculo máximo."
   },
   {
     "id": "medowlyn",
     "name": "Medowlyn",
     "aliases": ["Medowlyn", "Meadowlyn"],
-    "role_pt": "Apaixonada por flores silvestres",
+    "role_pt": "Designer de pelúcias",
     "loved_gifts": [
-      "Wildgrass Flowers (Qualquer flor silvestre)"
+      "Wildgrass (Erva / Flor Silvestre)",
+      "Cloudlet Cookies",
+      "Fluffy Clouds Plushie",
+      "Sleepymoon Nightgown"
     ],
-    "liked_tags": ["Flores", "Silvestre"],
+    "liked_gifts": [
+      "Flores silvestres (0 energia)",
+      "Frutos do Mar"
+    ],
+    "gift_icons": {
+      "Wildgrass": "https://meowdb.com/db/petit-planet/item-icons/wildgrass.webp",
+      "Cloudlet Cookies": "https://meowdb.com/db/petit-planet/dishes/cloudlet-cookies.webp",
+      "Fluffy Clouds Plushie": "https://meowdb.com/db/petit-planet/furniture-icons/fluffy-clouds-plushie.webp",
+      "Sleepymoon Nightgown": "https://meowdb.com/db/petit-planet/wardrobe/thumb/sleepymoon-nightgown.webp"
+    },
+    "liked_tags": ["Flores", "Pelúcias", "Metal", "Costeiras"],
     "disliked": "—",
-    "tip_pt": "Colher flor custa 0 energia — presente mais fácil do jogo!"
+    "tip_pt": "Wildgrass custa 0 energia e ainda conta como presente amado!"
   },
   {
     "id": "rebella",
     "name": "Rebella",
     "aliases": ["Rebella"],
-    "role_pt": "Fã de sopas e pratos salgados",
+    "role_pt": "Joalheira viajante",
     "loved_gifts": [
-      "Catch of the Day Soup (Carne, Peixe, Leite, Ovo ou Ouriço)",
+      "Goldflux Ore (Minério Goldflux)",
+      "BBQ Meatshrooms"
+    ],
+    "liked_gifts": [
+      "Catch of the Day Soup (Sopa da Pesca do Dia)",
       "Steamed Egg with Hamburg Steak"
     ],
-    "liked_tags": ["Sopas", "Peixes", "Ovos/Carne"],
+    "gift_icons": {
+      "Goldflux Ore": "https://meowdb.com/db/petit-planet/item-icons/goldflux-ore.webp",
+      "BBQ Meatshrooms": "https://meowdb.com/db/petit-planet/dishes/bbq-meatshrooms.webp"
+    },
+    "liked_tags": ["Pratos de Carne/Peixe", "Vegetais", "Roupas Clássicas"],
     "disliked": "—",
-    "tip_pt": "Use direto o Catch of the Day Soup do seu farm de pesca!"
+    "tip_pt": "BBQ Meatshrooms e Goldflux Ore dão vínculo máximo; sopa de peixe serve de alternativa."
   },
   {
     "id": "frostia",
@@ -153,6 +249,10 @@
       "Quill Pen & Astrology Book",
       "Realm of Stars Ballgown"
     ],
+    "liked_gifts": [
+      "Borboletas capturadas",
+      "Itens roxos"
+    ],
     "liked_tags": ["Roxo", "Livros", "Astronomia", "Borboletas"],
     "disliked": "Itens rústicos pesados",
     "tip_pt": "Adora tudo ligado a estrelas, livros, cor roxa e borboletas capturadas."
@@ -163,7 +263,9 @@
     "aliases": ["Mobai", "Mo Bai"],
     "role_pt": "Coordenador do planeta (NPC fixo / sem trilha diária)",
     "loved_gifts": [
-      "Não usa trilha de presentes diários (NPC de serviço)",
+      "Não usa trilha de presentes diários (NPC de serviço)"
+    ],
+    "liked_gifts": [
       "Missões de infraestrutura do planeta"
     ],
     "liked_tags": ["Planejamento", "Construção", "Loomi"],
@@ -176,7 +278,9 @@
     "aliases": ["Elsasani", "Elsa"],
     "role_pt": "Piloto da Starsea Voyage (NPC fixo)",
     "loved_gifts": [
-      "Não usa trilha de presentes diários (Piloto de Viagem)",
+      "Não usa trilha de presentes diários (Piloto de Viagem)"
+    ],
+    "liked_gifts": [
       "Expedições Starsea Voyage"
     ],
     "liked_tags": ["Starsea", "Corrida", "Ilhotas"],
@@ -189,7 +293,9 @@
     "aliases": ["Trixie"],
     "role_pt": "Coordenadora de eventos e Galactic Bazaar",
     "loved_gifts": [
-      "Não usa trilha de presentes diários (NPC de Eventos)",
+      "Não usa trilha de presentes diários (NPC de Eventos)"
+    ],
+    "liked_gifts": [
       "Eventos de temporada & Parades"
     ],
     "liked_tags": ["Eventos", "Galactic Bazaar", "Decoração"],
@@ -202,7 +308,9 @@
     "aliases": ["Glenn"],
     "role_pt": "Mercador da loja geral (Hot Pick diário)",
     "loved_gifts": [
-      "Compra diária de Hot Pick (2× Dough)",
+      "Compra diária de Hot Pick (2× Dough)"
+    ],
+    "liked_gifts": [
       "Sementes & itens da loja"
     ],
     "liked_tags": ["Comércio", "Hot Pick", "Sementes"],
@@ -216,7 +324,9 @@
     "role_pt": "Vizinha viajante de confeitaria e chás florais",
     "loved_gifts": [
       "Aromatic Fruit Tea",
-      "Wheat Cake",
+      "Wheat Cake"
+    ],
+    "liked_gifts": [
       "Flores Tingidas (Roseate / Lilac)",
       "Doces de fruta"
     ],
@@ -230,9 +340,11 @@
     "aliases": ["Luno"],
     "role_pt": "Colecionador noturno de conchas e vaga-lumes",
     "loved_gifts": [
-      "Vaga-Lume / Mariposas noturnas",
       "Ostra-Pérola / Conchas raras",
       "Steamed Seafood"
+    ],
+    "liked_gifts": [
+      "Vaga-Lume / Mariposas noturnas"
     ],
     "liked_tags": ["Noturno", "Praia", "Luminoso"],
     "disliked": "—",
@@ -245,8 +357,10 @@
     "role_pt": "Artista botânica e decoradora",
     "loved_gifts": [
       "Radiant / Dreamcrown Crops",
-      "Flores coloridas (Jade / Azure)",
       "Dazzling Juice"
+    ],
+    "liked_gifts": [
+      "Flores coloridas (Jade / Azure)"
     ],
     "liked_tags": ["Botânica", "Cores", "Sucos", "Arte"],
     "disliked": "Lixo ou ervas daninhas",
@@ -258,7 +372,9 @@
     "aliases": ["Bramble"],
     "role_pt": "Guardião da floresta e entalhador",
     "loved_gifts": [
-      "Mushroom Soup (Sopa de Cogumelos)",
+      "Mushroom Soup (Sopa de Cogumelos)"
+    ],
+    "liked_gifts": [
       "Madeira trabalhada / Móveis rústicos",
       "Besouros de tronco"
     ],

@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import copy
+import ctypes
 import json
+import locale
 import math
+import sys
 import threading
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -22,29 +25,56 @@ _STATE_CACHE_KEY: tuple[Path, int, int, str] | None = None
 _STATE_CACHE_VAL: dict[str, Any] | None = None
 
 RESET_HOUR = 8
+RESET_UTC_HOUR = 11
 VALID_SEASONS = {"spring", "summer", "autumn", "winter"}
 VALID_WEATHERS = {"any", "rain", "snow"}
 VALID_REGIONS = {"all", "hexia", "taffeh", "islet"}
+VALID_LANGUAGES = {"auto", "pt-BR", "en"}
 MAX_CUSTOM_ITEMS = 200
 MAX_TIMERS = 60
 
 DAILY_TASK_META: list[dict[str, str]] = [
-    {"id": "stardash", "label": "Stardash", "desc": "Pedidos diários"},
-    {"id": "galactic_bazaar", "label": "Bazar Galáctico", "desc": "Checar cotação"},
-    {"id": "flowers_tea", "label": "Flores & Chá", "desc": "Colher (0 energia)"},
-    {"id": "shore_sweep", "label": "Praia", "desc": "Conchas e mariscos"},
-    {"id": "fish_cook", "label": "Pesca & Cozinha", "desc": "Receitas +30%"},
-    {"id": "neighbors_stars", "label": "Vizinhos", "desc": "Conversa e presente"},
-    {"id": "starsea_voyage", "label": "Starsea Voyage", "desc": "Ilhotas e raros"},
+    {"id": "stardash", "label": "Stardash", "label_en": "Stardash", "desc": "Pedidos diários", "desc_en": "Daily orders"},
+    {"id": "galactic_bazaar", "label": "Bazar Galáctico", "label_en": "Galactic Bazaar", "desc": "Checar cotação", "desc_en": "Check daily rates"},
+    {"id": "flowers_tea", "label": "Flores & Chá", "label_en": "Flowers & Tea", "desc": "Colher (0 energia)", "desc_en": "Pick (0 energy)"},
+    {"id": "shore_sweep", "label": "Praia", "label_en": "Shore Sweep", "desc": "Conchas e mariscos", "desc_en": "Shells & shore loot"},
+    {"id": "fish_cook", "label": "Pesca & Cozinha", "label_en": "Fish & Cook", "desc": "Receitas +30%", "desc_en": "Recipes +30%"},
+    {"id": "neighbors_stars", "label": "Vizinhos", "label_en": "Neighbors", "desc": "Conversa e presente", "desc_en": "Chat & daily gift"},
+    {"id": "starsea_voyage", "label": "Starsea Voyage", "label_en": "Starsea Voyage", "desc": "Ilhotas e raros", "desc_en": "Islets & rares"},
 ]
 DAILY_TASK_IDS: list[str] = [item["id"] for item in DAILY_TASK_META]
 
 
+def detect_system_language() -> str:
+    """Detect OS UI language, returning 'pt-BR' for Portuguese systems or 'en' otherwise."""
+    if sys.platform == "win32":
+        try:
+            lang_id = int(ctypes.windll.kernel32.GetUserDefaultUILanguage())
+            if (lang_id & 0x3FF) == 0x16:
+                return "pt-BR"
+            if lang_id:
+                return "en"
+        except Exception:
+            pass
+    try:
+        loc = locale.getlocale()[0] or ""
+        if loc.lower().startswith("pt"):
+            return "pt-BR"
+    except Exception:
+        pass
+    return "en"
+
+
 def compute_reset_key(now: datetime | None = None) -> str:
-    """Return YYYY-MM-DD key anchored at 08:00 local time."""
+    """Return YYYY-MM-DD key anchored at 11:00 UTC (= 08:00 BRT UTC-3)."""
     if now is None:
-        now = datetime.now()
-    shifted = now - timedelta(hours=RESET_HOUR)
+        utc_now = datetime.now(timezone.utc)
+    elif now.tzinfo is None:
+        local_tz = datetime.now().astimezone().tzinfo
+        utc_now = now.replace(tzinfo=local_tz).astimezone(timezone.utc)
+    else:
+        utc_now = now.astimezone(timezone.utc)
+    shifted = utc_now - timedelta(hours=RESET_UTC_HOUR)
     return shifted.strftime("%Y-%m-%d")
 
 
@@ -77,9 +107,12 @@ def default_state(now: datetime | None = None) -> dict[str, Any]:
         "pinned_ids": [],
         "sound_enabled": True,
         "theme": "light",
+        "language": "auto",
+        "onboarding_done": False,
+        "seasonal_fx": True,
         "remote_manifest_url": "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json",
         "auto_check_updates": True,
-        "data_version": "2026.12.30.14",
+        "data_version": "2026.12.31.1",
     }
 
 
@@ -187,8 +220,19 @@ def _sanitize_omnidex_totals(value: Any) -> dict[str, dict[str, int]]:
 def _sanitize_pill_pos(value: Any) -> list[int] | None:
     if not isinstance(value, list) or len(value) != 2:
         return None
-    x = _safe_int(value[0], 0, -4000, 10000)
-    y = _safe_int(value[1], 0, -2000, 10000)
+    out: list[int] = []
+    for coord in value:
+        if isinstance(coord, bool):
+            return None
+        try:
+            num = float(coord)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(num):
+            return None
+        out.append(int(round(num)))
+    x = max(-4000, min(10000, out[0]))
+    y = max(-2000, min(10000, out[1]))
     return [x, y]
 
 
@@ -252,13 +296,13 @@ def _merge_and_sanitize(loaded: Any, now: datetime | None = None) -> dict[str, A
     if "region" in loaded and loaded["region"] in VALID_REGIONS:
         state["region"] = loaded["region"]
     if "dough_current" in loaded:
-        state["dough_current"] = _safe_int(loaded["dough_current"], 6265, 0, 999_999_999)
+        state["dough_current"] = _safe_int(loaded["dough_current"], 0, 0, 999_999_999)
     if "dough_goal" in loaded:
         state["dough_goal"] = _safe_int(loaded["dough_goal"], 100000, 1, 999_999_999)
     if "show_dough_goal" in loaded:
         state["show_dough_goal"] = bool(loaded["show_dough_goal"])
     if "wood_count" in loaded:
-        state["wood_count"] = _safe_int(loaded["wood_count"], 1122, 0, 999_999_999)
+        state["wood_count"] = _safe_int(loaded["wood_count"], 0, 0, 999_999_999)
     if "custom_dailies" in loaded:
         state["custom_dailies"] = _sanitize_custom_dailies(loaded["custom_dailies"])
     if "timers" in loaded:
@@ -285,12 +329,21 @@ def _merge_and_sanitize(loaded: Any, now: datetime | None = None) -> dict[str, A
         state["sound_enabled"] = bool(loaded["sound_enabled"])
     if "theme" in loaded and loaded["theme"] in ("light", "dark"):
         state["theme"] = loaded["theme"]
+    if "language" in loaded and loaded["language"] in VALID_LANGUAGES:
+        state["language"] = loaded["language"]
+    if "onboarding_done" in loaded:
+        state["onboarding_done"] = bool(loaded["onboarding_done"])
+    elif loaded.get("caught_ids") or loaded.get("gifted_neighbors") or loaded.get("last_reset_key"):
+        # Silent migration for existing pre-v1.0 users so tour doesn't interrupt them
+        state["onboarding_done"] = True
+    if "seasonal_fx" in loaded:
+        state["seasonal_fx"] = bool(loaded["seasonal_fx"])
     if "remote_manifest_url" in loaded:
         state["remote_manifest_url"] = str(loaded["remote_manifest_url"] or "").strip()[:500]
     if "auto_check_updates" in loaded:
         state["auto_check_updates"] = bool(loaded["auto_check_updates"])
     if "data_version" in loaded:
-        state["data_version"] = str(loaded["data_version"] or "2026.12.30.1").strip()[:40]
+        state["data_version"] = str(loaded["data_version"] or "2026.12.31.1").strip()[:40]
     if "last_reset_key" in loaded and isinstance(loaded["last_reset_key"], str):
         state["last_reset_key"] = loaded["last_reset_key"]
     return state
@@ -498,6 +551,12 @@ def update_state(patch: dict[str, Any]) -> dict[str, Any]:
                 state["sound_enabled"] = bool(value)
             elif key == "theme" and value in ("light", "dark"):
                 state["theme"] = value
+            elif key == "language" and value in VALID_LANGUAGES:
+                state["language"] = value
+            elif key == "onboarding_done":
+                state["onboarding_done"] = bool(value)
+            elif key == "seasonal_fx":
+                state["seasonal_fx"] = bool(value)
             elif key == "remote_manifest_url":
                 state["remote_manifest_url"] = str(value or "").strip()[:500]
             elif key == "auto_check_updates":

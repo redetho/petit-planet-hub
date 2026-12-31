@@ -1,46 +1,63 @@
-# Petit Planet Hub v0.6.6
+# Petit Planet Hub v1.0.0
 
-Overlay leve e gratuito em **PT-BR** para **Petit Planet** (Windows 10/11). Sem anúncios, sem Overwolf e sem ler a memória do jogo.
+**PT-BR** | [English](#english)
 
-## Instalar em 1 clique (recomendado)
+Overlay leve, gratuito e open-source para **Petit Planet** (Windows 10/11), sem anúncios e sem ler nem injetar memória do jogo.
 
-**[Baixar PetitPlanetHub-Instalador.exe](https://github.com/redetho/petit-planet-hub/releases/latest/download/PetitPlanetHub-Instalador.exe)**
+### Baixar e instalar (1 clique)
+- **[PetitPlanetHub-Instalador.exe](https://github.com/redetho/petit-planet-hub/releases/latest/download/PetitPlanetHub-Instalador.exe)** — instalador automático bilíngue (detecta PT-BR ou English do Windows, instala sem admin em `%LOCALAPPDATA%\PetitPlanetHub`).
+- **[Versão Portátil (.zip)](https://github.com/redetho/petit-planet-hub/releases/latest)** — execute direto sem instalação.
 
-1. Baixe e abra o `PetitPlanetHub-Instalador.exe`.
-2. Se aparecer o aviso azul do Windows (**SmartScreen**), clique em **Mais informações → Executar assim mesmo**. Isso acontece em apps indie de código aberto sem certificado pago.
-3. Clique em **Instalar agora** e pronto! O instalador cria atalho na Área de Trabalho e configura para abrir junto com o jogo (opcional, sem precisar de admin).
+### Recursos principais
+- **Agora:** lista em tempo real do que spawna no horário/estação atual, separando **Ilhas principais (189)** e **Ilhotas · Timelock (128)**, filtros de raridade, `Só noite` / `Só dia`, `Faltam` e `Caçando agora` (até 6 alvos fixados).
+- **Omnifólio:** todos os **317 animais** nos **27 álbuns oficiais** (Peixes, Insetos, Costeiras) na ordem exata do jogo, além de Flores e Plantações + Guia **Dreamcrown**.
+- **Vizinhos (Automático):** ao conversar no jogo, abre o card com **Favoritos**, **Tags que gosta** e **O que evitar** (`392×304` sem corte). Fecha sozinho ao encerrar o diálogo, ignora vizinhos já presenteados hoje e fecha após ~550 ms ao marcar entregue. NPCs sem amizade (`Mobai`, `Elsasani`, `Trixie`, `Glenn`) ficam recolhidos no rodapé.
+- **Diárias & Receitas:** checklist com **reset global automático às 11:00 UTC** (= `08:00` no Brasil, convertido para o seu fuso), timers de colheita com `Repetir`, modal **Receitas & Lucro** e calculadora de Madeira.
+- **PT-BR & English completos:** detecta o idioma do sistema automaticamente ou permite trocar nos Ajustes e no Tour de 3 passos da 1ª abertura.
+- **Visual leve & aconchegante:** modo Claro e **Noite Estrelada**, partículas sazonais GPU-only (pausadas quando oculto ou em Modo Pílula), celebrações festivas ao bater 100% e sons suaves opcionais.
 
-> **Prefere a versão portátil?** Baixe o `.zip` na página de [Releases](https://github.com/redetho/petit-planet-hub/releases/latest), extraia em uma pasta e abra `Iniciar_PetitPlanet_Hub.bat` (requer Python 3.10+ com `pywebview` e `pillow`).
-
-## O que o app faz
-- **Agora**: mostra peixes, insetos e criaturas costeiras disponíveis no horário e estação atual, com filtros **`Faltam`**, **`Só noite`/`Só dia`**, ordenação (**`Preço ↓` / `Raridade ↓` / `A–Z`**) e faixa **`Caçando agora`** (até 6 alvos).
-- **Omnifólio**: 317 criaturas separadas nas mesmas abas e álbuns do jogo, com raridade (Cinza / Roxo / Dourado), foto real, local, clima e progresso por categoria.
-- **Vizinhos (Auto)**: detecta quando você conversa com um vizinho e mostra presentes favoritos e itens a evitar na hora (ou aperte **`Ctrl+Shift+V`**).
-- **Receitas & Lucro**: clique em qualquer prato nos presentes dos vizinhos (ou em **Receitas** na aba Diárias) para ver ingredientes, buffs e a calculadora rápida de Madeira.
-- **Diárias (Reset 08:00)**: checklist personalizável, timers nomeados com botão **Repetir** e aviso sonoro suave.
-- **Ghost Pill (`Ctrl+T`)**: recolhe para uma pílula discreta (`212×42`) mostrando o timer ou quantos alvos você está caçando — e se esconde sozinho no Alt+Tab.
-- **Tema opcional "Noite Estrelada"**: ative em **Ajustes (⚙)** se preferir modo escuro.
-
-## Atalhos rápidos
+### Atalhos
 | Atalho | Ação |
 | --- | --- |
-| `Ctrl+T` | Alternar entre app completo e pílula |
-| `Ctrl+Shift+V` | Detectar vizinho na tela agora |
-| `Ctrl+K` | Focar busca da aba atual |
-| `1` – `4` | Trocar de aba |
-| `←` / `→` | Folhear itens na tela de detalhe |
-| `P` | Fixar/desafixar alvo em `Caçando agora` |
-| `Espaço` | Marcar como pego / presente dado |
-| `Esc` | Voltar / fechar janela |
+| `Ctrl+T` | Alternar entre painel completo e **Modo Pílula** |
+| `Ctrl+Shift+V` | Detectar vizinho na tela manualmente |
+| `Ctrl+K` | Buscar na aba ativa |
+| `1`–`4` | Trocar de aba |
+| `←` / `→` / `P` / `Espaço` / `Esc` | Navegar detalhes, fixar alvo, marcar e voltar |
 
-## Atualizações automáticas
-Quando sair versão nova com mais peixes, vizinhos ou melhorias:
-1. Clique em **Ajustes (⚙) → Atualização Remota → Verificar**.
-2. Clique em **Atualizar**.
-Seu progresso salvo (`data/user_state.json`) nunca é sobrescrito.
+### Privacidade & Atualizações
+- Zero leitura de memória, zero injeção, zero telemetria.
+- O watcher só reage a `PetitPlanet.exe` (esconde sozinho no Alt+Tab).
+- Atualizações seguras em **Ajustes → Verificar → Atualizar** com verificação SHA-256 e backup automático, **nunca sobrescrevendo** `data/user_state.json`.
 
-## Privacidade & Segurança
-- Código 100% aberto aqui no GitHub.
-- Zero leitura/injeção de memória do jogo (usa apenas título da janela e OCR local do Windows quando você fala com um vizinho).
-- Seu progresso fica salvo somente no seu PC em `%LOCALAPPDATA%\PetitPlanetHub\data\user_state.json`.
-- Para desinstalar, abra o atalho **Desinstalar Petit Planet Hub** no Menu Iniciar ou rode o instalador novamente e clique em **Desinstalar**.
+---
+
+## English
+
+Lightweight, free, open-source desktop companion overlay for **Petit Planet** (Windows 10/11) — zero ads, zero game memory reading or injection.
+
+### Download & Install (1 click)
+- **[PetitPlanetHub-Instalador.exe](https://github.com/redetho/petit-planet-hub/releases/latest/download/PetitPlanetHub-Instalador.exe)** — bilingual installer (auto-detects Portuguese or English from Windows, installs without admin rights to `%LOCALAPPDATA%\PetitPlanetHub`).
+- **[Portable version (.zip)](https://github.com/redetho/petit-planet-hub/releases/latest)** — extract and run without installing.
+
+### Key Features
+- **Now:** real-time list of active spawns split by **Main islands (189)** vs **Islets · Timelock (128)**, rarity filters, `Night only` / `Day only`, `Missing`, and `Hunting now` (pin up to 6 targets).
+- **Omnidex:** all **317 creatures** across the **27 official albums** (Fish, Insects, Shore) in exact in-game order, plus Flowers, Crops, and the **Dreamcrown** mutation guide.
+- **Neighbors (Automatic):** automatically displays **Favorites**, **Liked tags**, and **Avoid** when chatting in-game (`392×304`, zero clipping). Auto-dismisses when dialogue ends, skips already-gifted neighbors, and closes ~550 ms after marking gifted. Service NPCs stay folded at the bottom.
+- **Dailies & Recipes:** daily checklist anchored at **11:00 UTC** (automatically converted to your local timezone), harvest timers with `Repeat`, **Recipes & Profit** modal, and Wood calculator.
+- **Full PT-BR & English:** auto-detects OS language, plus a switcher in Settings and the 3-step first-run tour.
+- **Cozy & lightweight:** Light and **Starry Night** themes, GPU-only seasonal ambient particles (paused when hidden or in Pill mode), festive bursts on 100% completion, and optional soft Web Audio chimes.
+
+### Hotkeys
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+T` | Toggle full panel / **Ghost Pill** |
+| `Ctrl+Shift+V` | Manually detect neighbor on screen |
+| `Ctrl+K` | Focus active tab search |
+| `1`–`4` | Switch tabs |
+| `←` / `→` / `P` / `Space` / `Esc` | Step details, pin target, mark caught/gifted, close |
+
+### Privacy & Updates
+- No memory reading, no DLL injection, no telemetry.
+- Only responds to `PetitPlanet.exe` (auto-hides on Alt+Tab).
+- Safe incremental updates via **Settings → Check → Update** with SHA-256 verification and automatic backups, **never overwriting** `data/user_state.json`.

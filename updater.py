@@ -16,7 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent
 MANIFEST_PATH = BASE_DIR / "manifest.json"
 BACKUP_DIR = BASE_DIR / ".update_backup"
 
-USER_AGENT = "PetitPlanetHub-Updater/3.0"
+USER_AGENT = "PetitPlanetHub-Updater/1.0"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 
 TRACKED_FILES = [
@@ -26,6 +26,7 @@ TRACKED_FILES = [
     "data/recipes.json",
     "web/index.html",
     "web/styles.css",
+    "web/i18n.js",
     "web/app.js",
     "web/icon.png",
     "web/app.ico",
@@ -41,6 +42,8 @@ TRACKED_FILES = [
 PROTECTED_PATHS = {
     "data/user_state.json",
     "data/wiki_image_index.json",
+    "data/meowdb_image_index.json",
+    "data/.watcher.lock",
 }
 
 
@@ -89,12 +92,29 @@ def validate_manifest_url(url: str, *, allow_localhost_for_test: bool = False) -
     if host in ("localhost", "127.0.0.1", "::1"):
         return False, "Endereços locais não são permitidos."
 
-    # Block direct private/loopback IP SSRF
+    # Block direct private/loopback IP SSRF (including alternate integer/hex/octal encodings)
     try:
         ip = ipaddress.ip_address(host)
         if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
             return False, "Endereços IP privados não são permitidos."
     except ValueError:
+        try:
+            packed = socket.inet_aton(host)
+            ip = ipaddress.ip_address(packed)
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved:
+                return False, "Endereços IP privados não são permitidos."
+        except OSError:
+            pass
+
+    # Verify DNS doesn't resolve to loopback/private/reserved IPs
+    try:
+        infos = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+        for info in infos:
+            resolved_ip = ipaddress.ip_address(info[4][0])
+            if resolved_ip.is_private or resolved_ip.is_loopback or resolved_ip.is_link_local or resolved_ip.is_reserved:
+                return False, "Endereços IP privados não são permitidos."
+    except socket.gaierror:
+        # Let fetch fail cleanly when offline/unresolvable
         pass
 
     return True, raw
@@ -102,9 +122,9 @@ def validate_manifest_url(url: str, *, allow_localhost_for_test: bool = False) -
 
 def build_manifest(
     base_dir: Path = BASE_DIR,
-    app_version: str = "3.0.0",
-    data_version: str = "2026.12.30.1",
-    notes: str = "Paleta Rápida, fotos online da Wiki, scanner PT-BR de criaturas/crops/flores e updater GitHub.",
+    app_version: str = "1.0.0",
+    data_version: str = "2026.12.31.1",
+    notes: str = "Suporte completo PT-BR/EN, tour guiado de 3 passos, reset global 11:00 UTC e efeitos sazonais.",
 ) -> dict[str, Any]:
     files_map: dict[str, dict[str, Any]] = {}
     for rel in TRACKED_FILES:
@@ -130,9 +150,21 @@ def build_manifest(
     return manifest
 
 
-def _fetch_bytes(url: str, timeout: float = 10.0) -> bytes:
+def _fetch_bytes(
+    url: str, timeout: float = 10.0, *, allow_localhost_for_test: bool = False
+) -> bytes:
+    class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            ok_r, detail_r = validate_manifest_url(
+                newurl, allow_localhost_for_test=allow_localhost_for_test
+            )
+            if not ok_r:
+                raise urllib.error.URLError(f"Redirect bloqueado: {detail_r}")
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    opener = urllib.request.build_opener(_SafeRedirectHandler())
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with opener.open(req, timeout=timeout) as resp:
         data = resp.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
         raise ValueError("Arquivo remoto excede o limite permitido.")
@@ -149,8 +181,8 @@ def _resolve_file_url(manifest_url: str, rel_path: str, file_meta: dict[str, Any
 
 def check_for_updates(
     manifest_url: str,
-    current_app_version: str = "3.0.0",
-    current_data_version: str = "2026.12.30.1",
+    current_app_version: str = "1.0.0",
+    current_data_version: str = "2026.12.31.1",
     *,
     allow_localhost_for_test: bool = False,
 ) -> dict[str, Any]:
@@ -158,7 +190,7 @@ def check_for_updates(
     if not ok:
         return {"ok": False, "error": detail}
     try:
-        raw = _fetch_bytes(detail, timeout=10.0)
+        raw = _fetch_bytes(detail, timeout=10.0, allow_localhost_for_test=allow_localhost_for_test)
         manifest = json.loads(raw.decode("utf-8"))
         if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), dict):
             return {"ok": False, "error": "manifest.json inválido."}
@@ -217,7 +249,9 @@ def apply_remote_update(
     if not ok:
         return {"ok": False, "error": detail}
     try:
-        manifest = json.loads(_fetch_bytes(detail, timeout=10.0).decode("utf-8"))
+        manifest = json.loads(
+            _fetch_bytes(detail, timeout=10.0, allow_localhost_for_test=allow_localhost_for_test).decode("utf-8")
+        )
         files = manifest.get("files", {})
         if not isinstance(files, dict):
             return {"ok": False, "error": "manifest.json sem campo files."}
@@ -260,7 +294,7 @@ def apply_remote_update(
             return {"ok": False, "error": f"URL inválida para {norm_rel}: {file_url_clean}"}
 
         try:
-            blob = _fetch_bytes(file_url_clean, timeout=15.0)
+            blob = _fetch_bytes(file_url_clean, timeout=15.0, allow_localhost_for_test=allow_localhost_for_test)
         except Exception as exc:
             return {"ok": False, "error": f"Erro ao baixar {norm_rel}: {exc}"}
 
@@ -304,8 +338,8 @@ def apply_remote_update(
 def _cli() -> int:
     parser = argparse.ArgumentParser(description="Petit Planet Hub Remote Updater")
     parser.add_argument("--build-manifest", action="store_true", help="Gera manifest.json local com SHA-256.")
-    parser.add_argument("--app-version", default="3.0.0")
-    parser.add_argument("--data-version", default="2026.12.30.1")
+    parser.add_argument("--app-version", default="1.0.0")
+    parser.add_argument("--data-version", default="2026.12.31.1")
     parser.add_argument("--notes", default="Atualização do Petit Planet Hub.")
     args = parser.parse_args()
     if args.build_manifest:

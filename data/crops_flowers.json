@@ -1,56 +1,422 @@
 {
   "single_harvest": [
-    { "id": "crop_wheat", "en": "Wheat", "pt": "Trigo", "aliases_pt": ["Trigo", "Wheat"], "cycle": "1 dia • 1x" },
-    { "id": "crop_rice", "en": "Rice", "pt": "Arroz", "aliases_pt": ["Arroz", "Rice"], "cycle": "1 dia • 1x" },
-    { "id": "crop_pepper", "en": "Pepper", "pt": "Pimenta", "aliases_pt": ["Pimenta", "Pepper", "Pimentão"], "cycle": "1 dia • 1x" },
-    { "id": "crop_garlic", "en": "Garlic", "pt": "Alho", "aliases_pt": ["Alho", "Garlic"], "cycle": "1 dia • 1x" },
-    { "id": "crop_dragon_fruit", "en": "Dragon Fruit", "pt": "Pitaya", "aliases_pt": ["Pitaya", "Pitaia", "Dragon Fruit", "Fruta-do-dragão"], "cycle": "1 dia • 1x" }
+    {
+      "id": "crop_wheat",
+      "en": "Wheat",
+      "pt": "Trigo",
+      "aliases_pt": [
+        "Trigo",
+        "Wheat"
+      ],
+      "cycle": "1 dia • 1x",
+      "cycle_en": "1 day • 1x"
+    },
+    {
+      "id": "crop_rice",
+      "en": "Rice",
+      "pt": "Arroz",
+      "aliases_pt": [
+        "Arroz",
+        "Rice"
+      ],
+      "cycle": "1 dia • 1x",
+      "cycle_en": "1 day • 1x"
+    },
+    {
+      "id": "crop_pepper",
+      "en": "Pepper",
+      "pt": "Pimenta",
+      "aliases_pt": [
+        "Pimenta",
+        "Pepper",
+        "Pimentão"
+      ],
+      "cycle": "1 dia • 1x",
+      "cycle_en": "1 day • 1x"
+    },
+    {
+      "id": "crop_garlic",
+      "en": "Garlic",
+      "pt": "Alho",
+      "aliases_pt": [
+        "Alho",
+        "Garlic"
+      ],
+      "cycle": "1 dia • 1x",
+      "cycle_en": "1 day • 1x"
+    },
+    {
+      "id": "crop_dragon_fruit",
+      "en": "Dragon Fruit",
+      "pt": "Pitaya",
+      "aliases_pt": [
+        "Pitaya",
+        "Pitaia",
+        "Dragon Fruit",
+        "Fruta-do-dragão"
+      ],
+      "cycle": "1 dia • 1x",
+      "cycle_en": "1 day • 1x"
+    }
   ],
   "multi_harvest": [
-    { "id": "crop_tomato", "en": "Tomato", "pt": "Tomate", "aliases_pt": ["Tomate", "Tomato"], "cycle": "Multi • até 3x" },
-    { "id": "crop_potato", "en": "Potato", "pt": "Batata", "aliases_pt": ["Batata", "Potato"], "cycle": "Multi • até 3x" },
-    { "id": "crop_carrot", "en": "Carrot", "pt": "Cenoura", "aliases_pt": ["Cenoura", "Carrot"], "cycle": "Multi • até 3x" },
-    { "id": "crop_pineapple", "en": "Pineapple", "pt": "Abacaxi", "aliases_pt": ["Abacaxi", "Pineapple"], "cycle": "Multi • até 3x" },
-    { "id": "crop_melon", "en": "Melon", "pt": "Melão", "aliases_pt": ["Melão", "Melon"], "cycle": "Multi • até 3x" },
-    { "id": "crop_corn", "en": "Corn", "pt": "Milho", "aliases_pt": ["Milho", "Corn"], "cycle": "Multi • até 3x" },
-    { "id": "crop_cabbage", "en": "Cabbage", "pt": "Repolho", "aliases_pt": ["Repolho", "Cabbage"], "cycle": "Multi • até 3x" },
-    { "id": "crop_eggplant", "en": "Eggplant", "pt": "Berinjela", "aliases_pt": ["Berinjela", "Eggplant"], "cycle": "Multi • até 3x" },
-    { "id": "crop_strawberry", "en": "Strawberry", "pt": "Morango", "aliases_pt": ["Morango", "Strawberry"], "cycle": "Multi • até 3x" },
-    { "id": "crop_cucumber", "en": "Cucumber", "pt": "Pepino", "aliases_pt": ["Pepino", "Cucumber"], "cycle": "Multi • até 3x" },
-    { "id": "crop_passion_fruit", "en": "Passion Fruit", "pt": "Maracujá", "aliases_pt": ["Maracujá", "Passion Fruit"], "cycle": "Multi • até 3x" },
-    { "id": "crop_blueberry", "en": "Blueberry", "pt": "Mirtilo", "aliases_pt": ["Mirtilo", "Blueberry"], "cycle": "Multi • até 3x" }
+    {
+      "id": "crop_tomato",
+      "en": "Tomato",
+      "pt": "Tomate",
+      "aliases_pt": [
+        "Tomate",
+        "Tomato"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_potato",
+      "en": "Potato",
+      "pt": "Batata",
+      "aliases_pt": [
+        "Batata",
+        "Potato"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_carrot",
+      "en": "Carrot",
+      "pt": "Cenoura",
+      "aliases_pt": [
+        "Cenoura",
+        "Carrot"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_pineapple",
+      "en": "Pineapple",
+      "pt": "Abacaxi",
+      "aliases_pt": [
+        "Abacaxi",
+        "Pineapple"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_melon",
+      "en": "Melon",
+      "pt": "Melão",
+      "aliases_pt": [
+        "Melão",
+        "Melon"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_corn",
+      "en": "Corn",
+      "pt": "Milho",
+      "aliases_pt": [
+        "Milho",
+        "Corn"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_cabbage",
+      "en": "Cabbage",
+      "pt": "Repolho",
+      "aliases_pt": [
+        "Repolho",
+        "Cabbage"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_eggplant",
+      "en": "Eggplant",
+      "pt": "Berinjela",
+      "aliases_pt": [
+        "Berinjela",
+        "Eggplant"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_strawberry",
+      "en": "Strawberry",
+      "pt": "Morango",
+      "aliases_pt": [
+        "Morango",
+        "Strawberry"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_cucumber",
+      "en": "Cucumber",
+      "pt": "Pepino",
+      "aliases_pt": [
+        "Pepino",
+        "Cucumber"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_passion_fruit",
+      "en": "Passion Fruit",
+      "pt": "Maracujá",
+      "aliases_pt": [
+        "Maracujá",
+        "Passion Fruit"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    },
+    {
+      "id": "crop_blueberry",
+      "en": "Blueberry",
+      "pt": "Mirtilo",
+      "aliases_pt": [
+        "Mirtilo",
+        "Blueberry"
+      ],
+      "cycle": "Multi • até 3x",
+      "cycle_en": "Multi • up to 3x"
+    }
   ],
   "flowers": [
-    { "id": "flw_alpenglow_moss_rose", "en": "Alpenglow Moss Rose", "pt": "Rosa-de-Musgo Alpenglow", "aliases_pt": ["Rosa-de-Musgo", "Rosa de Musgo", "Moss Rose", "Alpenglow Moss Rose"], "season": "all", "tip": "Híbrida rara (~240 Dough)" },
-    { "id": "flw_pink_mooncycle_rose", "en": "Pink Mooncycle Rose", "pt": "Rosa Ciclo-Lunar Rosa", "aliases_pt": ["Rosa Ciclo-Lunar", "Ciclo-Lunar", "Mooncycle Rose", "Pink Mooncycle Rose"], "season": "all", "tip": "Flor especial de cruzamento" },
-    { "id": "flw_wildgrass", "en": "Wildgrass Flower", "pt": "Flor Silvestre", "aliases_pt": ["Flor Silvestre", "Wildgrass", "Wildgrass Flower"], "season": "all", "tip": "0 energia • Presente Medowlyn" },
-    { "id": "flw_daisy", "en": "Daisy", "pt": "Margarida", "aliases_pt": ["Margarida", "Daisy"], "season": "spring", "tip": "Base de canteiro e chás" },
-    { "id": "flw_tulip", "en": "Tulip", "pt": "Tulipa", "aliases_pt": ["Tulipa", "Tulip"], "season": "spring", "tip": "Ótima para anel de cores" },
-    { "id": "flw_lily", "en": "Lily", "pt": "Lírio", "aliases_pt": ["Lírio", "Lily"], "season": "summer", "tip": "Canteiro de verão" },
-    { "id": "flw_hydrangea", "en": "Hydrangea", "pt": "Hortênsia", "aliases_pt": ["Hortênsia", "Hydrangea"], "season": "summer", "tip": "Arbusto florido de cor forte" },
-    { "id": "flw_sunflower", "en": "Sunflower", "pt": "Girassol", "aliases_pt": ["Girassol", "Sunflower"], "season": "summer", "tip": "Cor Âmbar para Radiant Crown" },
-    { "id": "flw_lavender", "en": "Lavender", "pt": "Lavanda", "aliases_pt": ["Lavanda", "Lavender"], "season": "all", "tip": "Cor Lilás / chás aromáticos" },
-    { "id": "flw_camellia", "en": "Camellia", "pt": "Camélia", "aliases_pt": ["Camélia", "Camellia"], "season": "winter", "tip": "Flor de inverno" },
-    { "id": "flw_gardenia", "en": "Gardenia", "pt": "Gardênia", "aliases_pt": ["Gardênia", "Gardenia"], "season": "all", "tip": "Aromática • Canteiros brancos" },
-    { "id": "flw_rose", "en": "Rose", "pt": "Rosa", "aliases_pt": ["Rosa", "Rose"], "season": "all", "tip": "Base para mutações Rosado" }
+    {
+      "id": "flw_alpenglow_moss_rose",
+      "en": "Alpenglow Moss Rose",
+      "pt": "Rosa-de-Musgo Alpenglow",
+      "aliases_pt": [
+        "Rosa-de-Musgo",
+        "Rosa de Musgo",
+        "Moss Rose",
+        "Alpenglow Moss Rose"
+      ],
+      "season": "all",
+      "tip": "Híbrida rara (~240 Dough)",
+      "tip_en": "Rare hybrid (~240 Dough)"
+    },
+    {
+      "id": "flw_pink_mooncycle_rose",
+      "en": "Pink Mooncycle Rose",
+      "pt": "Rosa Ciclo-Lunar Rosa",
+      "aliases_pt": [
+        "Rosa Ciclo-Lunar",
+        "Ciclo-Lunar",
+        "Mooncycle Rose",
+        "Pink Mooncycle Rose"
+      ],
+      "season": "all",
+      "tip": "Flor especial de cruzamento",
+      "tip_en": "Special crossbreed flower"
+    },
+    {
+      "id": "flw_wildgrass",
+      "en": "Wildgrass Flower",
+      "pt": "Flor Silvestre",
+      "aliases_pt": [
+        "Flor Silvestre",
+        "Wildgrass",
+        "Wildgrass Flower"
+      ],
+      "season": "all",
+      "tip": "0 energia • Presente Medowlyn",
+      "tip_en": "0 energy • Medowlyn favorite"
+    },
+    {
+      "id": "flw_daisy",
+      "en": "Daisy",
+      "pt": "Margarida",
+      "aliases_pt": [
+        "Margarida",
+        "Daisy"
+      ],
+      "season": "spring",
+      "tip": "Base de canteiro e chás",
+      "tip_en": "Garden base & herbal teas"
+    },
+    {
+      "id": "flw_tulip",
+      "en": "Tulip",
+      "pt": "Tulipa",
+      "aliases_pt": [
+        "Tulipa",
+        "Tulip"
+      ],
+      "season": "spring",
+      "tip": "Ótima para anel de cores",
+      "tip_en": "Great for color rings"
+    },
+    {
+      "id": "flw_lily",
+      "en": "Lily",
+      "pt": "Lírio",
+      "aliases_pt": [
+        "Lírio",
+        "Lily"
+      ],
+      "season": "summer",
+      "tip": "Canteiro de verão",
+      "tip_en": "Summer flowerbed"
+    },
+    {
+      "id": "flw_hydrangea",
+      "en": "Hydrangea",
+      "pt": "Hortênsia",
+      "aliases_pt": [
+        "Hortênsia",
+        "Hydrangea"
+      ],
+      "season": "summer",
+      "tip": "Arbusto florido de cor forte",
+      "tip_en": "Bold-colored blooming shrub"
+    },
+    {
+      "id": "flw_sunflower",
+      "en": "Sunflower",
+      "pt": "Girassol",
+      "aliases_pt": [
+        "Girassol",
+        "Sunflower"
+      ],
+      "season": "summer",
+      "tip": "Cor Âmbar para Radiant Crown",
+      "tip_en": "Amber color for Radiant Crown"
+    },
+    {
+      "id": "flw_lavender",
+      "en": "Lavender",
+      "pt": "Lavanda",
+      "aliases_pt": [
+        "Lavanda",
+        "Lavender"
+      ],
+      "season": "all",
+      "tip": "Cor Lilás / chás aromáticos",
+      "tip_en": "Lilac color / aromatic teas"
+    },
+    {
+      "id": "flw_camellia",
+      "en": "Camellia",
+      "pt": "Camélia",
+      "aliases_pt": [
+        "Camélia",
+        "Camellia"
+      ],
+      "season": "winter",
+      "tip": "Flor de inverno",
+      "tip_en": "Winter bloom"
+    },
+    {
+      "id": "flw_gardenia",
+      "en": "Gardenia",
+      "pt": "Gardênia",
+      "aliases_pt": [
+        "Gardênia",
+        "Gardenia"
+      ],
+      "season": "all",
+      "tip": "Aromática • Canteiros brancos",
+      "tip_en": "Fragrant • White beds"
+    },
+    {
+      "id": "flw_rose",
+      "en": "Rose",
+      "pt": "Rosa",
+      "aliases_pt": [
+        "Rosa",
+        "Rose"
+      ],
+      "season": "all",
+      "tip": "Base para mutações Rosado",
+      "tip_en": "Base for Roseate mutations"
+    }
   ],
   "price_tiers": [
-    { "tier": "Stunted", "single": 6, "multi": 12 },
-    { "tier": "Normal", "single": 12, "multi": 24 },
-    { "tier": "Plump / Strange", "single": 25, "multi": 50 },
-    { "tier": "Dreamcrown", "single": 150, "multi": 300 },
-    { "tier": "Radiant T1", "single": 225, "multi": 450 },
-    { "tier": "Radiant Top", "single": 270, "multi": 540 }
+    {
+      "tier": "Stunted",
+      "single": 6,
+      "multi": 12
+    },
+    {
+      "tier": "Normal",
+      "single": 12,
+      "multi": 24
+    },
+    {
+      "tier": "Plump / Strange",
+      "single": 25,
+      "multi": 50
+    },
+    {
+      "tier": "Dreamcrown",
+      "single": 150,
+      "multi": 300
+    },
+    {
+      "tier": "Radiant T1",
+      "single": 225,
+      "multi": 450
+    },
+    {
+      "tier": "Radiant Top",
+      "single": 270,
+      "multi": 540
+    }
   ],
   "flower_colors": [
-    { "name": "Roseate", "pt": "Rosado", "hex": "#E2839E" },
-    { "name": "Amber", "pt": "Âmbar", "hex": "#E6A23C" },
-    { "name": "Jade", "pt": "Jade", "hex": "#4E9A74" },
-    { "name": "Nebula", "pt": "Nébula", "hex": "#8B72BE" },
-    { "name": "Aqua", "pt": "Água", "hex": "#4FB3BF" },
-    { "name": "Lilac", "pt": "Lilás", "hex": "#B48AD8" },
-    { "name": "Azure", "pt": "Azul-Céu", "hex": "#5C9CE6" },
-    { "name": "Cerulean", "pt": "Cerúleo", "hex": "#3B77B5" }
+    {
+      "name": "Roseate",
+      "pt": "Rosado",
+      "hex": "#E2839E"
+    },
+    {
+      "name": "Amber",
+      "pt": "Âmbar",
+      "hex": "#E6A23C"
+    },
+    {
+      "name": "Jade",
+      "pt": "Jade",
+      "hex": "#4E9A74"
+    },
+    {
+      "name": "Nebula",
+      "pt": "Nébula",
+      "hex": "#8B72BE"
+    },
+    {
+      "name": "Aqua",
+      "pt": "Água",
+      "hex": "#4FB3BF"
+    },
+    {
+      "name": "Lilac",
+      "pt": "Lilás",
+      "hex": "#B48AD8"
+    },
+    {
+      "name": "Azure",
+      "pt": "Azul-Céu",
+      "hex": "#5C9CE6"
+    },
+    {
+      "name": "Cerulean",
+      "pt": "Cerúleo",
+      "hex": "#3B77B5"
+    }
   ],
   "dreamcrown_steps": [
     "Plump: mesma cultura em bloco 3×3.",
@@ -63,5 +429,17 @@
     "QualityPro acelera Plump/Strange; não colha a matriz.",
     "Multi-colheita rende até 3 safras e bate 540 Dough.",
     "Trigo, Arroz, Pimenta, Alho e Pitaya fecham em 1 dia."
+  ],
+  "dreamcrown_steps_en": [
+    "Plump: same crop in a 3×3 block.",
+    "Strange: different crops in a checkerboard.",
+    "Dreamcrown (Lv.6+): keep 1 Plump + 1 Strange unharvested side-by-side with fresh seeds in 2×2 or 2×3.",
+    "If no mutation appears, harvest only the new seeds and keep the matrix pair.",
+    "Radiant (Lv.12): surround Dreamcrown with flowers of the same color."
+  ],
+  "fertilizer_tips_en": [
+    "QualityPro speeds up Plump/Strange; don't harvest the matrix.",
+    "Multi-harvest crops yield up to 3 times and hit 540 Dough.",
+    "Wheat, Rice, Pepper, Garlic, and Dragon Fruit finish in 1 day."
   ]
 }

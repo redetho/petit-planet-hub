@@ -18,7 +18,7 @@
         <span id="pill-season">Inverno</span>
         <span id="pill-extra" class="pill-extra mono-num" hidden></span>
       </div>
-      <button id="btn-pill-expand" class="pill-kbd no-drag" type="button" title="Expandir (Ctrl+T)">Ctrl+T</button>
+      <button id="btn-pill-expand" class="pill-kbd no-drag" type="button" data-i18n-title="expand_title" title="Expandir (Ctrl+T)">Ctrl+T</button>
     </div>
 
     <!-- PILL NEIGHBOR CARD (392x304) -->
@@ -29,31 +29,32 @@
           <div id="pn-name" class="pn-name">Vizinho</div>
           <div id="pn-role" class="pn-role"></div>
         </div>
-        <button id="btn-pn-close" class="icon-btn no-drag" type="button" title="Fechar"></button>
+        <button id="btn-pn-close" class="icon-btn no-drag" type="button" data-i18n-title="close_title" title="Fechar"></button>
       </div>
       <div class="pn-body">
         <div class="pn-section">
-          <div class="pn-sec-label is-loved">Favoritos</div>
+          <div class="pn-sec-label is-loved" data-i18n="sec_favorites">Favoritos</div>
           <div id="pn-gifts" class="pn-gifts"></div>
         </div>
         <div id="pn-tags-sec" class="pn-section">
-          <div class="pn-sec-label is-tags">Tags que gosta</div>
+          <div class="pn-sec-label is-tags" data-i18n="sec_tags">Tags que gosta</div>
           <div id="pn-tags" class="pn-chips"></div>
         </div>
         <div id="pn-avoid-sec" class="pn-section">
-          <div class="pn-sec-label is-avoid">O que evitar</div>
+          <div class="pn-sec-label is-avoid" data-i18n="sec_avoid">O que evitar</div>
           <div id="pn-avoid" class="pn-chips"></div>
         </div>
       </div>
       <div class="pn-foot">
         <span id="pn-status" class="pn-status"></span>
-        <button id="btn-pn-gift" class="btn-solid btn-xs no-drag" type="button">Feito</button>
+        <button id="btn-pn-gift" class="btn-solid btn-xs no-drag" type="button" data-i18n="btn_done">Feito</button>
       </div>
     </div>
   </div>
 
   <!-- FULL OVERLAY (410x680 — Calm, Cozy, Zero Clutter) -->
   <div id="app-shell" class="app-shell">
+    <div id="season-ambient" class="season-ambient" aria-hidden="true"></div>
     <header class="topbar">
       <div class="topbar-drag pywebview-drag-region">
         <img src="/icon.png" alt="Petit Planet Hub" class="app-logo" />
@@ -63,14 +64,14 @@
         <span id="header-alert" class="alert-chip" hidden></span>
       </div>
       <div class="topbar-actions no-drag">
-        <button id="btn-auto-watch" class="pill-toggle" type="button" title="Auto-detectar vizinho">
-          <span class="toggle-dot"></span>Auto
+        <button id="btn-auto-watch" class="pill-toggle" type="button" data-i18n-title="auto_watch_title" title="Auto-detectar vizinho">
+          <span class="toggle-dot"></span><span data-i18n="auto_btn">Auto</span>
         </button>
-        <input id="opacity-slider" class="opacity-slider no-drag" type="range" min="0.45" max="1" step="0.01" value="0.96" title="Opacidade da janela" aria-label="Opacidade" />
-        <button id="btn-collapse" class="icon-btn" type="button" title="Modo Pílula (Ctrl+T)" aria-label="Modo Pílula"></button>
-        <button id="btn-theme-quick" class="icon-btn" type="button" title="Noite Estrelada" aria-label="Alternar tema"></button>
-        <button id="btn-settings" class="icon-btn" type="button" title="Ajustes" aria-label="Ajustes"></button>
-        <button id="btn-close" class="icon-btn danger" type="button" title="Fechar" aria-label="Fechar"></button>
+        <input id="opacity-slider" class="opacity-slider no-drag" type="range" min="0.45" max="1" step="0.01" value="0.96" data-i18n-title="opacity_title" title="Opacidade da janela" aria-label="Opacity" />
+        <button id="btn-collapse" class="icon-btn" type="button" data-i18n-title="pill_title" title="Modo Pílula (Ctrl+T)" aria-label="Pill Mode"></button>
+        <button id="btn-theme-quick" class="icon-btn" type="button" data-i18n-title="theme_title" title="Noite Estrelada" aria-label="Theme"></button>
+        <button id="btn-settings" class="icon-btn" type="button" data-i18n-title="settings_title" title="Ajustes" aria-label="Settings"></button>
+        <button id="btn-close" class="icon-btn danger" type="button" data-i18n-title="close_title" title="Fechar" aria-label="Close"></button>
       </div>
     </header>
 
@@ -82,23 +83,23 @@
           <strong id="nb-name">Vizinho</strong>
           <span id="nb-source" class="tag">Auto</span>
         </div>
-        <div class="nb-sec-label is-loved">Favoritos</div>
+        <div class="nb-sec-label is-loved" data-i18n="sec_favorites">Favoritos</div>
         <div id="nb-gifts" class="nb-gifts"></div>
         <div id="nb-tags-row" class="nb-meta-line is-tags" hidden></div>
         <div id="nb-avoid-row" class="nb-meta-line is-avoid" hidden></div>
       </div>
       <div class="nb-actions">
-        <button id="btn-nb-gift" class="btn-solid btn-xs" type="button">Feito</button>
-        <button id="btn-nb-close" class="icon-btn" type="button" title="Dispensar" aria-label="Dispensar"></button>
+        <button id="btn-nb-gift" class="btn-solid btn-xs" type="button" data-i18n="btn_done">Feito</button>
+        <button id="btn-nb-close" class="icon-btn" type="button" data-i18n-title="dismiss_title" title="Dispensar" aria-label="Dismiss"></button>
       </div>
     </section>
 
     <!-- 4 Simple Tabs with Sliding Indicator -->
-    <nav class="tabs" role="tablist" aria-label="Seções principais">
-      <button class="tab is-active" data-tab="agora" role="tab" aria-selected="true" type="button">Agora</button>
-      <button class="tab" data-tab="omnifolio" role="tab" aria-selected="false" type="button">Omnifólio</button>
-      <button class="tab" data-tab="vizinhos" role="tab" aria-selected="false" type="button">Vizinhos</button>
-      <button class="tab" data-tab="diarias" role="tab" aria-selected="false" type="button">Diárias</button>
+    <nav class="tabs" role="tablist" aria-label="Main sections">
+      <button class="tab is-active" data-tab="agora" role="tab" aria-selected="true" type="button" data-i18n="tab_agora">Agora</button>
+      <button class="tab" data-tab="omnifolio" role="tab" aria-selected="false" type="button" data-i18n="tab_omnifolio">Omnifólio</button>
+      <button class="tab" data-tab="vizinhos" role="tab" aria-selected="false" type="button" data-i18n="tab_vizinhos">Vizinhos</button>
+      <button class="tab" data-tab="diarias" role="tab" aria-selected="false" type="button" data-i18n="tab_diarias">Diárias</button>
       <span id="tab-indicator" class="tab-indicator" aria-hidden="true"></span>
     </nav>
 
@@ -113,95 +114,108 @@
       <div class="modal-card">
         <div class="drawer-head">
           <strong id="guide-modal-title">Guia Dreamcrown &amp; Flores</strong>
-          <button id="btn-guide-close" class="icon-btn" type="button" aria-label="Fechar guia"></button>
+          <button id="btn-guide-close" class="icon-btn" type="button" data-i18n-title="close_title" aria-label="Close guide"></button>
         </div>
         <div id="guide-modal-body" class="drawer-body"></div>
       </div>
     </div>
 
     <footer class="statusbar">
-      <span id="reset-line" class="reset-line">Reset 08:00 · <span id="reset-countdown" class="mono-num">--</span></span>
-      <span class="footer-hints"><kbd>Ctrl+T</kbd> Pílula · <kbd>Ctrl+K</kbd> Busca</span>
+      <span id="reset-line" class="reset-line"><span id="reset-label">Reset 08:00</span> · <span id="reset-countdown" class="mono-num">--</span></span>
+      <span class="footer-hints"><kbd>Ctrl+T</kbd> <span data-i18n="hint_pill">Pílula</span> · <kbd>Ctrl+K</kbd> <span data-i18n="hint_search">Busca</span></span>
     </footer>
   </div>
 
   <!-- Settings & Remote Updater Drawer -->
-  <div id="settings-backdrop" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Ajustes">
+  <div id="settings-backdrop" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Settings">
     <div class="drawer">
       <div class="drawer-head">
-        <strong>Ajustes</strong>
-        <button id="btn-settings-close" class="icon-btn" type="button" aria-label="Fechar ajustes"></button>
+        <strong data-i18n="settings_title">Ajustes</strong>
+        <button id="btn-settings-close" class="icon-btn" type="button" data-i18n-title="close_title" aria-label="Close"></button>
       </div>
       <div class="drawer-body">
         <div class="setting-group">
-          <div class="group-title">Exibição</div>
+          <div class="group-title" data-i18n="sec_display">Exibição</div>
+          <div class="setting-row">
+            <span data-i18n="opt_language">Idioma</span>
+            <select id="opt-language" class="select select-sm">
+              <option value="auto" data-i18n="lang_auto">Automático (Sistema)</option>
+              <option value="pt-BR">Português (BR)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
           <label class="setting-row">
-            <span>Tema Noite Estrelada</span>
+            <span data-i18n="opt_dark">Tema Noite Estrelada</span>
             <input id="opt-dark-theme" class="switch" type="checkbox" />
           </label>
           <label class="setting-row">
-            <span>Sons suaves</span>
+            <span data-i18n="opt_sound">Sons suaves</span>
             <input id="opt-sound" class="switch" type="checkbox" checked />
           </label>
           <label class="setting-row">
-            <span>Esconder no Alt+Tab</span>
+            <span data-i18n="opt_seasonal_fx">Efeitos sazonais</span>
+            <input id="opt-seasonal-fx" class="switch" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="opt_alt_tab">Esconder no Alt+Tab</span>
             <input id="opt-alt-tab" class="switch" type="checkbox" checked />
           </label>
           <label class="setting-row">
-            <span>Sempre no topo</span>
+            <span data-i18n="opt_pin">Sempre no topo</span>
             <input id="opt-pin" class="switch" type="checkbox" />
           </label>
           <label class="setting-row">
-            <span>Auto-detectar vizinhos</span>
+            <span data-i18n="opt_auto_watch">Auto-detectar vizinhos</span>
             <input id="opt-auto-watch" class="switch" type="checkbox" />
           </label>
           <label class="setting-row">
-            <span>Mostrar meta de Dough</span>
+            <span data-i18n="opt_show_dough">Mostrar meta de Dough</span>
             <input id="opt-show-dough" class="switch" type="checkbox" />
           </label>
           <div class="setting-row">
-            <span>Estação atual</span>
+            <span data-i18n="opt_season">Estação atual</span>
             <select id="opt-season" class="select select-sm">
-              <option value="spring">Primavera</option>
-              <option value="summer">Verão</option>
-              <option value="autumn">Outono</option>
-              <option value="winter">Inverno</option>
+              <option value="spring" data-i18n="season_spring">Primavera</option>
+              <option value="summer" data-i18n="season_summer">Verão</option>
+              <option value="autumn" data-i18n="season_autumn">Outono</option>
+              <option value="winter" data-i18n="season_winter">Inverno</option>
             </select>
           </div>
           <div class="setting-actions">
-            <button id="btn-restore-dailies" class="btn-outline btn-xs" type="button">Restaurar diárias</button>
-            <button id="btn-clear-img-cache" class="btn-outline btn-xs" type="button">Limpar cache de fotos</button>
+            <button id="btn-restore-dailies" class="btn-outline btn-xs" type="button" data-i18n="btn_restore_dailies">Restaurar diárias</button>
+            <button id="btn-clear-img-cache" class="btn-outline btn-xs" type="button" data-i18n="btn_clear_cache">Limpar cache de fotos</button>
+            <button id="btn-replay-tour" class="btn-outline btn-xs" type="button" data-i18n="btn_replay_tour">Ver tour novamente</button>
           </div>
         </div>
 
         <div class="setting-group">
-          <div class="group-title">Atalhos</div>
+          <div class="group-title" data-i18n="sec_shortcuts">Atalhos</div>
           <div class="shortcut-grid">
-            <div class="shortcut-item"><kbd>1</kbd>–<kbd>4</kbd><span>Trocar aba</span></div>
-            <div class="shortcut-item"><kbd>Ctrl+K</kbd><span>Buscar</span></div>
-            <div class="shortcut-item"><kbd>←</kbd><kbd>→</kbd><span>Folhear</span></div>
-            <div class="shortcut-item"><kbd>P</kbd><span>Caçar</span></div>
-            <div class="shortcut-item"><kbd>Esc</kbd><span>Voltar</span></div>
-            <div class="shortcut-item"><kbd>Ctrl+T</kbd><span>Pílula</span></div>
-            <div class="shortcut-item"><kbd>Ctrl+Shift+V</kbd><span>Vizinho</span></div>
+            <div class="shortcut-item"><kbd>1</kbd>–<kbd>4</kbd><span data-i18n="sc_tabs">Trocar aba</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+K</kbd><span data-i18n="sc_search">Buscar</span></div>
+            <div class="shortcut-item"><kbd>←</kbd><kbd>→</kbd><span data-i18n="sc_step">Folhear</span></div>
+            <div class="shortcut-item"><kbd>P</kbd><span data-i18n="sc_pin">Caçar</span></div>
+            <div class="shortcut-item"><kbd>Esc</kbd><span data-i18n="sc_back">Voltar</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+T</kbd><span data-i18n="sc_pill">Pílula</span></div>
+            <div class="shortcut-item"><kbd>Ctrl+Shift+V</kbd><span data-i18n="sc_nb">Vizinho</span></div>
           </div>
         </div>
 
         <div class="setting-group">
-          <div class="group-title">Atualização Remota (GitHub)</div>
+          <div class="group-title" data-i18n="sec_updater">Atualização Remota (GitHub)</div>
           <input id="opt-manifest-url" class="input" type="url" placeholder="https://raw.githubusercontent.com/.../manifest.json" />
           <div class="setting-actions">
-            <button id="btn-update-save" class="btn-outline btn-xs" type="button">Verificar</button>
-            <button id="btn-update-apply" class="btn-solid btn-xs" type="button" hidden>Atualizar</button>
+            <button id="btn-update-save" class="btn-outline btn-xs" type="button" data-i18n="btn_check_update">Verificar</button>
+            <button id="btn-update-apply" class="btn-solid btn-xs" type="button" hidden data-i18n="btn_apply_update">Atualizar</button>
           </div>
-          <div id="update-status" class="meta-muted">v0.6.6</div>
+          <div id="update-status" class="meta-muted">v1.0.0</div>
         </div>
 
         <div class="setting-group">
-          <div class="group-title">Backup JSON</div>
+          <div class="group-title" data-i18n="sec_backup">Backup JSON</div>
           <div class="setting-actions">
-            <button id="btn-export-json" class="btn-outline btn-xs" type="button">Exportar</button>
-            <label class="btn-outline btn-xs file-btn">Importar<input id="input-import-json" type="file" accept=".json" hidden /></label>
+            <button id="btn-export-json" class="btn-outline btn-xs" type="button" data-i18n="btn_export">Exportar</button>
+            <label class="btn-outline btn-xs file-btn"><span data-i18n="btn_import">Importar</span><input id="input-import-json" type="file" accept=".json" hidden /></label>
           </div>
           <div id="cache-stats-line" class="meta-muted"></div>
         </div>
@@ -209,8 +223,14 @@
     </div>
   </div>
 
+  <!-- 3-Step First-Run Guided Tour Modal -->
+  <div id="tour-modal" class="drawer-backdrop is-center" hidden role="dialog" aria-modal="true" aria-label="Tour">
+    <div id="tour-card" class="modal-card tour-card"></div>
+  </div>
+
   <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  <script src="/i18n.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

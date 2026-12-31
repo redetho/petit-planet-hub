@@ -3107,3 +3107,319 @@ body.is-pill #app-shell *::before,
 body.is-pill #app-shell *::after {
   animation-play-state: paused !important;
 }
+
+/* =========================================================================
+   v1.0.0 — Seasonal Ambient Particles (GPU-only, zero idle burn)
+   ========================================================================= */
+.season-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+body.no-seasonal-fx .season-ambient,
+body.is-pill .season-ambient,
+body.is-hidden .season-ambient {
+  display: none !important;
+}
+.s-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+/* Winter: soft drifting snow */
+.season-ambient.is-winter .s-particle {
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  top: -10px;
+  left: var(--x, 20%);
+  background: rgba(182, 212, 240, 0.75);
+  box-shadow: 0 0 6px rgba(190, 224, 255, 0.55);
+  animation: snowFall var(--dur, 12s) linear var(--del, 0s) infinite;
+}
+body.theme-dark .season-ambient.is-winter .s-particle {
+  background: rgba(226, 240, 255, 0.62);
+}
+@keyframes snowFall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.42; }
+  85% { opacity: 0.34; }
+  100% { transform: translate3d(var(--drift, 24px), 700px, 0); opacity: 0; }
+}
+/* Spring: gentle pink petals */
+.season-ambient.is-spring .s-particle {
+  width: 7px;
+  height: 4px;
+  border-radius: 70% 30% 70% 30%;
+  top: -12px;
+  left: var(--x, 25%);
+  background: rgba(235, 148, 174, 0.62);
+  animation: petalDrift var(--dur, 13s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes petalDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.46; }
+  50% { transform: translate3d(var(--drift, 32px), 340px, 0) rotate(160deg); }
+  88% { opacity: 0.32; }
+  100% { transform: translate3d(calc(var(--drift, 32px) * -0.4), 700px, 0) rotate(320deg); opacity: 0; }
+}
+/* Summer: warm golden floating motes */
+.season-ambient.is-summer .s-particle {
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  top: var(--y, 35%);
+  left: var(--x, 25%);
+  background: rgba(232, 178, 56, 0.56);
+  box-shadow: 0 0 8px rgba(246, 203, 91, 0.45);
+  animation: sunMote var(--dur, 9s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes sunMote {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  35% { opacity: 0.38; }
+  65% { transform: translate3d(var(--drift, 16px), -26px, 0) scale(1.1); opacity: 0.28; }
+}
+/* Autumn: amber falling leaves */
+.season-ambient.is-autumn .s-particle {
+  width: 8px;
+  height: 5px;
+  border-radius: 65% 35% 65% 35%;
+  top: -12px;
+  left: var(--x, 30%);
+  background: rgba(210, 122, 54, 0.56);
+  animation: petalDrift var(--dur, 12s) ease-in-out var(--del, 0s) infinite;
+}
+/* Night / Starry Dark overlay: soft fireflies */
+.season-ambient.is-fireflies .s-particle {
+  width: 4px;
+  height: 4px;
+  top: var(--y, 40%);
+  left: var(--x, 40%);
+  background: #F6CB5B;
+  box-shadow: 0 0 10px rgba(246, 203, 91, 0.85);
+  animation: fireflyPulse var(--dur, 7.5s) ease-in-out var(--del, 0s) infinite;
+}
+@keyframes fireflyPulse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  30% { opacity: 0.52; }
+  60% { transform: translate3d(var(--drift, 14px), -18px, 0) scale(1.2); opacity: 0.42; }
+}
+
+/* Keep shell interactive layers above ambient particles */
+.content, .detail-sheet, .topbar, .tabs, .neighbor-banner, .statusbar {
+  position: relative;
+  z-index: 3;
+}
+
+/* Gentle shimmer on legendary 4-star badges */
+.stars.is-legendary {
+  animation: starGlow 3.2s ease-in-out infinite;
+}
+@keyframes starGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.24); }
+}
+
+/* Cozy Celebration Banner (100% Dailies / 100% Neighbors) */
+.celebrate-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 10px 4px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(120deg, #EBF7EE 0%, #FFF9E6 100%);
+  border: 1px solid var(--sage-border);
+  color: var(--sage);
+  font-size: 11.5px;
+  font-weight: 650;
+  animation: popIn 280ms var(--ease-spring);
+}
+.celebrate-banner svg {
+  flex-shrink: 0;
+  color: #C78E0C;
+}
+body.theme-dark .celebrate-banner {
+  background: linear-gradient(120deg, rgba(114, 214, 150, 0.16) 0%, rgba(246, 203, 91, 0.14) 100%);
+  border-color: rgba(114, 214, 150, 0.36);
+  color: #B4F2C9;
+}
+body.theme-dark .celebrate-banner svg {
+  color: #F6CB5B;
+}
+
+/* =========================================================================
+   v1.0.0 — 3-Step First-Run Guided Tour Modal
+   ========================================================================= */
+.tour-card {
+  max-width: 364px;
+  width: calc(100% - 28px);
+  padding: 18px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tour-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tour-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transition: width 180ms var(--ease-out), background-color 180ms var(--ease-micro);
+}
+.tour-dot.is-active {
+  width: 20px;
+  background: var(--sage);
+}
+.tour-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+}
+.tour-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+.tour-title {
+  font-size: 15.5px;
+  font-weight: 750;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.tour-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.tour-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.tour-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.tour-choice-row.is-seasons {
+  grid-template-columns: repeat(2, 1fr);
+}
+.tour-pill {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-micro), border-color 120ms var(--ease-micro), color 120ms var(--ease-micro);
+}
+.tour-pill:hover {
+  background: var(--hover);
+}
+.tour-pill.is-active {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+}
+.tour-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tour-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 11.8px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tour-feature-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--sage);
+}
+.tour-feature-dot.is-gold { background: #C78E0C; }
+.tour-feature-dot.is-rare { background: var(--r-rare); }
+.tour-feature-dot.is-blue { background: #3B82C4; }
+.tour-kbd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tour-kbd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.tour-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.tour-foot-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.theme-dark .tour-pill.is-active {
+  background: #2B7A4A;
+  border-color: #4EA870;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-ambient,
+  .s-particle {
+    display: none !important;
+    animation: none !important;
+  }
+  .stars.is-legendary,
+  .celebrate-banner {
+    animation: none !important;
+  }
+}

@@ -26,7 +26,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "0.6.6"
+APP_VERSION = "1.0.0"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -206,6 +206,23 @@ def _get_work_area() -> tuple[int, int, int, int]:
         ):
             return (rect.left, rect.top, rect.right, rect.bottom)
     return (0, 0, 1920, 1040)
+
+
+def _get_work_area_for_hwnd(hwnd: int) -> tuple[int, int, int, int]:
+    """Return rcWork of the monitor containing hwnd, falling back to primary work area."""
+    if sys.platform == "win32" and hwnd:
+        try:
+            user32 = ctypes.windll.user32
+            hmon = user32.MonitorFromWindow(wintypes.HWND(hwnd), MONITOR_DEFAULTTONEAREST)
+            if hmon:
+                mi = _MONITORINFO()
+                mi.cbSize = ctypes.sizeof(_MONITORINFO)
+                if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
+                    r = mi.rcWork
+                    return (int(r.left), int(r.top), int(r.right), int(r.bottom))
+        except Exception:
+            pass
+    return _get_work_area()
 
 
 class _PROCESSENTRY32W(ctypes.Structure):
@@ -452,6 +469,7 @@ class HubController:
                     form.MinimumSize = Drawing.Size(160, 36)
                     form.MaximumSize = Drawing.Size(0, 0)
                     dpi = 1.0
+                    hwnd = 0
                     try:
                         hwnd = int(form.Handle.ToInt64())
                         raw_dpi = ctypes.windll.user32.GetDpiForWindow(hwnd)
@@ -462,7 +480,7 @@ class HubController:
                     phys_w = int(round(logical_w * dpi))
                     phys_h = int(round(logical_h * dpi))
                     margin = int(round(EDGE_MARGIN * dpi))
-                    left, top, right, bottom = _get_work_area()
+                    left, top, right, bottom = _get_work_area_for_hwnd(hwnd)
 
                     # Keep top-right edge steady when collapsing/expanding
                     if reposition:
@@ -1120,7 +1138,8 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
                         "app": "petit-planet-hub",
                         "port": controller.port,
                         "version": APP_VERSION,
-                        "data_version": state.get("data_version", "2026.12.30.1"),
+                        "data_version": state.get("data_version", "2026.12.31.1"),
+                        "reset_utc_hour": storage.RESET_UTC_HOUR,
                         "auto_launched": controller.auto_launched,
                         "pill_mode": bool(state.get("pill_mode", False)),
                         "auto_neighbor_watch": bool(state.get("auto_neighbor_watch", True)),
@@ -1144,6 +1163,8 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
                         "crops": storage.load_crops_flowers(),
                         "recipes": storage.load_recipes(),
                         "app_version": APP_VERSION,
+                        "system_language": storage.detect_system_language(),
+                        "reset_utc_hour": storage.RESET_UTC_HOUR,
                         "img_cache": image_resolver.cache_stats(),
                         "port": controller.port,
                     },
@@ -1189,7 +1210,7 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
                 res = updater.check_for_updates(
                     url,
                     current_app_version=APP_VERSION,
-                    current_data_version=str(state.get("data_version", "2026.12.30.1")),
+                    current_data_version=str(state.get("data_version", "2026.12.31.1")),
                 )
                 self._send_json(HTTPStatus.OK if res.get("ok") else HTTPStatus.BAD_REQUEST, res)
                 return
@@ -1590,6 +1611,7 @@ def main(argv: list[str] | None = None) -> int:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_USER_MODEL_ID)
         except Exception:
             pass
+        scanner._ensure_dpi_awareness()
     args = parse_args(argv)
     if args.port == FORBIDDEN_PORT:
         print(f"Erro: porta {FORBIDDEN_PORT} proibida.", file=sys.stderr)

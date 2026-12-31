@@ -17,7 +17,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -335,6 +335,18 @@ def test_storage_reset_and_defaults() -> str:
     assert all(item["done"] is False for item in st_after_0800["custom_dailies"])
     assert st_after_0800["gifted_neighbors"] == []
 
+    # Global reset anchored at 11:00 UTC (= 08:00 BRT UTC-3, 06:00 EST UTC-5)
+    assert storage.RESET_UTC_HOUR == 11
+    tz_brt = timezone(timedelta(hours=-3))
+    tz_est = timezone(timedelta(hours=-5))
+    t_est_before = datetime(2026, 12, 30, 5, 59, 0, tzinfo=tz_est)
+    t_est_exact = datetime(2026, 12, 30, 6, 0, 0, tzinfo=tz_est)
+    assert storage.compute_reset_key(t_est_before) == "2026-12-29"
+    assert storage.compute_reset_key(t_est_exact) == "2026-12-30"
+    assert storage.compute_reset_key(datetime(2026, 12, 30, 7, 59, 0, tzinfo=tz_brt)) == "2026-12-29"
+    assert storage.compute_reset_key(datetime(2026, 12, 30, 8, 0, 0, tzinfo=tz_brt)) == "2026-12-30"
+    assert storage.detect_system_language() in ("pt-BR", "en")
+
     # Default state fields
     defaults = storage.default_state(t_exact)
     assert defaults.get("auto_hide_on_alt_tab") is True
@@ -343,9 +355,15 @@ def test_storage_reset_and_defaults() -> str:
     assert defaults.get("pinned_ids") == []
     assert defaults.get("sound_enabled") is True
     assert defaults.get("theme") == "light"
+    assert defaults.get("language") == "auto"
+    assert defaults.get("onboarding_done") is False
+    assert defaults.get("seasonal_fx") is True
     assert "glenn_hot_pick" not in defaults
     assert "glenn_hot_pick" not in defaults.get("dailies", {})
     assert "glenn_hot_pick" not in storage.DAILY_TASK_IDS
+    # Silent migration for pre-v1.0 users with progress
+    migrated = storage._merge_and_sanitize({"caught_ids": ["fish_goldfish"]})
+    assert migrated["onboarding_done"] is True
 
     # Isolated temp-dir persistence + cache invalidation test (never touches real user_state.json)
     orig_data_dir = storage.DATA_DIR
@@ -414,7 +432,7 @@ def test_app_constants_and_focus_matrix() -> str:
     assert "cv2" not in sys.modules and "numpy" not in sys.modules, (
         "cv2/numpy leaked into sys.modules before any legacy call"
     )
-    assert hub_app.APP_VERSION == "0.6.6", f"Expected APP_VERSION=0.6.6, got {hub_app.APP_VERSION}"
+    assert hub_app.APP_VERSION == "1.0.0", f"Expected APP_VERSION=1.0.0, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
@@ -499,7 +517,7 @@ def test_app_constants_and_focus_matrix() -> str:
     assert hub_app.evaluate_auto_neighbor_transition(None, "yunguo", 0, gifted_ids={"yunguo"}) == (None, 0, None)
     assert hub_app.evaluate_auto_neighbor_transition("yunguo", "yunguo", 0, gifted_ids={"yunguo"}) == (None, 0, "clear")
 
-    return f"APP_VERSION=0.6.6, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs+auto-dismiss+skip-gifted OK, {checked}/48 focus cases OK"
+    return f"APP_VERSION=1.0.0, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs+auto-dismiss+skip-gifted OK, {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -549,7 +567,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "0.6.6", f"Bad version: {ping}"
+            assert ping["version"] == "1.0.0", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -632,36 +650,49 @@ def test_frontend_and_port_hygiene() -> str:
                     banned_hits.append(f"{p.name}: {term}")
     assert not banned_hits, f"Removed OCR references found in web/*: {banned_hits}"
 
-    # 3. Reset 08:00 present in web/index.html and web/app.js
+    # 3. Reset 08:00 label + v1.0.0 i18n/tour/seasonal elements present
     index_html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     app_js = (WEB_DIR / "app.js").read_text(encoding="utf-8")
+    i18n_js = (WEB_DIR / "i18n.js").read_text(encoding="utf-8")
     assert "Reset 08:00" in index_html, "'Reset 08:00' missing in web/index.html"
-    assert "Reset 08:00" in app_js, "'Reset 08:00' missing in web/app.js"
+    assert "localResetTimeStr" in app_js and "resetUtcHour" in app_js, "Dynamic 11:00 UTC reset missing in web/app.js"
+    assert "/i18n.js" in index_html, "'/i18n.js' script tag missing in web/index.html"
+    for alb in EXPECTED_ALBUMS:
+        assert alb in i18n_js, f"Album missing EN translation in web/i18n.js: {alb}"
+    cr_list = json.loads(CREATURES_PATH.read_text(encoding="utf-8"))
+    for hab in {c.get("habitat", "") for c in cr_list if c.get("habitat")}:
+        assert hab in i18n_js, f"Habitat missing EN translation in web/i18n.js: {hab}"
 
-    # 4. Zero transition: all in web/styles.css + v5.5 & v6.0 UI hooks
+    # 4. Zero transition: all in web/styles.css + v1.0.0 UI hooks
     styles_css = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     assert not re.search(r"transition\s*:\s*all\b", styles_css, re.IGNORECASE), (
         "'transition: all' found in web/styles.css"
     )
-    for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title", "btn-theme-quick"):
-        assert token in index_html, f"v0.6.6 element '{token}' missing in web/index.html"
+    for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "opt-language", "opt-seasonal-fx", "btn-replay-tour", "tour-modal", "season-ambient", "pill-extra", "guide-modal-title", "btn-theme-quick"):
+        assert token in index_html, f"v1.0.0 element '{token}' missing in web/index.html"
     for token in (
         "theme-dark", "color-scheme: dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
         ".biome-ocean .detail-ambient::before", "::-webkit-scrollbar", "is-recipe-link",
         "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle", "period-mood-strip",
+        "season-ambient", "tour-card", "celebrate-banner",
     ):
-        assert token in styles_css, f"v0.6.6 style '{token}' missing in web/styles.css"
+        assert token in styles_css, f"v1.0.0 style '{token}' missing in web/styles.css"
     assert ".biome-ocean .ambient-layer::before" not in styles_css, (
         "Broken selector .biome-ocean .ambient-layer::before still present"
     )
     for token in (
-        "btn-agora-missing", "data-timer-repeat", "Caçando agora", "Só noite", "Só dia",
-        "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
-        "SVG_HEART", "Favoritos (máximo vínculo)", "Tags que gosta", "O que evitar", "Gosta (alternativas fáceis)",
-        "neighbor_cleared", "btn-toggle-service-npcs",
+        "btn-agora-missing", "data-timer-repeat", "openRecipesModal", "btn-agora-window",
+        "btn-agora-sort", "det-prev", "is-recipe-link", "SVG_HEART",
+        "neighbor_cleared", "btn-toggle-service-npcs", "syncSeasonalAmbient",
+        "openTour", "applyStaticI18n", "festive",
     ):
-        assert token in app_js, f"v0.6.6 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v1.0.0 feature '{token}' missing in web/app.js"
     nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
+    for nb in nbs:
+        assert nb.get("role_en"), f"{nb['id']} missing role_en"
+        assert nb.get("liked_tags_en"), f"{nb['id']} missing liked_tags_en"
+        assert "disliked_en" in nb, f"{nb['id']} missing disliked_en"
+        assert nb.get("tip_en"), f"{nb['id']} missing tip_en"
     nb_map = {n["id"]: n for n in nbs}
     core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
     for nid in core_nbs:
@@ -676,11 +707,12 @@ def test_frontend_and_port_hygiene() -> str:
         assert nb.get("liked_tags"), f"{nid} missing liked_tags"
         assert nb.get("disliked") and str(nb["disliked"]).strip() != "—", f"{nid} missing disliked"
 
-    # 5. node --check web/app.js exits 0
+    # 5. node --check web/i18n.js & web/app.js exit 0
     node_exe = shutil.which("node")
     assert node_exe, "node executable not found on PATH"
-    chk = subprocess.run([node_exe, "--check", str(WEB_DIR / "app.js")], capture_output=True, text=True)
-    assert chk.returncode == 0, f"node --check web/app.js failed: {chk.stderr}"
+    for js_file in ("i18n.js", "app.js"):
+        chk = subprocess.run([node_exe, "--check", str(WEB_DIR / js_file)], capture_output=True, text=True)
+        assert chk.returncode == 0, f"node --check web/{js_file} failed: {chk.stderr}"
 
     # 6. Zero port 8765 outside FORBIDDEN_PORT in app.py/web/*, and only block-guards elsewhere
     port_hits: list[str] = []
@@ -714,9 +746,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "0.6.6",
+            "1.0.0",
             "--data-version",
-            "2026.12.30.14",
+            "2026.12.31.1",
         ],
         capture_output=True,
         text=True,
@@ -726,8 +758,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "0.6.6"
-    assert manifest.get("data_version") == "2026.12.30.14"
+    assert manifest.get("app_version") == "1.0.0"
+    assert manifest.get("data_version") == "2026.12.31.1"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -742,7 +774,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.6, data=2026.12.30.14)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=1.0.0, data=2026.12.31.1)"
 
 
 def main() -> int:

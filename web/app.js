@@ -68,10 +68,16 @@
       pinned_ids: [],
       sound_enabled: true,
       theme: "light",
+      language: "auto",
+      onboarding_done: true,
+      seasonal_fx: true,
       remote_manifest_url: "",
-      data_version: "2026.12.30.14"
+      data_version: "2026.12.31.1"
     },
-    appVersion: "0.6.6",
+    appVersion: "1.0.0",
+    systemLanguage: "pt-BR",
+    resetUtcHour: 11,
+    tourStep: 0,
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -163,6 +169,116 @@
     }
     return dpr;
   }
+  // --- i18n & Seasonal Helpers (v1.0.0) ---
+  const I18N = window.PPH_I18N || {
+    resolveLang: () => "pt-BR",
+    t: (_l, k) => k,
+    albumName: (a) => a,
+    habitatName: (h) => h,
+    shadowName: (s) => s,
+    translateTip: (x) => x,
+    giftLabel: (x) => x,
+  };
+  function currentLang() {
+    return I18N.resolveLang(state.data.language || "auto", state.systemLanguage);
+  }
+  function tr(key, vars) {
+    return I18N.t(currentLang(), key, vars);
+  }
+  function creatureName(c) {
+    if (!c) return "";
+    return currentLang() === "en" ? (c.name_en || c.name_pt || "") : (c.name_pt || c.name_en || "");
+  }
+  function plantName(p) {
+    if (!p) return "";
+    return currentLang() === "en" ? (p.en || p.pt || "") : (p.pt || p.en || "");
+  }
+  function nbRole(n) {
+    if (!n) return "";
+    return currentLang() === "en" ? (n.role_en || n.role_pt || "") : (n.role_pt || n.role_en || "");
+  }
+  function nbLikedTags(n) {
+    if (!n) return [];
+    if (currentLang() === "en" && Array.isArray(n.liked_tags_en) && n.liked_tags_en.length) return n.liked_tags_en;
+    return Array.isArray(n.liked_tags) ? n.liked_tags : [];
+  }
+  function nbDisliked(n) {
+    if (!n) return "";
+    if (currentLang() === "en" && n.disliked_en) return n.disliked_en;
+    return n.disliked || "";
+  }
+  function nbLikedGifts(n) {
+    if (!n) return [];
+    if (currentLang() === "en" && Array.isArray(n.liked_gifts_en) && n.liked_gifts_en.length) return n.liked_gifts_en;
+    return Array.isArray(n.liked_gifts) ? n.liked_gifts : [];
+  }
+  function nbTip(n) {
+    if (!n) return "";
+    return currentLang() === "en" ? (n.tip_en || n.tip_pt || "") : (n.tip_pt || n.tip_en || "");
+  }
+  function seasonLabelOf(s) {
+    return tr(`season_${s || "winter"}`);
+  }
+  function weatherLabelOf(w) {
+    return tr(`weather_${w || "any"}`);
+  }
+  function timeLabelOf(tm) {
+    if (tm === "day") return tr("time_day");
+    if (tm === "night") return tr("time_night");
+    return tr("time_all_long");
+  }
+  function shortTimeOf(tm) {
+    if (tm === "day") return tr("time_day");
+    if (tm === "night") return tr("time_night");
+    return tr("time_all");
+  }
+  function applyStaticI18n() {
+    const lang = currentLang();
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = tr(key);
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-title");
+      if (key) el.setAttribute("title", tr(key));
+    });
+    const nav = document.querySelector("nav.tabs");
+    if (nav) nav.setAttribute("aria-label", tr("nav_aria"));
+    const rl = $("#reset-label");
+    if (rl) rl.textContent = `${tr("reset_prefix")} ${localResetTimeStr()}`;
+  }
+
+  let _seasonalPopulated = false;
+  function syncSeasonalAmbient() {
+    const box = $("#season-ambient");
+    if (!box) return;
+    const enabled = state.data.seasonal_fx !== false;
+    document.body.classList.toggle("no-seasonal-fx", !enabled);
+    if (!enabled) return;
+    if (!_seasonalPopulated) {
+      _seasonalPopulated = true;
+      const configs = [
+        { x: "9%", y: "24%", sz: "4px", dur: "11s", del: "0s", drift: "18px" },
+        { x: "22%", y: "52%", sz: "5px", dur: "14s", del: "-3s", drift: "-20px" },
+        { x: "35%", y: "18%", sz: "4px", dur: "12s", del: "-6s", drift: "22px" },
+        { x: "48%", y: "66%", sz: "6px", dur: "15s", del: "-2s", drift: "-16px" },
+        { x: "61%", y: "34%", sz: "4px", dur: "10s", del: "-5s", drift: "26px" },
+        { x: "74%", y: "58%", sz: "5px", dur: "13s", del: "-8s", drift: "-24px" },
+        { x: "86%", y: "28%", sz: "4px", dur: "12.5s", del: "-4s", drift: "14px" },
+        { x: "93%", y: "72%", sz: "5px", dur: "11.5s", del: "-7s", drift: "-18px" },
+        { x: "14%", y: "78%", sz: "4px", dur: "10.5s", del: "-1s", drift: "20px" },
+      ];
+      box.innerHTML = configs.map((cfg) =>
+        `<span class="s-particle" style="--x:${cfg.x};--y:${cfg.y};--sz:${cfg.sz};--dur:${cfg.dur};--del:${cfg.del};--drift:${cfg.drift}"></span>`
+      ).join("");
+    }
+    const isNight = currentPeriod() === "night" || state.data.theme === "dark";
+    const s = state.data.season || "winter";
+    const cls = (isNight && s !== "winter") ? "is-fireflies" : (s === "spring" ? "is-spring" : s === "summer" ? "is-summer" : s === "autumn" ? "is-autumn" : "is-winter");
+    box.className = `season-ambient ${cls}`;
+  }
+
   function _drawStar4(ctx, r) {
     ctx.beginPath();
     ctx.moveTo(0, -r);
@@ -227,31 +343,37 @@
       rare: ["#8E63DE", "#C3A5FA", "#F4D06F"],
       legendary: ["#E7A91E", "#F8D568", "#FFF1B8", "#69C489"],
       gift: ["#E87D90", "#F7B7C4", "#F4C653"],
-      celebrate: ["#F4C653", "#69C489", "#A880F5", "#76B8E5"]
+      celebrate: ["#F4C653", "#69C489", "#A880F5", "#76B8E5"],
+      festive: ["#F4C653", "#69C489", "#A880F5", "#76B8E5", "#F08DA4"]
     };
     const colors = palettes[kind] || palettes.common;
-    const count = kind === "celebrate" ? 26 : (kind === "legendary" ? 15 : 10);
-    for (let i = 0; i < count; i++) {
-      const angle = kind === "celebrate"
-        ? (Math.PI * 0.15) + Math.random() * Math.PI * 0.7
-        : Math.random() * Math.PI * 2;
-      const speed = kind === "celebrate" ? 2.2 + Math.random() * 4.2 : 1.4 + Math.random() * 2.8;
-      _particles.push({
-        x: kind === "celebrate" ? window.innerWidth * (0.15 + Math.random() * 0.7) : x,
-        y: kind === "celebrate" ? 80 + Math.random() * 40 : y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (kind === "gift" ? 1.8 : 1.0),
-        g: kind === "gift" ? -0.02 : 0.08,
-        size: 3.5 + Math.random() * 4.2,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.18,
-        life: 1.0,
-        decay: kind === "celebrate" ? 0.014 + Math.random() * 0.01 : 0.028 + Math.random() * 0.018,
-        color: colors[i % colors.length],
-        shape: i % 3 === 0 ? "dot" : "star"
-      });
-    }
-    if (!_fxRaf) _fxRaf = requestAnimationFrame(_fxLoop);
+    const isWide = kind === "celebrate" || kind === "festive";
+    const count = kind === "festive" ? 38 : (kind === "celebrate" ? 26 : (kind === "legendary" ? 15 : 10));
+    const emit = () => {
+      for (let i = 0; i < count; i++) {
+        const angle = isWide
+          ? (Math.PI * 0.12) + Math.random() * Math.PI * 0.76
+          : Math.random() * Math.PI * 2;
+        const speed = isWide ? 2.1 + Math.random() * 4.4 : 1.4 + Math.random() * 2.8;
+        _particles.push({
+          x: isWide ? window.innerWidth * (0.1 + Math.random() * 0.8) : x,
+          y: isWide ? 70 + Math.random() * 46 : y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (kind === "gift" ? 1.8 : 1.0),
+          g: kind === "gift" ? -0.02 : 0.08,
+          size: 3.5 + Math.random() * (kind === "festive" ? 5.2 : 4.2),
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2,
+          life: 1.0,
+          decay: isWide ? 0.012 + Math.random() * 0.01 : 0.028 + Math.random() * 0.018,
+          color: colors[i % colors.length],
+          shape: i % 3 === 0 ? "dot" : "star"
+        });
+      }
+      if (!_fxRaf) _fxRaf = requestAnimationFrame(_fxLoop);
+    };
+    emit();
+    if (kind === "festive") setTimeout(emit, 260);
   }
 
   function periodShiftCountdown() {
@@ -265,7 +387,9 @@
     const diff = Math.max(0, Math.floor((target - now) / 1000));
     const hh = String(Math.floor(diff / 3600)).padStart(2, "0");
     const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
-    return `${nextIsDay ? "Dia" : "Noite"} em ${hh}h${mm}`;
+    return currentLang() === "en"
+      ? `${nextIsDay ? "Day" : "Night"} in ${hh}h${mm}`
+      : `${nextIsDay ? "Dia" : "Noite"} em ${hh}h${mm}`;
   }
 
   async function togglePinned(id) {
@@ -273,7 +397,7 @@
     const adding = !cur.has(id);
     if (adding) {
       if (cur.size >= 6) {
-        toast("Máximo de 6 alvos fixados");
+        toast(tr("toast_hunting_limit"));
         return;
       }
       cur.add(id);
@@ -282,13 +406,13 @@
     }
     playChime("click");
     await patchState({ pinned_ids: Array.from(cur) }, true);
-    toast(adding ? "Fixado em Caçando agora" : "Removido dos alvos");
+    toast(tr(adding ? "toast_pinned" : "toast_unpinned"));
   }
 
   // --- HELPERS ---
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmt = (n) => Number(n || 0).toLocaleString("pt-BR");
+  const fmt = (n) => Number(n || 0).toLocaleString(currentLang() === "en" ? "en-US" : "pt-BR");
 
   function imgSrc(kind, name, directUrl, altList) {
     const q = new URLSearchParams({ kind, name: name || "?" });
@@ -507,21 +631,31 @@
       if (rerender) renderTab();
       if (state.detail) renderDetail(false);
     } catch (e) {
-      toast(e.message || "Erro ao salvar");
+      toast(e.message || tr("toast_save_err"));
     }
   }
 
-  // --- TIME & RESET (Brazil Daily Reset = 08:00 AM) ---
+  // --- TIME & GLOBAL RESET (Anchored at 11:00 UTC = 08:00 BRT) ---
   function currentPeriod() {
     const h = new Date().getHours();
     return h >= 6 && h < 18 ? "day" : "night";
   }
 
+  function _nextGlobalResetDate(now = new Date()) {
+    const utcH = Number.isFinite(Number(state.resetUtcHour)) ? Number(state.resetUtcHour) : 11;
+    const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), utcH, 0, 0, 0));
+    if (now >= target) target.setUTCDate(target.getUTCDate() + 1);
+    return target;
+  }
+
+  function localResetTimeStr() {
+    const target = _nextGlobalResetDate(new Date());
+    return `${String(target.getHours()).padStart(2, "0")}:${String(target.getMinutes()).padStart(2, "0")}`;
+  }
+
   function resetCountdown() {
     const now = new Date();
-    const target = new Date(now);
-    target.setHours(8, 0, 0, 0);
-    if (now >= target) target.setDate(target.getDate() + 1);
+    const target = _nextGlobalResetDate(now);
     const diff = Math.max(0, Math.floor((target - now) / 1000));
     const hh = String(Math.floor(diff / 3600)).padStart(2, "0");
     const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
@@ -559,10 +693,11 @@
     if (state.lastPeriodKey && state.lastPeriodKey !== p) {
       const a = $("#header-alert");
       if (a) {
-        a.textContent = p === "day" ? "Dia 06h" : "Noite 18h";
+        a.textContent = p === "day" ? `${tr("time_day")} 06h` : `${tr("time_night")} 18h`;
         a.hidden = false;
         setTimeout(() => { a.hidden = true; }, 12000);
       }
+      syncSeasonalAmbient();
     }
     state.lastPeriodKey = p;
 
@@ -600,7 +735,7 @@
     const nowSec = Date.now() / 1000;
     document.querySelectorAll("[data-timer-end]").forEach((el) => {
       const rem = Math.max(0, Math.floor(Number(el.dataset.timerEnd) - nowSec));
-      const label = rem === 0 ? "Pronto!" : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+      const label = rem === 0 ? tr("timer_ready") : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
       if (el.textContent !== label) el.textContent = label;
       el.classList.toggle("is-terra", rem === 0);
       const row = el.closest(".item-row");
@@ -610,13 +745,15 @@
       if (rem === 0 && tid && !state.alertedTimers.has(tid)) {
         state.alertedTimers.add(tid);
         playChime("timer");
-        toast("Um timer de colheita ficou pronto!");
+        const tObj = timers.find((x) => x.id === tid);
+        toast(tr("toast_timer_done", { label: tObj?.label || "Timer" }));
       }
     });
   }
 
   function syncChrome() {
-    const seasonLabel = SEASON_LABELS[state.data.season] || "Inverno";
+    applyStaticI18n();
+    const seasonLabel = seasonLabelOf(state.data.season);
     _updateClockAndPeriod();
 
     $("#header-season").textContent = seasonLabel;
@@ -632,7 +769,9 @@
     const btnTheme = $("#btn-theme-quick");
     if (btnTheme) {
       btnTheme.innerHTML = isDark ? SVG_SUN : SVG_MOON;
-      const lbl = isDark ? "Mudar para modo claro" : "Ativar Noite Estrelada";
+      const lbl = currentLang() === "en"
+        ? (isDark ? "Switch to light mode" : "Enable Starry Night")
+        : (isDark ? "Mudar para modo claro" : "Ativar Noite Estrelada");
       btnTheme.title = lbl;
       btnTheme.setAttribute("aria-label", lbl);
     }
@@ -640,10 +779,14 @@
     const sl = $("#opacity-slider");
     if (document.activeElement !== sl) sl.value = String(state.data.opacity ?? 0.96);
 
+    const optLang = $("#opt-language");
+    if (optLang) optLang.value = state.data.language || "auto";
     const optDark = $("#opt-dark-theme");
     if (optDark) optDark.checked = isDark;
     const optSound = $("#opt-sound");
     if (optSound) optSound.checked = state.data.sound_enabled !== false;
+    const optSeasonal = $("#opt-seasonal-fx");
+    if (optSeasonal) optSeasonal.checked = state.data.seasonal_fx !== false;
     $("#opt-alt-tab").checked = state.data.auto_hide_on_alt_tab !== false;
     $("#opt-pin").checked = Boolean(state.data.always_on_top);
     $("#opt-auto-watch").checked = Boolean(state.data.auto_neighbor_watch);
@@ -652,6 +795,7 @@
     if (document.activeElement !== $("#opt-manifest-url")) {
       $("#opt-manifest-url").value = state.data.remote_manifest_url || "";
     }
+    syncSeasonalAmbient();
     renderNeighborPopups();
   }
 
@@ -668,7 +812,7 @@
       const rem = Math.max(0, Math.floor(Number(soonest.end_ts) - nowSec));
       const ready = rem === 0;
       const label = ready
-        ? "Pronto!"
+        ? tr("timer_ready")
         : rem >= 3600
           ? `${Math.floor(rem / 3600)}h${String(Math.floor((rem % 3600) / 60)).padStart(2, "0")}`
           : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
@@ -719,10 +863,12 @@
     const recipe = findRecipeByGift(text);
     const tierCls = tier === "liked" ? "is-liked" : "is-loved";
     const img = `<img class="thumb-xs" src="${imgSrc("gift", clean, directUrl)}" alt="" loading="lazy" decoding="async" />`;
+    const displayTxt = I18N.giftLabel(text, currentLang());
     if (recipe) {
-      return `<button class="tag ${tierCls} is-recipe-link no-drag" type="button" data-open-recipe="${esc(recipe.id)}" title="Ver receita: ${esc(recipe.name_pt || recipe.name_en)}">${img}${esc(text)}<span class="recipe-link-dot" aria-hidden="true">${SVG_SPARK}</span></button>`;
+      const recName = currentLang() === "en" ? (recipe.name_en || recipe.name_pt) : (recipe.name_pt || recipe.name_en);
+      return `<button class="tag ${tierCls} is-recipe-link no-drag" type="button" data-open-recipe="${esc(recipe.id)}" title="${esc(tr("det_wiki_recipe", { name: recName }))}">${img}${esc(displayTxt)}<span class="recipe-link-dot" aria-hidden="true">${SVG_SPARK}</span></button>`;
     }
-    return `<span class="tag ${tierCls}">${img}${esc(text)}</span>`;
+    return `<span class="tag ${tierCls}">${img}${esc(displayTxt)}</span>`;
   }
 
   function splitAvoidItems(raw) {
@@ -747,18 +893,18 @@
     }
     const gifted = (state.data.gifted_neighbors || []).includes(nb.id);
     const av = imgSrc("neighbor", nb.name, nb.image_url, nb.aliases);
-    const likedTags = Array.isArray(nb.liked_tags) ? nb.liked_tags.filter(Boolean) : [];
-    const avoidItems = splitAvoidItems(nb.disliked);
+    const likedTags = nbLikedTags(nb).filter(Boolean);
+    const avoidItems = splitAvoidItems(nbDisliked(nb));
 
     $("#neighbor-banner").hidden = false;
     $("#nb-avatar").src = av;
     $("#nb-name").textContent = nb.name;
-    $("#nb-source").textContent = state.activeNeighborSource;
+    $("#nb-source").textContent = state.activeNeighborSource === "Auto" ? tr("source_auto") : (state.activeNeighborSource === "Manual" ? tr("source_manual") : state.activeNeighborSource);
     $("#nb-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 4).map((g) => giftChip(g, nb, "loved")).join("");
     const nbTagsRow = $("#nb-tags-row");
     if (nbTagsRow) {
       if (likedTags.length) {
-        nbTagsRow.innerHTML = `<strong>Tags que gosta:</strong> ${esc(likedTags.join(" · "))}`;
+        nbTagsRow.innerHTML = `<strong>${esc(tr("sec_tags"))}:</strong> ${esc(likedTags.join(" · "))}`;
         nbTagsRow.hidden = false;
       } else {
         nbTagsRow.textContent = "";
@@ -767,15 +913,15 @@
     }
     const nbAvoidRow = $("#nb-avoid-row");
     if (nbAvoidRow) {
-      nbAvoidRow.innerHTML = `<strong>O que evitar:</strong> ${esc(avoidItems.length ? avoidItems.join(" · ") : "Nenhum conhecido")}`;
+      nbAvoidRow.innerHTML = `<strong>${esc(tr("sec_avoid"))}:</strong> ${esc(avoidItems.length ? avoidItems.join(" · ") : tr("avoid_none"))}`;
       nbAvoidRow.hidden = false;
     }
-    $("#btn-nb-gift").textContent = gifted ? "Entregue" : "Feito";
+    $("#btn-nb-gift").textContent = tr(gifted ? "btn_delivered" : "btn_done");
     $("#btn-nb-gift").classList.toggle("is-sage", gifted);
 
     $("#pn-avatar").src = av;
     $("#pn-name").textContent = nb.name;
-    $("#pn-role").textContent = nb.role_pt || "";
+    $("#pn-role").textContent = nbRole(nb);
     $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 5).map((g) => giftChip(g, nb, "loved")).join("");
     const pnTagsSec = $("#pn-tags-sec");
     const pnTags = $("#pn-tags");
@@ -787,11 +933,11 @@
     if (pnAvoid) {
       pnAvoid.innerHTML = avoidItems.length
         ? avoidItems.map((a) => `<span class="pn-tag-chip is-avoid-tag">${esc(a)}</span>`).join("")
-        : `<span class="pn-tag-chip is-none">Nenhum conhecido</span>`;
+        : `<span class="pn-tag-chip is-none">${esc(tr("avoid_none"))}</span>`;
     }
     const pnStatus = $("#pn-status");
-    if (pnStatus) pnStatus.textContent = gifted ? "Presente entregue hoje" : "Presente diário pendente";
-    $("#btn-pn-gift").textContent = gifted ? "Entregue" : "Feito";
+    if (pnStatus) pnStatus.textContent = tr(gifted ? "gift_done_status" : "gift_pending_status");
+    $("#btn-pn-gift").textContent = tr(gifted ? "btn_delivered" : "btn_done");
     $("#btn-pn-gift").classList.toggle("is-sage", gifted);
   }
 
@@ -873,7 +1019,7 @@
       const rKey = targetItem ? getRarity(targetItem) : "common";
       spawnBurst(autoUnpinned && rKey === "common" ? "rare" : rKey, triggerEl);
       playChime(`catch_${rKey}`);
-      if (autoUnpinned) toast("Alvo capturado! Removido de Caçando agora");
+      if (autoUnpinned) toast(tr("toast_auto_unpin"));
     }
     if (triggerEl) {
       triggerEl.classList.toggle("is-checked", nowCaught);
@@ -889,7 +1035,7 @@
           const tAll = albumCard.querySelectorAll(".tile").length;
           const tGot = albumCard.querySelectorAll(".tile.is-caught").length;
           if (tAll > 0 && tGot === tAll) {
-            setTimeout(() => { spawnBurst("celebrate"); playChime("celebrate"); toast("Álbum 100% completo!"); }, 220);
+            setTimeout(() => { spawnBurst("festive"); playChime("celebrate"); toast(tr("album_complete_toast")); }, 220);
           }
         }
       }
@@ -902,10 +1048,13 @@
       const updated = await api("/api/state", { method: "POST", body: payload });
       state.data = { ...state.data, ...updated };
       syncChrome();
-      if (!triggerEl || autoUnpinned) renderTab();
+      const needMissingRerender =
+        (state.activeTab === "agora" && state.agoraOnlyMissing) ||
+        (state.activeTab === "omnifolio" && state.omniOnlyMissing);
+      if (!triggerEl || autoUnpinned || needMissingRerender) renderTab();
       if (state.detail) renderDetail(false);
     } catch (e) {
-      toast(e.message || "Erro ao salvar");
+      toast(e.message || tr("toast_save_err"));
     }
   }
 
@@ -949,6 +1098,18 @@
       syncChrome();
       if (!triggerEl) renderTab();
       if (state.detail) renderDetail(false);
+      if (nowGifted) {
+        const giftable = giftableNeighbors();
+        const doneN = nextList.filter((gid) => giftable.some((n) => n.id === gid)).length;
+        if (giftable.length > 0 && doneN === giftable.length) {
+          setTimeout(() => {
+            spawnBurst("festive");
+            playChime("celebrate");
+            toast(tr("nb_celebrate"));
+          }, 180);
+          if (state.activeTab === "vizinhos" && triggerEl) renderTab();
+        }
+      }
       if (nowGifted && state.activeNeighbor?.id === id) {
         setTimeout(() => {
           if (state.activeNeighbor?.id === id && (state.data.gifted_neighbors || []).includes(id)) {
@@ -957,7 +1118,7 @@
         }, 550);
       }
     } catch (e) {
-      toast(e.message || "Erro ao salvar");
+      toast(e.message || tr("toast_save_err"));
     }
   }
 
@@ -1019,37 +1180,50 @@
       const biome = getBiome(item);
       const albumPt = getAlbumPt(item);
       const src = imgSrc(item.category || "creature", item.image_name || item.name_en || item.name_pt, item.image_url, [item.name_en]);
+      const lang = currentLang();
       const rawSeasons = item.seasons || [];
       const seasons = rawSeasons.length >= 4
-        ? "Todas as estações"
-        : rawSeasons.map((s) => SEASON_LABELS[s] || s).join(", ") || "Todas as estações";
-      const where = `${item.habitat || "—"}${item.region && item.region !== "all" ? ` (${REGION_LABELS[item.region] || item.region})` : ""}`;
-      const sizeShadow = [item.size ? `Tam. ${item.size}` : "", item.shadow ? `Sombra ${item.shadow}` : ""].filter(Boolean).join(" · ");
+        ? tr("all_seasons")
+        : rawSeasons.map((s) => seasonLabelOf(s)).join(", ") || tr("all_seasons");
+      const habDisp = I18N.habitatName(item.habitat || "—", lang);
+      const regLabel = item.region === "islet"
+        ? tr("area_islets")
+        : item.region === "all"
+          ? (lang === "en" ? "All regions" : "Todas regiões")
+          : (REGION_LABELS[item.region] || item.region);
+      const where = `${habDisp}${item.region && item.region !== "all" ? ` (${regLabel})` : ""}`;
+      const shLabel = item.shadow
+        ? (lang === "en" ? `${I18N.shadowName(item.shadow, lang)} shadow` : `Sombra ${item.shadow}`)
+        : "";
+      const sizeShadow = [item.size ? `${item.size}` : "", shLabel].filter(Boolean).join(" · ");
+      const dispName = creatureName(item);
+      const subName = lang === "en" ? "" : (item.name_en && item.name_en !== item.name_pt ? item.name_en : "");
+      const dispAlbum = I18N.albumName(albumPt, lang);
+      const dispTip = I18N.translateTip(item.tip, lang);
 
       bodyHtml = `
         <div class="detail-hero biome-${biome}">
           ${ambientBackdropHtml(biome)}
-          <div class="detail-photo-frame is-${rarity}"><img src="${src}" alt="${esc(item.name_pt || item.name_en)}" decoding="async" /></div>
+          <div class="detail-photo-frame is-${rarity}"><img src="${src}" alt="${esc(dispName)}" decoding="async" /></div>
           <div class="detail-badges">
-            <span class="rarity-pill is-${rarity}">${RARITY_LABELS[rarity]} ${starsHtml(stars, rarity)}</span>
-            <span class="detail-album">${esc(BIOME_LABELS[biome] || biome)}</span>
-            ${isIsletCreature(item) ? `<span class="islet-lock-badge">Ilhota · Timelock</span>` : ""}
+            <span class="rarity-pill is-${rarity}">${tr(`rarity_${rarity}`)} ${starsHtml(stars, rarity)}</span>
+            <span class="detail-album">${esc(dispAlbum)}</span>
+            ${isIsletCreature(item) ? `<span class="islet-lock-badge">${esc(tr("islet_badge"))}</span>` : ""}
             ${item.price ? `<span class="tag is-gold mono-num">${fmt(item.price)} Dough</span>` : ""}
           </div>
-          <div class="detail-name">${esc(item.name_pt || item.name_en)}</div>
-          ${item.name_en && item.name_en !== item.name_pt ? `<div class="detail-en">${esc(item.name_en)}</div>` : ""}
-          <div class="detail-album">${esc(albumPt)}</div>
+          <div class="detail-name">${esc(dispName)}</div>
+          ${subName ? `<div class="detail-en">${esc(subName)}</div>` : ""}
         </div>
         <div class="info-grid">
-          <div class="info-card"><div class="info-k">Onde achar</div><div class="info-v">${esc(where)}</div></div>
-          <div class="info-card"><div class="info-k">Horário</div><div class="info-v">${esc(TIME_LABELS[item.time] || "24 horas")}</div></div>
-          <div class="info-card"><div class="info-k">Clima</div><div class="info-v">${esc(WEATHER_LABELS[item.weather] || "Qualquer")}</div></div>
-          <div class="info-card"><div class="info-k">Estação</div><div class="info-v">${esc(seasons)}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_where"))}</div><div class="info-v">${esc(where)}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_time"))}</div><div class="info-v">${esc(timeLabelOf(item.time))}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_weather"))}</div><div class="info-v">${esc(weatherLabelOf(item.weather))}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_season"))}</div><div class="info-v">${esc(seasons)}</div></div>
         </div>
-        ${sizeShadow ? `<div class="info-card"><div class="info-k">Tamanho / Sombra</div><div class="info-v">${esc(sizeShadow)}</div></div>` : ""}
-        ${item.tip ? `<div class="tip-box"><strong>Dica:</strong> ${esc(item.tip)}</div>` : ""}
+        ${sizeShadow ? `<div class="info-card"><div class="info-k">${esc(tr("det_size"))} / ${esc(tr("det_shadow"))}</div><div class="info-v">${esc(sizeShadow)}</div></div>` : ""}
+        ${dispTip ? `<div class="tip-box">${esc(dispTip)}</div>` : ""}
         <div class="detail-actions">
-          <button class="btn-solid ${got ? "is-sage" : ""}" id="det-toggle" type="button">${got ? `${SVG_CHECK} Capturado` : "Marcar como pego"}</button>
+          <button class="btn-solid ${got ? "is-sage" : ""}" id="det-toggle" type="button">${got ? `${SVG_CHECK} ${esc(tr("det_caught"))}` : esc(tr("det_mark_caught"))}</button>
           <button class="btn-outline" id="det-wiki" type="button">${SVG_EXT} Wiki</button>
         </div>`;
     } else if (kind === "crop" || kind === "flower") {
@@ -1058,62 +1232,67 @@
       const got = (state.data[key] || []).includes(id);
       const biome = kind === "flower" ? "sky" : "forest";
       const src = imgSrc(kind, item.en, item.image_url, item.aliases_pt);
+      const pName = plantName(item);
+      const pCycle = currentLang() === "en" ? (item.cycle_en || item.cycle || (item.season === "all" ? tr("all_seasons") : seasonLabelOf(item.season))) : (item.cycle || (item.season === "all" ? tr("all_seasons") : seasonLabelOf(item.season)));
+      const pTip = currentLang() === "en" ? (item.tip_en || item.tip || "") : (item.tip || "");
       bodyHtml = `
         <div class="detail-hero biome-${biome}">
           ${ambientBackdropHtml(biome)}
-          <div class="detail-photo-frame is-plant"><img src="${src}" alt="${esc(item.pt || item.en)}" decoding="async" /></div>
+          <div class="detail-photo-frame is-plant"><img src="${src}" alt="${esc(pName)}" decoding="async" /></div>
           <div class="detail-badges">
-            <span class="tag is-sage">${kind === "crop" ? "Cultivo" : "Flor"}</span>
+            <span class="tag is-sage">${esc(tr(kind === "crop" ? "det_crop_label" : "det_flower_label"))}</span>
           </div>
-          <div class="detail-name">${esc(item.pt || item.en)}</div>
-          <div class="detail-en">${esc(item.en || "")}</div>
+          <div class="detail-name">${esc(pName)}</div>
+          ${currentLang() === "en" ? "" : `<div class="detail-en">${esc(item.en || "")}</div>`}
         </div>
         <div class="info-grid">
-          <div class="info-card"><div class="info-k">Ciclo / Estação</div><div class="info-v">${esc(item.cycle || SEASON_LABELS[item.season] || "Todas")}</div></div>
-          <div class="info-card"><div class="info-k">Categoria</div><div class="info-v">${kind === "crop" ? "Planta de Horta" : "Flor de Canteiro"}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_cycle"))}</div><div class="info-v">${esc(pCycle)}</div></div>
+          <div class="info-card"><div class="info-k">${esc(tr("det_category"))}</div><div class="info-v">${esc(tr(kind === "crop" ? "det_crop_cat" : "det_flower_cat"))}</div></div>
         </div>
-        ${item.tip ? `<div class="tip-box">${esc(item.tip)}</div>` : ""}
+        ${pTip ? `<div class="tip-box">${esc(pTip)}</div>` : ""}
         <div class="detail-actions">
-          <button class="btn-solid ${got ? "is-sage" : ""}" id="det-toggle" type="button">${got ? `${SVG_CHECK} Na coleção` : "Marcar como tenho"}</button>
+          <button class="btn-solid ${got ? "is-sage" : ""}" id="det-toggle" type="button">${got ? `${SVG_CHECK} ${esc(tr("det_in_col"))}` : esc(tr("det_mark_have"))}</button>
           <button class="btn-outline" id="det-wiki" type="button">${SVG_EXT} Wiki</button>
         </div>`;
     } else if (kind === "neighbor") {
       const isNpc = isNonGiftableNpc(item);
       const gifted = (state.data.gifted_neighbors || []).includes(item.id);
       const src = imgSrc("neighbor", item.name, item.image_url, item.aliases);
-      const likedTags = Array.isArray(item.liked_tags) ? item.liked_tags.filter(Boolean) : [];
-      const avoidItems = splitAvoidItems(item.disliked);
+      const likedTags = nbLikedTags(item).filter(Boolean);
+      const avoidItems = splitAvoidItems(nbDisliked(item));
+      const likedGifts = nbLikedGifts(item);
+      const tipText = nbTip(item);
       bodyHtml = `
         <div class="detail-hero biome-neighbor">
           ${ambientBackdropHtml("neighbor")}
           <div class="detail-photo-frame is-round"><img src="${src}" alt="${esc(item.name)}" decoding="async" /></div>
           <div class="detail-name">${esc(item.name)}</div>
-          <div class="detail-en">${esc(item.role_pt || "")}</div>
+          <div class="detail-en">${esc(nbRole(item))}</div>
         </div>
         <div>
-          <div class="section-label is-loved-label" style="padding:2px 2px 6px">${SVG_HEART} Favoritos (máximo vínculo)</div>
+          <div class="section-label is-loved-label" style="padding:2px 2px 6px">${SVG_HEART} ${esc(tr("det_favorites_long"))}</div>
           <div class="gift-list">${(item.loved_gifts || []).map((g) => giftChip(g, item, "loved")).join("")}</div>
         </div>
         ${likedTags.length ? `
           <div>
-            <div class="section-label" style="padding:2px 2px 6px">Tags que gosta</div>
+            <div class="section-label" style="padding:2px 2px 6px">${esc(tr("sec_tags"))}</div>
             <div class="gift-list">${likedTags.map((t) => `<span class="pn-tag-chip is-liked-tag">${esc(t)}</span>`).join("")}</div>
           </div>` : ""}
         <div class="tip-box is-avoid">
-          <div class="pn-sec-label is-avoid" style="margin-bottom:5px">O que evitar</div>
-          <div class="pn-chips">${avoidItems.length ? avoidItems.map((a) => `<span class="pn-tag-chip is-avoid-tag">${esc(a)}</span>`).join("") : `<span class="pn-tag-chip is-none">Nenhum conhecido</span>`}</div>
+          <div class="pn-sec-label is-avoid" style="margin-bottom:5px">${esc(tr("sec_avoid"))}</div>
+          <div class="pn-chips">${avoidItems.length ? avoidItems.map((a) => `<span class="pn-tag-chip is-avoid-tag">${esc(a)}</span>`).join("") : `<span class="pn-tag-chip is-none">${esc(tr("avoid_none"))}</span>`}</div>
         </div>
-        ${(item.liked_gifts || []).length ? `
+        ${likedGifts.length ? `
           <div>
-            <div class="section-label" style="padding:2px 2px 6px">Gosta (alternativas fáceis)</div>
-            <div class="gift-list">${item.liked_gifts.map((g) => giftChip(g, item, "liked")).join("")}</div>
+            <div class="section-label" style="padding:2px 2px 6px">${esc(tr("det_liked_long"))}</div>
+            <div class="gift-list">${likedGifts.map((g) => giftChip(g, item, "liked")).join("")}</div>
           </div>` : ""}
-        ${item.tip_pt ? `<div class="tip-box">${esc(item.tip_pt)}</div>` : ""}
+        ${tipText ? `<div class="tip-box">${esc(tipText)}</div>` : ""}
         <div class="detail-actions">
           ${isNpc
-            ? `<span class="npc-badge" style="padding:8px 12px;display:inline-flex;align-items:center">NPC fixo</span>`
-            : `<button class="btn-solid ${gifted ? "is-sage" : ""}" id="det-toggle" type="button">${gifted ? `${SVG_CHECK} Presente dado hoje` : "Marcar presente dado"}</button>`}
-          <button class="btn-outline" id="det-pill-preview" type="button" title="Fixar na Pílula (392×304)">Pílula</button>
+            ? `<span class="npc-badge" style="padding:8px 12px;display:inline-flex;align-items:center">${esc(tr("det_fixed_npc"))}</span>`
+            : `<button class="btn-solid ${gifted ? "is-sage" : ""}" id="det-toggle" type="button">${gifted ? `${SVG_CHECK} ${esc(tr("det_gift_given"))}` : esc(tr("det_mark_gift"))}</button>`}
+          <button class="btn-outline" id="det-pill-preview" type="button" title="${esc(tr("det_pill_title"))}">${esc(tr("det_pill_btn"))}</button>
           <button class="btn-outline" id="det-wiki" type="button">${SVG_EXT} Wiki</button>
         </div>`;
     }
@@ -1127,14 +1306,14 @@
     sheet.innerHTML = `
       <div class="detail-nav">
         <div class="det-nav-group">
-          <button class="btn-outline btn-xs" id="det-back" type="button">${SVG_BACK} Voltar</button>
+          <button class="btn-outline btn-xs" id="det-back" type="button">${SVG_BACK} ${esc(tr("back_btn"))}</button>
           ${canStep ? `
-            <button class="det-step-btn" id="det-prev" type="button" title="Anterior (←)" aria-label="Anterior">${SVG_BACK}</button>
-            <button class="det-step-btn" id="det-next" type="button" title="Próximo (→)" aria-label="Próximo">${SVG_CHEVRON}</button>` : ""}
+            <button class="det-step-btn" id="det-prev" type="button" title="${esc(tr("prev_title"))}" aria-label="Previous">${SVG_BACK}</button>
+            <button class="det-step-btn" id="det-next" type="button" title="${esc(tr("next_title"))}" aria-label="Next">${SVG_CHEVRON}</button>` : ""}
         </div>
         ${kind === "creature"
-          ? `<button class="detail-pin-btn ${isPinned ? "is-pinned" : ""}" id="det-pin" type="button">${SVG_STAR} ${isPinned ? "Caçando" : "Caçar"}</button>`
-          : `<span class="meta-muted">Esc para fechar</span>`}
+          ? `<button class="detail-pin-btn ${isPinned ? "is-pinned" : ""}" id="det-pin" type="button">${SVG_STAR} ${esc(tr(isPinned ? "hunting_btn" : "hunt_btn"))}</button>`
+          : `<span class="meta-muted">${esc(tr("esc_close"))}</span>`}
       </div>
       <div class="detail-scroll">${bodyHtml}</div>`;
     sheet.hidden = false;
@@ -1200,11 +1379,13 @@
     const got = (state.data.caught_ids || []).includes(c.id);
     const rarity = getRarity(c);
     const stars = getStars(c);
+    const dispName = creatureName(c);
+    const habDisp = I18N.habitatName(c.habitat || "", currentLang());
     const src = imgSrc(c.category || "creature", c.image_name || c.name_en || c.name_pt, c.image_url, [c.name_en]);
     const urgBadge = c.time === "night"
-      ? `<span class="urgency-chip is-night">Só noite</span>`
+      ? `<span class="urgency-chip is-night">${esc(tr("only_night"))}</span>`
       : c.time === "day"
-        ? `<span class="urgency-chip is-day">Só dia</span>`
+        ? `<span class="urgency-chip is-day">${esc(tr("only_day"))}</span>`
         : "";
     return `
       <div class="item-row ${got ? "is-done" : ""}" data-open-kind="creature" data-open-id="${esc(c.id)}">
@@ -1213,12 +1394,12 @@
         </div>
         <div class="item-body">
           <div class="item-title-line">
-            <span class="item-title">${esc(c.name_pt || c.name_en)}</span>
+            <span class="item-title">${esc(dispName)}</span>
           </div>
-          <div class="item-sub">${starsHtml(stars, rarity)}${urgBadge}<span class="item-sub-text">${esc(c.habitat || "")} · ${SHORT_TIME[c.time] || "24h"}</span></div>
+          <div class="item-sub">${starsHtml(stars, rarity)}${urgBadge}<span class="item-sub-text">${esc(habDisp)} · ${esc(shortTimeOf(c.time))}</span></div>
         </div>
         ${c.price ? `<span class="price">${fmt(c.price)}</span>` : ""}
-        <button class="check-btn ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="creature" data-catch-id="${esc(c.id)}" aria-label="Marcar como pego">${got ? SVG_CHECK : ""}</button>
+        <button class="check-btn ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="creature" data-catch-id="${esc(c.id)}" aria-label="${esc(tr("det_caught"))}">${got ? SVG_CHECK : ""}</button>
       </div>`;
   }
 
@@ -1226,17 +1407,18 @@
     const got = (state.data.caught_ids || []).includes(c.id);
     const rarity = getRarity(c);
     const stars = getStars(c);
+    const dispName = creatureName(c);
     const src = imgSrc(c.category || "creature", c.image_name || c.name_en || c.name_pt, c.image_url, [c.name_en]);
     return `
       <div class="tile is-${rarity} ${got ? "is-caught" : ""}" data-open-kind="creature" data-open-id="${esc(c.id)}" role="button" tabindex="0">
-        <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="creature" data-catch-id="${esc(c.id)}" aria-label="Alternar capturado">${got ? SVG_CHECK_SM : ""}</button>
+        <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="creature" data-catch-id="${esc(c.id)}" aria-label="${esc(tr("det_caught"))}">${got ? SVG_CHECK_SM : ""}</button>
         <div class="tile-img-wrap">
-          <img src="${src}" alt="${esc(c.name_pt || c.name_en)}" loading="lazy" decoding="async" />
+          <img src="${src}" alt="${esc(dispName)}" loading="lazy" decoding="async" />
         </div>
         <div class="tile-meta">
           ${starsHtml(stars, rarity)}
         </div>
-        <div class="tile-name">${esc(c.name_pt || c.name_en)}</div>
+        <div class="tile-name">${esc(dispName)}</div>
       </div>`;
   }
 
@@ -1244,14 +1426,15 @@
     const id = p.id || `${kind}_${p.en}`;
     const key = kind === "crop" ? "caught_crop_ids" : "caught_flower_ids";
     const got = (state.data[key] || []).includes(id);
+    const dispName = plantName(p);
     const src = imgSrc(kind, p.en, p.image_url, p.aliases_pt);
     return `
       <div class="tile is-plant ${got ? "is-caught" : ""}" data-open-kind="${kind}" data-open-id="${esc(id)}" role="button" tabindex="0">
-        <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="${kind}" data-catch-id="${esc(id)}" aria-label="Alternar coleção">${got ? SVG_CHECK_SM : ""}</button>
+        <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="${kind}" data-catch-id="${esc(id)}" aria-label="${esc(tr("det_in_col"))}">${got ? SVG_CHECK_SM : ""}</button>
         <div class="tile-img-wrap">
-          <img src="${src}" alt="${esc(p.pt || p.en)}" loading="lazy" decoding="async" />
+          <img src="${src}" alt="${esc(dispName)}" loading="lazy" decoding="async" />
         </div>
-        <div class="tile-name">${esc(p.pt || p.en)}</div>
+        <div class="tile-name">${esc(dispName)}</div>
       </div>`;
   }
 
@@ -1260,7 +1443,7 @@
     const p = currentPeriod();
     const s = state.data.season || "winter";
     const q = state.search.toLowerCase().trim();
-    const sortLabels = { price: "Preço ↓", rarity: "Raridade ↓", name: "A–Z" };
+    const sortLabels = { price: tr("sort_price"), rarity: tr("sort_rarity"), name: tr("sort_name") };
     const list = state.creatures
       .filter((c) => {
         if (state.catFilter !== "all" && c.category !== state.catFilter) return false;
@@ -1283,13 +1466,13 @@
       .filter(Boolean);
     const huntHtml = pinnedList.length ? `
       <div class="hunt-strip">
-        <div class="hunt-head"><span>Caçando agora</span><span class="mono-num">${pinnedList.length}/6</span></div>
+        <div class="hunt-head"><span>${esc(tr("hunting_now"))}</span><span class="mono-num">${pinnedList.length}/6</span></div>
         <div class="hunt-chips">
           ${pinnedList.map((hc) => `
             <div class="hunt-chip" data-open-kind="creature" data-open-id="${esc(hc.id)}" role="button" tabindex="0">
               <img src="${imgSrc(hc.category || "creature", hc.name_en || hc.name_pt, hc.image_url, [hc.name_en])}" alt="" decoding="async" />
-              <span class="hunt-chip-name">${esc(hc.name_pt || hc.name_en)}</span>
-              <button class="hunt-chip-x" type="button" data-stop data-unpin-id="${esc(hc.id)}" title="Desafixar">${SVG_CLOSE_SM}</button>
+              <span class="hunt-chip-name">${esc(creatureName(hc))}</span>
+              <button class="hunt-chip-x" type="button" data-stop data-unpin-id="${esc(hc.id)}" title="${esc(tr("unpin_title"))}">${SVG_CLOSE_SM}</button>
             </div>`).join("")}
         </div>
       </div>` : "";
@@ -1310,49 +1493,49 @@
     }
 
     const moodHtml = p === "night"
-      ? `<div class="period-mood-strip is-night" role="note">${SVG_MOON}<span>Noite tranquila · Bom momento para raros noturnos</span></div>`
-      : `<div class="period-mood-strip is-day" role="note">${SVG_SUN}<span>Dia claro · Bom momento para insetos e rio</span></div>`;
+      ? `<div class="period-mood-strip is-night" role="note">${SVG_MOON}<span>${esc(tr("mood_night"))}</span></div>`
+      : `<div class="period-mood-strip is-day" role="note">${SVG_SUN}<span>${esc(tr("mood_day"))}</span></div>`;
 
     const mainList = list.filter((c) => !isIsletCreature(c));
     const isletList = list.filter((c) => isIsletCreature(c));
     const areaCounts = { all: list.length, main: mainList.length, islet: isletList.length };
 
-    const sortBtnHtml = `<button class="sort-pill" id="btn-agora-sort" type="button" title="Trocar ordenação">${sortLabels[state.agoraSort] || "Preço ↓"}</button>`;
+    const sortBtnHtml = `<button class="sort-pill" id="btn-agora-sort" type="button">${esc(sortLabels[state.agoraSort] || tr("sort_price"))}</button>`;
     const sectionsHtml = (() => {
       if (!list.length) {
-        return `<div class="card-section"><div class="empty-state">Nenhum animal com esse filtro agora.</div></div>`;
+        return `<div class="card-section"><div class="empty-state">${esc(tr("empty_agora"))}</div></div>`;
       }
       if (state.agoraArea === "main") {
         return `
           <div class="section-label">
-            <span>Ilhas principais <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
+            <span>${esc(tr("main_islands"))} <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
             ${sortBtnHtml}
           </div>
           <div class="card-section">
-            ${mainList.length ? mainList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhas principais com esse filtro.</div>'}
+            ${mainList.length ? mainList.map(creatureRowHtml).join("") : `<div class="empty-state">${esc(tr("empty_main"))}</div>`}
           </div>`;
       }
       if (state.agoraArea === "islet") {
         return `
           <div class="section-label">
-            <span>Ilhotas · Timelock <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
+            <span>${esc(tr("islets_lock"))} <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
             ${sortBtnHtml}
           </div>
           <div class="card-section">
-            ${isletList.length ? isletList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhotas com esse filtro.</div>'}
+            ${isletList.length ? isletList.map(creatureRowHtml).join("") : `<div class="empty-state">${esc(tr("empty_islets"))}</div>`}
           </div>`;
       }
       return `
         <div class="section-label">
-          <span>Ilhas principais <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
+          <span>${esc(tr("main_islands"))} <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
           ${sortBtnHtml}
         </div>
         <div class="card-section">
-          ${mainList.length ? mainList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhas principais com esse filtro.</div>'}
+          ${mainList.length ? mainList.map(creatureRowHtml).join("") : `<div class="empty-state">${esc(tr("empty_main"))}</div>`}
         </div>
         ${isletList.length ? `
           <div class="section-label is-islet-label">
-            <span>Ilhotas · Timelock <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
+            <span>${esc(tr("islets_lock"))} <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
             <span class="islet-lock-badge">Starsea Voyage</span>
           </div>
           <div class="card-section">
@@ -1360,30 +1543,31 @@
           </div>` : ""}`;
     })();
 
+    const catEntries = [["all", tr("all")], ["fish", tr("cat_fish")], ["insect", tr("cat_insect")], ["shore", tr("cat_shore")]];
     return `
       <div class="view-stage">
         ${doughHtml}
         ${huntHtml}
         <div class="toolbar">
-          ${searchBarHtml("inp-search", "Buscar animal ou habitat...", state.search, "btn-clear-search")}
+          ${searchBarHtml("inp-search", tr("search_agora"), state.search, "btn-clear-search")}
         </div>
         <div class="chip-bar">
-          ${Object.entries(CAT_LABELS).map(([k, v]) => `<button class="filter-chip ${state.catFilter === k ? "is-active" : ""}" type="button" data-cat="${k}">${v}</button>`).join("")}
+          ${catEntries.map(([k, v]) => `<button class="filter-chip ${state.catFilter === k ? "is-active" : ""}" type="button" data-cat="${k}">${esc(v)}</button>`).join("")}
         </div>
         <div class="chip-bar is-compact">
           <div class="chip-group">
-            ${[["all", "Todas"], ["rare", "Raro"], ["legendary", "Dourado"]].map(([k, v]) =>
-              `<button class="filter-chip is-xs is-rarity-${k} ${state.rarityFilter === k ? "is-active" : ""}" type="button" data-rarity="${k}">${k !== "all" ? `<span class="rarity-dot is-${k}"></span>` : ""}${v}</button>`
+            ${[["all", tr("all_f")], ["rare", tr("rarity_rare")], ["legendary", tr("rarity_legendary")]].map(([k, v]) =>
+              `<button class="filter-chip is-xs is-rarity-${k} ${state.rarityFilter === k ? "is-active" : ""}" type="button" data-rarity="${k}">${k !== "all" ? `<span class="rarity-dot is-${k}"></span>` : ""}${esc(v)}</button>`
             ).join("")}
-            <button class="filter-chip is-xs ${state.agoraOnlyMissing ? "is-active" : ""}" id="btn-agora-missing" type="button">Faltam</button>
-            <button class="filter-chip is-xs ${state.agoraOnlyWindow ? "is-active" : ""}" id="btn-agora-window" type="button">${p === "night" ? "Só noite" : "Só dia"}</button>
+            <button class="filter-chip is-xs ${state.agoraOnlyMissing ? "is-active" : ""}" id="btn-agora-missing" type="button">${esc(tr("only_missing"))}</button>
+            <button class="filter-chip is-xs ${state.agoraOnlyWindow ? "is-active" : ""}" id="btn-agora-window" type="button">${esc(tr(p === "night" ? "only_night" : "only_day"))}</button>
           </div>
           <span class="period-badge">${p === "day" ? SVG_SUN : SVG_MOON} ${periodShiftCountdown()}</span>
         </div>
-        <div class="area-seg" role="group" aria-label="Filtrar área">
-          <button class="area-seg-btn ${state.agoraArea === "all" ? "is-active" : ""}" id="btn-area-all" type="button" data-area="all">Todas <span class="mono-num">${areaCounts.all}</span></button>
-          <button class="area-seg-btn ${state.agoraArea === "main" ? "is-active" : ""}" id="btn-area-main" type="button" data-area="main">Ilhas <span class="mono-num">${areaCounts.main}</span></button>
-          <button class="area-seg-btn ${state.agoraArea === "islet" ? "is-active" : ""}" id="btn-area-islet" type="button" data-area="islet">Ilhotas <span class="mono-num">${areaCounts.islet}</span></button>
+        <div class="area-seg" role="group" aria-label="Area filter">
+          <button class="area-seg-btn ${state.agoraArea === "all" ? "is-active" : ""}" id="btn-area-all" type="button" data-area="all">${esc(tr("all_f"))} <span class="mono-num">${areaCounts.all}</span></button>
+          <button class="area-seg-btn ${state.agoraArea === "main" ? "is-active" : ""}" id="btn-area-main" type="button" data-area="main">${esc(tr("area_islands"))} <span class="mono-num">${areaCounts.main}</span></button>
+          <button class="area-seg-btn ${state.agoraArea === "islet" ? "is-active" : ""}" id="btn-area-islet" type="button" data-area="islet">${esc(tr("area_islets"))} <span class="mono-num">${areaCounts.islet}</span></button>
         </div>
         ${moodHtml}
         ${sectionsHtml}
@@ -1419,32 +1603,32 @@
 
       bodyHtml = `
         <div class="toolbar" style="justify-content:space-between">
-          <span class="meta-muted">Horta &amp; Flores híbridas</span>
-          <button class="btn-solid btn-xs" id="btn-open-guide" type="button">${SVG_BOOK} Guia Dreamcrown</button>
+          <span class="meta-muted">${esc(tr("crops_title"))} &amp; ${esc(tr("flowers_title"))}</span>
+          <button class="btn-solid btn-xs" id="btn-open-guide" type="button">${SVG_BOOK} ${esc(tr("guide_btn"))}</button>
         </div>
         <div class="album-list">
           ${fSingle.length ? `
             <div class="album-card is-open">
               <div class="album-body" style="display:block;border-top:none">
-                <div class="section-label" style="padding:2px 2px 8px"><span>Colheita única (1 dia)</span><span class="mono-num">${fSingle.length}</span></div>
+                <div class="section-label" style="padding:2px 2px 8px"><span>${esc(currentLang() === "en" ? "Single harvest (1 day)" : "Colheita única (1 dia)")}</span><span class="mono-num">${fSingle.length}</span></div>
                 <div class="tile-grid">${fSingle.map((p) => plantTileHtml("crop", p)).join("")}</div>
               </div>
             </div>` : ""}
           ${fMulti.length ? `
             <div class="album-card is-open">
               <div class="album-body" style="display:block;border-top:none">
-                <div class="section-label" style="padding:2px 2px 8px"><span>Multi-colheita (até 3×)</span><span class="mono-num">${fMulti.length}</span></div>
+                <div class="section-label" style="padding:2px 2px 8px"><span>${esc(currentLang() === "en" ? "Multi-harvest (up to 3×)" : "Multi-colheita (até 3×)")}</span><span class="mono-num">${fMulti.length}</span></div>
                 <div class="tile-grid">${fMulti.map((p) => plantTileHtml("crop", p)).join("")}</div>
               </div>
             </div>` : ""}
           ${fFlowers.length ? `
             <div class="album-card is-open">
               <div class="album-body" style="display:block;border-top:none">
-                <div class="section-label" style="padding:2px 2px 8px"><span>Flores</span><span class="mono-num">${fFlowers.length}</span></div>
+                <div class="section-label" style="padding:2px 2px 8px"><span>${esc(tr("flowers_title"))}</span><span class="mono-num">${fFlowers.length}</span></div>
                 <div class="tile-grid">${fFlowers.map((p) => plantTileHtml("flower", p)).join("")}</div>
               </div>
             </div>` : ""}
-          ${(!fSingle.length && !fMulti.length && !fFlowers.length) ? '<div class="empty-state">Nenhuma planta encontrada.</div>' : ""}
+          ${(!fSingle.length && !fMulti.length && !fFlowers.length) ? `<div class="empty-state">${esc(tr("empty_omni"))}</div>` : ""}
         </div>`;
     } else {
       // Group creatures by album_pt
@@ -1494,7 +1678,7 @@
             <button class="album-head" type="button" data-toggle-album="${esc(key)}" aria-expanded="${isOpen ? "true" : "false"}">
               <span class="album-chevron">${SVG_CHEVRON}</span>
               <div class="album-head-body">
-                <div class="album-name">${esc(albumName)}</div>
+                <div class="album-name">${esc(I18N.albumName(albumName, currentLang()))}</div>
                 <div class="album-meta">
                   <div class="progress-track is-mini"><div class="progress-fill" style="width:${pct}%"></div></div>
                   <span class="album-ratio mono-num ${caughtInAlbum === totalInAlbum && totalInAlbum ? "is-complete" : ""}">${caughtInAlbum}/${totalInAlbum}</span>
@@ -1509,7 +1693,7 @@
           </div>`;
       }).join("");
 
-      bodyHtml = `<div class="album-list">${cardsHtml || '<div class="empty-state">Nenhum item encontrado neste filtro.</div>'}</div>`;
+      bodyHtml = `<div class="album-list">${cardsHtml || `<div class="empty-state">${esc(tr("empty_omni"))}</div>`}</div>`;
     }
 
     const fishAll = state.creatures.filter((c) => c.category === "fish");
@@ -1518,30 +1702,31 @@
     const fishGot = fishAll.filter((c) => caughtSet.has(c.id)).length;
     const insGot = insAll.filter((c) => caughtSet.has(c.id)).length;
     const shoGot = shoAll.filter((c) => caughtSet.has(c.id)).length;
+    const omniSubs = [["fish", tr("cat_fish")], ["insect", tr("cat_insect")], ["shore", tr("cat_shore")], ["plants", tr("flowers_title")]];
 
     return `
       <div class="view-stage">
         <div class="omni-progress">
           <div class="omni-progress-top">
-            <span class="omni-title">Progresso do Omnifólio</span>
+            <span class="omni-title">${esc(tr("omni_progress"))}</span>
             <span class="omni-count mono-num">${totalCaught} / ${totalCreatures}<span class="omni-pct">(${totalPct}%)</span></span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${totalPct}%"></div></div>
           <div class="omni-cat-stats mono-num">
-            <span class="omni-cat-stat"><span class="cat-dot is-fish"></span>Peixes <strong data-omni-stat="fish">${fishGot}/${fishAll.length}</strong></span>
-            <span class="omni-cat-stat"><span class="cat-dot is-insect"></span>Insetos <strong data-omni-stat="insect">${insGot}/${insAll.length}</strong></span>
-            <span class="omni-cat-stat"><span class="cat-dot is-shore"></span>Praia <strong data-omni-stat="shore">${shoGot}/${shoAll.length}</strong></span>
+            <span class="omni-cat-stat"><span class="cat-dot is-fish"></span>${esc(tr("cat_fish"))} <strong data-omni-stat="fish">${fishGot}/${fishAll.length}</strong></span>
+            <span class="omni-cat-stat"><span class="cat-dot is-insect"></span>${esc(tr("cat_insect"))} <strong data-omni-stat="insect">${insGot}/${insAll.length}</strong></span>
+            <span class="omni-cat-stat"><span class="cat-dot is-shore"></span>${esc(tr("cat_shore"))} <strong data-omni-stat="shore">${shoGot}/${shoAll.length}</strong></span>
           </div>
         </div>
         <div class="chip-bar" style="justify-content:center">
-          ${Object.entries(OMNI_SUB_LABELS).map(([k, v]) => `<button class="filter-chip ${state.omniSub === k ? "is-active" : ""}" type="button" data-omni-sub="${k}">${v}</button>`).join("")}
+          ${omniSubs.map(([k, v]) => `<button class="filter-chip ${state.omniSub === k ? "is-active" : ""}" type="button" data-omni-sub="${k}">${esc(v)}</button>`).join("")}
         </div>
         <div class="toolbar">
-          ${searchBarHtml("inp-omni-search", "Buscar no Omnifólio...", state.omniSearch, "btn-clear-omni")}
+          ${searchBarHtml("inp-omni-search", tr("search_omni"), state.omniSearch, "btn-clear-omni")}
           ${state.omniSub !== "plants" ? `
-            <button class="filter-chip is-xs is-rarity-rare ${state.omniRarity === "rare" ? "is-active" : ""}" type="button" data-omni-rarity="rare"><span class="rarity-dot is-rare"></span>Raro</button>
-            <button class="filter-chip is-xs is-rarity-legendary ${state.omniRarity === "legendary" ? "is-active" : ""}" type="button" data-omni-rarity="legendary"><span class="rarity-dot is-legendary"></span>Dourado</button>` : ""}
-          <button class="filter-chip is-xs ${state.omniOnlyMissing ? "is-active" : ""}" id="btn-omni-missing" type="button">Faltam</button>
+            <button class="filter-chip is-xs is-rarity-rare ${state.omniRarity === "rare" ? "is-active" : ""}" type="button" data-omni-rarity="rare"><span class="rarity-dot is-rare"></span>${esc(tr("rarity_rare"))}</button>
+            <button class="filter-chip is-xs is-rarity-legendary ${state.omniRarity === "legendary" ? "is-active" : ""}" type="button" data-omni-rarity="legendary"><span class="rarity-dot is-legendary"></span>${esc(tr("rarity_legendary"))}</button>` : ""}
+          <button class="filter-chip is-xs ${state.omniOnlyMissing ? "is-active" : ""}" id="btn-omni-missing" type="button">${esc(tr("only_missing"))}</button>
         </div>
         ${bodyHtml}
       </div>`;
@@ -1564,45 +1749,47 @@
     const rowHtml = (n) => {
       const isNpc = isNonGiftableNpc(n);
       const gifted = !isNpc && giftedSet.has(n.id);
-      const lovedPreview = (n.loved_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
+      const lovedPreview = (n.loved_gifts || []).slice(0, 2).map((g) => I18N.giftLabel(g, currentLang())).join(" · ");
       return `
         <div class="item-row ${gifted ? "is-done" : ""} ${isNpc ? "is-service-npc" : ""}" data-open-kind="neighbor" data-open-id="${esc(n.id)}">
           <img class="avatar avatar-md" src="${imgSrc("neighbor", n.name, n.image_url, n.aliases)}" alt="${esc(n.name)}" loading="lazy" decoding="async" />
           <div class="item-body">
             <div class="item-title">${esc(n.name)}</div>
-            <div class="item-sub">${isNpc ? esc(lovedPreview) : `<span class="nb-heart" aria-hidden="true">${SVG_HEART}</span>${esc(lovedPreview)}`}</div>
+            <div class="item-sub">${isNpc ? esc(nbRole(n)) : `<span class="nb-heart" aria-hidden="true">${SVG_HEART}</span>${esc(lovedPreview)}`}</div>
           </div>
           ${isNpc
             ? `<span class="npc-badge">NPC</span>`
-            : `<button class="check-btn ${gifted ? "is-checked" : ""}" type="button" data-stop data-gift-id="${esc(n.id)}" aria-label="Presente entregue">${gifted ? SVG_CHECK : ""}</button>`}
+            : `<button class="check-btn ${gifted ? "is-checked" : ""}" type="button" data-stop data-gift-id="${esc(n.id)}" aria-label="${esc(tr("btn_delivered"))}">${gifted ? SVG_CHECK : ""}</button>`}
         </div>`;
     };
 
     const serviceSectionHtml = serviceList.length ? `
       <div class="npc-fold-wrap">
         <button class="npc-fold-btn ${showService ? "is-open" : ""}" id="btn-toggle-service-npcs" type="button" aria-expanded="${showService ? "true" : "false"}">
-          <span>NPCs sem amizade (${serviceList.length})</span>
+          <span>${esc(tr("service_npcs", { n: serviceList.length }))}</span>
           ${SVG_CHEVRON}
         </button>
         ${showService ? `<div class="card-section is-service-list">${serviceList.map(rowHtml).join("")}</div>` : ""}
       </div>` : "";
 
+    const allGifted = giftable.length > 0 && giftedCount === giftable.length;
     return `
       <div class="view-stage">
         <div class="toolbar">
-          ${searchBarHtml("inp-nb-search", "Buscar vizinho ou presente...", state.neighborSearch, "btn-clear-nb")}
-          <button class="btn-solid btn-xs" id="btn-scan-nb" type="button" ${state.neighborScanBusy ? "disabled" : ""} title="Detectar vizinho na tela (Ctrl+Shift+V)">${SVG_SCAN} ${state.neighborScanBusy ? "..." : "Detectar"}</button>
+          ${searchBarHtml("inp-nb-search", tr("search_nb"), state.neighborSearch, "btn-clear-nb")}
+          <button class="btn-solid btn-xs" id="btn-scan-nb" type="button" ${state.neighborScanBusy ? "disabled" : ""} title="${esc(tr("detect_title"))}">${SVG_SCAN} ${state.neighborScanBusy ? "..." : esc(tr("detect_btn"))}</button>
         </div>
         <div class="nb-summary-bar">
-          <span>Presenteados hoje</span>
+          <span>${esc(tr("gifted_today"))}</span>
           <strong class="mono-num" id="nb-gifted-count">${giftedCount} / ${giftable.length}</strong>
         </div>
-        <div class="card-section">${friendshipList.length ? friendshipList.map(rowHtml).join("") : '<div class="empty-state">Nenhum vizinho com amizade encontrado.</div>'}</div>
+        ${allGifted ? `<div class="celebrate-banner">${SVG_SPARK}<span>${esc(tr("nb_celebrate"))}</span></div>` : ""}
+        <div class="card-section">${friendshipList.length ? friendshipList.map(rowHtml).join("") : `<div class="empty-state">${esc(tr("empty_nb"))}</div>`}</div>
         ${serviceSectionHtml}
       </div>`;
   }
 
-  // --- TAB 4: DIÁRIAS (Reset 08:00 + Timers) ---
+  // --- TAB 4: DIÁRIAS (Global Reset 11:00 UTC + Timers) ---
   function renderDiarias() {
     const hidden = new Set(state.data.hidden_dailies || []);
     const builtIn = state.dailyMeta.filter((d) => !hidden.has(d.id));
@@ -1618,66 +1805,69 @@
     const dailyRows = [
       ...builtIn.map((d) => {
         const done = Boolean((state.data.dailies || {})[d.id]);
+        const lbl = currentLang() === "en" ? (d.label_en || d.label) : d.label;
         return `
           <div class="item-row is-static ${done ? "is-done" : ""}">
-            <button class="check-btn ${done ? "is-checked" : ""}" type="button" data-daily-id="${esc(d.id)}" aria-label="Concluir diária">${done ? SVG_CHECK : ""}</button>
-            <div class="item-body"><div class="item-title">${esc(d.label)}</div></div>
-            <button class="icon-btn" type="button" data-hide-daily="${esc(d.id)}" title="Remover">${SVG_CLOSE_SM}</button>
+            <button class="check-btn ${done ? "is-checked" : ""}" type="button" data-daily-id="${esc(d.id)}" aria-label="${esc(lbl)}">${done ? SVG_CHECK : ""}</button>
+            <div class="item-body"><div class="item-title">${esc(lbl)}</div></div>
+            <button class="icon-btn" type="button" data-hide-daily="${esc(d.id)}" title="${esc(tr("remove_title"))}">${SVG_CLOSE_SM}</button>
           </div>`;
       }),
       ...custom.map((c) => `
         <div class="item-row is-static ${c.done ? "is-done" : ""}">
-          <button class="check-btn ${c.done ? "is-checked" : ""}" type="button" data-custom-toggle="${esc(c.id)}" aria-label="Concluir tarefa">${c.done ? SVG_CHECK : ""}</button>
+          <button class="check-btn ${c.done ? "is-checked" : ""}" type="button" data-custom-toggle="${esc(c.id)}" aria-label="${esc(c.title)}">${c.done ? SVG_CHECK : ""}</button>
           <div class="item-body"><div class="item-title">${esc(c.title)}</div></div>
-          <button class="icon-btn" type="button" data-custom-del="${esc(c.id)}" title="Excluir">${SVG_CLOSE_SM}</button>
+          <button class="icon-btn" type="button" data-custom-del="${esc(c.id)}" title="${esc(tr("delete_title"))}">${SVG_CLOSE_SM}</button>
         </div>`)
     ].join("");
 
     const timerRows = timers.map((t) => {
       const rem = Math.max(0, Math.floor(Number(t.end_ts) - nowSec));
       const ready = rem === 0;
-      const label = ready ? "Pronto!" : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+      const label = ready ? tr("timer_ready") : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
       return `
         <div class="item-row is-static">
           <span class="status-dot ${ready ? "is-alert" : ""}"></span>
           <div class="item-body"><div class="item-title">${esc(t.label)}</div></div>
           <span class="timer-actions">
-            ${ready && t.duration_min ? `<button class="btn-repeat" type="button" data-timer-repeat="${esc(t.id)}">Repetir</button>` : ""}
+            ${ready && t.duration_min ? `<button class="btn-repeat" type="button" data-timer-repeat="${esc(t.id)}">${esc(tr("repeat_btn"))}</button>` : ""}
             <span class="tag ${ready ? "is-terra" : ""} mono-num" data-timer-end="${t.end_ts}">${label}</span>
           </span>
-          <button class="icon-btn" type="button" data-timer-del="${esc(t.id)}" title="Remover timer">${SVG_CLOSE_SM}</button>
+          <button class="icon-btn" type="button" data-timer-del="${esc(t.id)}" title="${esc(tr("remove_title"))}">${SVG_CLOSE_SM}</button>
         </div>`;
     }).join("");
 
     const dailyPct = totalD ? Math.round((doneD / totalD) * 100) : 0;
+    const allDone = totalD > 0 && doneD === totalD;
     return `
       <div class="view-stage">
         <div class="section-label">
-          <span>Checklist diário · Reset 08:00</span>
+          <span>${esc(tr("dailies_header", { time: localResetTimeStr() }))}</span>
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <button class="btn-outline btn-xs" id="btn-open-recipes" type="button">${SVG_BOOK} Receitas</button>
+            <button class="btn-outline btn-xs" id="btn-open-recipes" type="button">${SVG_BOOK} ${esc(tr("recipes_btn"))}</button>
             <span class="mono-num">${doneD}/${totalD}</span>
           </span>
         </div>
         <div class="daily-progress-wrap">
           <div class="progress-track is-mini"><div class="progress-fill" style="width:${dailyPct}%"></div></div>
         </div>
-        <div class="card-section">${dailyRows || '<div class="empty-state">Nenhuma diária ativa.</div>'}</div>
+        ${allDone ? `<div class="celebrate-banner">${SVG_SPARK}<span>${esc(tr("dailies_celebrate"))}</span></div>` : ""}
+        <div class="card-section">${dailyRows || `<div class="empty-state">${esc(tr("empty_dailies"))}</div>`}</div>
         <div class="toolbar" style="border-top:1px solid var(--line);margin-top:4px">
-          <input class="input" id="inp-new-daily" style="flex:1" placeholder="+ Nova diária..." />
-          <button class="btn-solid btn-xs" id="btn-add-daily" type="button">Adicionar</button>
+          <input class="input" id="inp-new-daily" style="flex:1" placeholder="${esc(tr("new_daily_ph"))}" />
+          <button class="btn-solid btn-xs" id="btn-add-daily" type="button">${esc(tr("add_btn"))}</button>
         </div>
         <div class="section-label">
-          <span>Timers de colheita</span>
+          <span>${esc(tr("timers_header"))}</span>
           <span class="mono-num">${timers.length}</span>
         </div>
         <div class="toolbar" style="border-top:1px solid var(--line)">
-          <input class="input" id="inp-timer-label" style="flex:1" placeholder="Nome (ex: Tomate, Flores)..." value="${esc(state.timerLabelDraft)}" />
+          <input class="input" id="inp-timer-label" style="flex:1" placeholder="${esc(tr("timer_ph"))}" value="${esc(state.timerLabelDraft)}" />
         </div>
         <div class="chip-bar" style="justify-content:center">
           ${[15, 30, 60, 120, 240].map((m) => `<button class="btn-outline btn-xs" type="button" data-add-timer="${m}">${m >= 60 ? `${m / 60}h` : `${m}m`}</button>`).join("")}
         </div>
-        <div class="card-section" style="margin-top:8px">${timerRows || '<div class="empty-state">Sem timers ativos.</div>'}</div>
+        <div class="card-section" style="margin-top:8px">${timerRows || `<div class="empty-state">${esc(tr("empty_timers"))}</div>`}</div>
       </div>`;
   }
 
@@ -1874,9 +2064,9 @@
         builtIn.filter((d) => Boolean((state.data.dailies || {})[d.id])).length +
         custom.filter((x) => Boolean(x.done)).length;
       if (totalD > 0 && doneD === totalD) {
-        spawnBurst("celebrate");
+        spawnBurst("festive");
         playChime("celebrate");
-        toast("Todas as diárias concluídas!");
+        toast(tr("dailies_celebrate"));
       }
     };
     const btnRecipes = $("#btn-open-recipes");
@@ -1941,48 +2131,50 @@
   }
 
   function openDreamcrownModal() {
+    const lang = currentLang();
     const titleEl = $("#guide-modal-title");
-    if (titleEl) titleEl.textContent = "Guia Dreamcrown & Flores";
+    if (titleEl) titleEl.textContent = tr("guide_title");
     const body = $("#guide-modal-body");
     const colors = state.crops.flower_colors || [];
-    const steps = state.crops.dreamcrown_steps || [];
+    const steps = lang === "en" ? (state.crops.dreamcrown_steps_en || state.crops.dreamcrown_steps || []) : (state.crops.dreamcrown_steps || []);
     const tiers = state.crops.price_tiers || [];
 
     body.innerHTML = `
       <div style="display:flex;gap:12px;align-items:center">
-        <div class="dc-grid" aria-label="Diagrama 2 por 3">
+        <div class="dc-grid" aria-label="2x3 Diagram">
           <div class="dc-cell is-plump">P</div><div class="dc-cell">N</div><div class="dc-cell">N</div>
           <div class="dc-cell is-strange">S</div><div class="dc-cell">N</div><div class="dc-cell">N</div>
         </div>
         <div class="meta-muted" style="line-height:1.45">
-          <strong>P</strong> = Plump · <strong>S</strong> = Strange (fixas)<br/>
-          <strong>N</strong> = Nova semente<br/>
-          Radiant Top rende até <strong style="color:var(--r-legend)">540 Dough</strong>
+          <strong>P</strong> = Plump · <strong>S</strong> = Strange<br/>
+          <strong>N</strong> = ${lang === "en" ? "New seed" : "Nova semente"}<br/>
+          Radiant Top: <strong style="color:var(--r-legend)">540 Dough</strong>
         </div>
       </div>
       ${colors.length ? `
         <div class="setting-group">
-          <div class="group-title">Cores de Flor (8)</div>
-          <div class="gift-list">${colors.map((x) => `<span class="tag"><span class="swatch-dot" style="background:${esc(x.hex)}"></span>${esc(x.pt)}</span>`).join("")}</div>
+          <div class="group-title">${esc(tr("flower_colors"))}</div>
+          <div class="gift-list">${colors.map((x) => `<span class="tag"><span class="swatch-dot" style="background:${esc(x.hex)}"></span>${esc(lang === "en" ? (x.name || x.pt) : x.pt)}</span>`).join("")}</div>
         </div>` : ""}
       ${tiers.length ? `
         <div class="setting-group">
-          <div class="group-title">Tabela de Preços (1× / Multi)</div>
+          <div class="group-title">${esc(tr("price_tiers"))}</div>
           <div class="card-section" style="margin:0">
             ${tiers.map((t) => `<div class="item-row is-static"><div class="item-title" style="flex:1">${esc(t.tier)}</div><span class="meta-muted mono-num">${t.single} / <strong style="color:var(--r-legend)">${t.multi}</strong></span></div>`).join("")}
           </div>
         </div>` : ""}
       ${steps.length ? `
         <div class="setting-group">
-          <div class="group-title">Passo a passo</div>
+          <div class="group-title">${esc(tr("dreamcrown_steps"))}</div>
           <div class="tip-box">${steps.map((s) => `<div style="margin-bottom:4px">• ${esc(s)}</div>`).join("")}</div>
         </div>` : ""}`;
     $("#guide-modal").hidden = false;
   }
 
   function openRecipesModal(highlightId = null) {
+    const lang = currentLang();
     const titleEl = $("#guide-modal-title");
-    if (titleEl) titleEl.textContent = "Receitas & Lucro";
+    if (titleEl) titleEl.textContent = tr("recipes_title");
     const body = $("#guide-modal-body");
     const recipes = state.recipes?.cooking_recipes || [];
     const tips = state.recipes?.economy_tips || [];
@@ -1990,44 +2182,52 @@
       const q = (state.recipeSearch || "").toLowerCase().trim();
       const filtered = recipes.filter((r) => {
         if (!q) return true;
-        return `${r.name_pt || ""} ${r.name_en || ""} ${r.cookware || ""} ${(r.ingredients || []).join(" ")} ${r.effect_pt || ""}`.toLowerCase().includes(q);
+        return `${r.name_pt || ""} ${r.name_en || ""} ${r.cookware || ""} ${r.cookware_en || ""} ${(r.ingredients || []).join(" ")} ${(r.ingredients_en || []).join(" ")}`.toLowerCase().includes(q);
       });
       body.innerHTML = `
         <div class="search-wrap">
           <span class="search-icon">${SVG_SEARCH}</span>
-          <input class="input" id="inp-recipe-search" placeholder="Buscar receita ou ingrediente..." value="${esc(state.recipeSearch)}" />
-          ${state.recipeSearch ? `<button class="search-clear" id="btn-clear-recipe" type="button" title="Limpar">${SVG_CLOSE_SM}</button>` : ""}
+          <input class="input" id="inp-recipe-search" placeholder="${esc(lang === "en" ? "Search recipe or ingredient..." : "Buscar receita ou ingrediente...")}" value="${esc(state.recipeSearch)}" />
+          ${state.recipeSearch ? `<button class="search-clear" id="btn-clear-recipe" type="button" title="Clear">${SVG_CLOSE_SM}</button>` : ""}
         </div>
         <div class="recipe-list">
-          ${filtered.map((r) => `
+          ${filtered.map((r) => {
+            const title = lang === "en" ? (r.name_en || r.name_pt) : (r.name_pt || r.name_en);
+            const cook = lang === "en" ? (r.cookware_en || r.cookware || "") : (r.cookware || "");
+            const lvl = lang === "en" ? (r.level_en || r.level || "") : (r.level || "");
+            const ings = lang === "en" ? (r.ingredients_en || r.ingredients || []) : (r.ingredients || []);
+            const eff = lang === "en" ? (r.effect_en || r.effect_pt || "") : (r.effect_pt || "");
+            const tip = lang === "en" ? (r.tip_en || r.tip_pt || "") : (r.tip_pt || "");
+            return `
             <div class="recipe-card ${focusId === r.id ? "is-highlight" : ""}" data-recipe-id="${esc(r.id)}">
               <div class="recipe-head">
                 <img class="recipe-img" src="${imgSrc("gift", r.name_en || r.name_pt)}" alt="" loading="lazy" decoding="async" />
                 <div class="recipe-title-wrap">
-                  <div class="recipe-title">${esc(r.name_pt || r.name_en)}</div>
-                  <div class="recipe-meta">${esc(r.cookware || "")} · ${esc(r.level || "")}</div>
+                  <div class="recipe-title">${esc(title)}</div>
+                  <div class="recipe-meta">${esc(cook)} · ${esc(lvl)}</div>
                 </div>
               </div>
               <div class="recipe-ing-row">
-                ${(r.ingredients || []).map((ing) => `<span class="tag">${esc(ing)}</span>`).join("")}
+                ${ings.map((ing) => `<span class="tag">${esc(ing)}</span>`).join("")}
               </div>
-              ${r.effect_pt ? `<div class="recipe-eff">${esc(r.effect_pt)}</div>` : ""}
-              ${r.tip_pt ? `<div class="recipe-tip">${esc(r.tip_pt)}</div>` : ""}
-            </div>`).join("") || '<div class="empty-state">Nenhuma receita encontrada.</div>'}
+              ${eff ? `<div class="recipe-eff">${esc(eff)}</div>` : ""}
+              ${tip ? `<div class="recipe-tip">${esc(tip)}</div>` : ""}
+            </div>`;
+          }).join("") || `<div class="empty-state">${esc(lang === "en" ? "No recipes found." : "Nenhuma receita encontrada.")}</div>`}
         </div>
         <div class="setting-group">
-          <div class="group-title">Calculadora rápida de Madeira</div>
+          <div class="group-title">${esc(tr("wood_calc_label"))}</div>
           <div class="wood-calc-row">
-            <label class="meta-muted" for="inp-wood-qty">Madeira</label>
+            <label class="meta-muted" for="inp-wood-qty">${esc(tr("wood_unit"))}</label>
             <input class="input" id="inp-wood-qty" type="number" min="0" max="99999" value="1122" />
             <div class="wood-calc-out" id="wood-calc-out"></div>
           </div>
         </div>
         ${tips.length ? `
           <div class="setting-group">
-            <div class="group-title">Dicas de economia</div>
+            <div class="group-title">${esc(tr("tips_section"))}</div>
             <div class="tip-box">
-              ${tips.map((t) => `<div style="margin-bottom:5px"><strong>${esc(t.title_pt)}:</strong> ${esc(t.summary_pt)}</div>`).join("")}
+              ${tips.map((tp) => `<div style="margin-bottom:5px"><strong>${esc(lang === "en" ? (tp.title_en || tp.title_pt) : tp.title_pt)}:</strong> ${esc(lang === "en" ? (tp.summary_en || tp.summary_pt) : tp.summary_pt)}</div>`).join("")}
             </div>
           </div>` : ""}`;
 
@@ -2036,7 +2236,7 @@
         const rawDough = qty * 2;
         const craftedDough = Math.floor(qty / 4) * 35;
         const out = $("#wood-calc-out");
-        if (out) out.innerHTML = `Crua: <span class="mono-num">${fmt(rawDough)}</span><br/>Móvel est.: <strong class="mono-num">${fmt(craftedDough)}</strong>`;
+        if (out) out.innerHTML = `${lang === "en" ? "Raw" : "Crua"}: <span class="mono-num">${fmt(rawDough)}</span><br/>${lang === "en" ? "Craft est." : "Móvel est."}: <strong class="mono-num">${fmt(craftedDough)}</strong>`;
       };
       updateWoodCalc();
       $("#inp-wood-qty")?.addEventListener("input", updateWoodCalc);
@@ -2161,7 +2361,7 @@
     // Settings & Modal
     $("#btn-settings").addEventListener("click", () => {
       $("#settings-backdrop").hidden = false;
-      $("#cache-stats-line").textContent = `Cache: ${state.imgCache.cached_files} fotos (${state.imgCache.cached_mb} MB)`;
+      $("#cache-stats-line").textContent = tr("cache_stats", { n: state.imgCache.cached_files, mb: state.imgCache.cached_mb });
     });
     $("#btn-settings-close").addEventListener("click", () => { $("#settings-backdrop").hidden = true; });
     $("#settings-backdrop").addEventListener("click", (e) => { if (e.target.id === "settings-backdrop") $("#settings-backdrop").hidden = true; });
@@ -2175,25 +2375,37 @@
       });
     }
 
+    const optLang = $("#opt-language");
+    if (optLang) optLang.addEventListener("change", (e) => {
+      patchState({ language: e.target.value }, true);
+    });
     const optDark = $("#opt-dark-theme");
     if (optDark) optDark.addEventListener("change", (e) => applyThemeSwitch(e.target.checked ? "dark" : "light"));
     const optSound = $("#opt-sound");
     if (optSound) optSound.addEventListener("change", (e) => {
       patchState({ sound_enabled: e.target.checked }, false).then(() => { if (e.target.checked) playChime("click"); });
     });
+    const optSeasonal = $("#opt-seasonal-fx");
+    if (optSeasonal) optSeasonal.addEventListener("change", (e) => {
+      patchState({ seasonal_fx: e.target.checked }, false);
+    });
     $("#opt-alt-tab").addEventListener("change", (e) => patchState({ auto_hide_on_alt_tab: e.target.checked }, false));
     $("#opt-pin").addEventListener("change", (e) => patchState({ always_on_top: e.target.checked }, false));
     $("#opt-auto-watch").addEventListener("change", (e) => patchState({ auto_neighbor_watch: e.target.checked }, false));
     $("#opt-show-dough").addEventListener("change", (e) => patchState({ show_dough_goal: e.target.checked }));
     $("#opt-season").addEventListener("change", (e) => patchState({ season: e.target.value }));
-    $("#btn-restore-dailies").addEventListener("click", () => { patchState({ hidden_dailies: [] }); toast("Diárias restauradas"); });
+    $("#btn-restore-dailies").addEventListener("click", () => { patchState({ hidden_dailies: [] }); toast(tr("toast_dailies_restored")); });
+    $("#btn-replay-tour")?.addEventListener("click", () => {
+      $("#settings-backdrop").hidden = true;
+      openTour(0);
+    });
     $("#btn-clear-img-cache").addEventListener("click", async () => {
       try {
         const r = await api("/api/cache/clear-images", { method: "POST", body: {} });
         state.imgCache = r.stats || state.imgCache;
-        $("#cache-stats-line").textContent = `Cache: ${state.imgCache.cached_files} fotos (${state.imgCache.cached_mb} MB)`;
-        toast(`Removidas ${r.removed || 0} fotos`);
-      } catch (e) { toast(e.message || "Erro ao limpar cache"); }
+        $("#cache-stats-line").textContent = tr("cache_stats", { n: state.imgCache.cached_files, mb: state.imgCache.cached_mb });
+        toast(tr("toast_cache_cleared", { n: r.removed || 0 }));
+      } catch (e) { toast(e.message || tr("toast_save_err")); }
     });
 
     $("#btn-update-save").addEventListener("click", async () => {
@@ -2240,6 +2452,7 @@
       const isTyping = tag === "input" || tag === "select" || tag === "textarea" || e.target?.isContentEditable;
 
       if (e.key === "Escape") {
+        if (!$("#tour-modal").hidden) { finishTour(); return; }
         if (!$("#guide-modal").hidden) { $("#guide-modal").hidden = true; return; }
         if (!$("#settings-backdrop").hidden) { $("#settings-backdrop").hidden = true; return; }
         if (state.detail) { closeDetail(); return; }
@@ -2296,6 +2509,122 @@
     }, 8000);
   }
 
+  // --- 3-STEP GUIDED ONBOARDING TOUR (v1.0.0) ---
+  function openTour(step = 0) {
+    state.tourStep = Math.max(0, Math.min(2, step));
+    const modal = $("#tour-modal");
+    if (!modal) return;
+    renderTour();
+    modal.hidden = false;
+  }
+
+  async function finishTour() {
+    const modal = $("#tour-modal");
+    if (modal) modal.hidden = true;
+    state.data.onboarding_done = true;
+    await patchState({ onboarding_done: true }, false);
+    playChime("click");
+  }
+
+  function renderTour() {
+    const card = $("#tour-card");
+    if (!card) return;
+    const step = state.tourStep;
+    const lang = currentLang();
+    const curPref = state.data.language || "auto";
+    const curSeason = state.data.season || "winter";
+    const dots = [0, 1, 2].map((i) => `<span class="tour-dot ${i === step ? "is-active" : ""}"></span>`).join("");
+
+    let body = "";
+    if (step === 0) {
+      body = `
+        <div class="tour-hero">
+          <img src="/icon.png" alt="Petit Planet Hub" class="tour-logo" />
+          <div class="tour-title">${esc(tr("tour_s1_title"))}</div>
+          <div class="tour-sub">${esc(tr("tour_s1_sub"))}</div>
+        </div>
+        <div>
+          <div class="tour-label">${esc(tr("tour_s1_lang"))}</div>
+          <div class="tour-choice-row">
+            <button type="button" class="tour-pill ${curPref === "pt-BR" || (curPref === "auto" && lang === "pt-BR") ? "is-active" : ""}" data-tour-lang="pt-BR">Português (BR)</button>
+            <button type="button" class="tour-pill ${curPref === "en" || (curPref === "auto" && lang === "en") ? "is-active" : ""}" data-tour-lang="en">English</button>
+          </div>
+        </div>
+        <div>
+          <div class="tour-label">${esc(tr("tour_s1_season"))}</div>
+          <div class="tour-choice-row is-seasons">
+            ${["spring", "summer", "autumn", "winter"].map((s) => `<button type="button" class="tour-pill ${curSeason === s ? "is-active" : ""}" data-tour-season="${s}">${esc(seasonLabelOf(s))}</button>`).join("")}
+          </div>
+        </div>`;
+    } else if (step === 1) {
+      body = `
+        <div class="tour-hero">
+          <div class="tour-title">${esc(tr("tour_s2_title"))}</div>
+          <div class="tour-sub">${esc(tr("tour_s2_sub"))}</div>
+        </div>
+        <div class="tour-feature-list">
+          <div class="tour-feature"><span class="tour-feature-dot is-blue"></span><span>${esc(tr("tour_f_agora"))}</span></div>
+          <div class="tour-feature"><span class="tour-feature-dot is-rare"></span><span>${esc(tr("tour_f_omni"))}</span></div>
+          <div class="tour-feature"><span class="tour-feature-dot is-gold"></span><span>${esc(tr("tour_f_nb"))}</span></div>
+          <div class="tour-feature"><span class="tour-feature-dot"></span><span>${esc(tr("tour_f_daily", { time: localResetTimeStr() }))}</span></div>
+        </div>`;
+    } else {
+      body = `
+        <div class="tour-hero">
+          <div class="tour-title">${esc(tr("tour_s3_title"))}</div>
+          <div class="tour-sub">${esc(tr("tour_s3_sub"))}</div>
+        </div>
+        <div class="tour-kbd-list">
+          <div class="tour-kbd-row"><kbd>Ctrl+T</kbd><span>${esc(tr("tour_s3_pill_desc"))}</span></div>
+          <div class="tour-kbd-row"><kbd>Ctrl+Shift+V</kbd><span>${esc(tr("tour_s3_nb_desc"))}</span></div>
+        </div>
+        <div class="tour-note">${esc(tr("tour_s3_alttab"))}</div>
+        <div class="tour-note">${esc(tr("tour_s3_fx"))}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="tour-top">
+        <span class="meta-muted">${esc(tr("tour_step_label", { cur: step + 1 }))}</span>
+        <div class="tour-dots">${dots}</div>
+      </div>
+      ${body}
+      <div class="tour-foot">
+        <button id="btn-tour-skip" class="icon-btn" style="width:auto;padding:0 6px;font-size:11.5px" type="button">${esc(tr("tour_skip"))}</button>
+        <div class="tour-foot-right">
+          ${step > 0 ? `<button id="btn-tour-prev" class="btn-outline btn-xs" type="button">${esc(tr("tour_prev"))}</button>` : ""}
+          <button id="btn-tour-next" class="btn-solid btn-xs" type="button">${esc(tr(step === 2 ? "tour_finish" : "tour_next"))}</button>
+        </div>
+      </div>`;
+
+    card.querySelectorAll("[data-tour-lang]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const nextLang = btn.dataset.tourLang;
+        state.data.language = nextLang;
+        applyStaticI18n();
+        renderTour();
+        renderTab();
+        syncChrome();
+        await patchState({ language: nextLang }, false);
+      });
+    });
+    card.querySelectorAll("[data-tour-season]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const nextSeason = btn.dataset.tourSeason;
+        state.data.season = nextSeason;
+        syncChrome();
+        renderTour();
+        renderTab();
+        await patchState({ season: nextSeason }, false);
+      });
+    });
+    $("#btn-tour-skip")?.addEventListener("click", finishTour);
+    $("#btn-tour-prev")?.addEventListener("click", () => { state.tourStep = Math.max(0, state.tourStep - 1); renderTour(); });
+    $("#btn-tour-next")?.addEventListener("click", () => {
+      if (state.tourStep < 2) { state.tourStep += 1; renderTour(); playChime("click"); }
+      else finishTour();
+    });
+  }
+
   async function init() {
     bindGlobal();
     try {
@@ -2303,7 +2632,10 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "0.6.6";
+      if (state.data.seasonal_fx === undefined) state.data.seasonal_fx = true;
+      state.appVersion = boot.app_version || "1.0.0";
+      state.systemLanguage = boot.system_language || navigator.language || "en";
+      state.resetUtcHour = Number.isFinite(Number(boot.reset_utc_hour)) ? Number(boot.reset_utc_hour) : 11;
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];
@@ -2313,6 +2645,9 @@
       $("#update-status").textContent = `v${state.appVersion}`;
       syncChrome();
       renderTab();
+      if (state.data.onboarding_done === false && !state.data.pill_mode) {
+        openTour(0);
+      }
     } catch (e) {
       $("#content").innerHTML = `<div class="empty-state">${esc(e.message)}</div>`;
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -11,11 +12,11 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Petit Planet Hub Instalador")]
-[assembly: AssemblyDescription("Instalador oficial em PT-BR para Petit Planet Hub v0.6.6")]
+[assembly: AssemblyTitle("Petit Planet Hub Installer")]
+[assembly: AssemblyDescription("Bilingual PT-BR / EN Installer for Petit Planet Hub v1.0.0")]
 [assembly: AssemblyProduct("Petit Planet Hub")]
-[assembly: AssemblyVersion("0.6.6.0")]
-[assembly: AssemblyFileVersion("0.6.6.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
 
 namespace PetitPlanetHubInstaller
 {
@@ -24,8 +25,15 @@ namespace PetitPlanetHubInstaller
         public const string RepoZipUrl = "https://github.com/redetho/petit-planet-hub/archive/refs/heads/main.zip";
         public const string ManifestUrl = "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json";
         public const string PythonInstallerUrl = "https://www.python.org/ftp/python/3.13.2/python-3.13.2-amd64.exe";
-        public const string AppTitle = "Petit Planet Hub v0.6.6";
-        public const string DefaultDataVersion = "2026.12.30.14";
+        public const string AppTitle = "Petit Planet Hub v1.0.0";
+        public const string DefaultDataVersion = "2026.12.31.1";
+
+        public static bool IsPt = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("pt", StringComparison.OrdinalIgnoreCase);
+
+        public static string T(string pt, string en)
+        {
+            return IsPt ? pt : en;
+        }
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool AttachConsole(int dwProcessId);
@@ -48,6 +56,12 @@ namespace PetitPlanetHubInstaller
                 else if (string.Equals(a, "--test-install", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
                 {
                     testInstallDir = args[i + 1];
+                    i++;
+                }
+                else if (string.Equals(a, "--lang", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+                {
+                    string langArg = args[i + 1].Trim().ToLowerInvariant();
+                    IsPt = langArg.StartsWith("pt");
                     i++;
                 }
             }
@@ -163,7 +177,7 @@ namespace PetitPlanetHubInstaller
             }
 
             // Step 1: Download & Extract repo zip while preserving user_state.json and img_cache
-            Report(10, "Baixando Petit Planet Hub do GitHub...");
+            Report(10, Program.T("Baixando Petit Planet Hub do GitHub...", "Downloading Petit Planet Hub from GitHub..."));
             string tempRoot = Path.Combine(Path.GetTempPath(), "pph_inst_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempRoot);
             string zipPath = Path.Combine(tempRoot, "repo.zip");
@@ -172,13 +186,13 @@ namespace PetitPlanetHubInstaller
             try
             {
                 DownloadFile(Program.RepoZipUrl, zipPath);
-                Report(24, "Extraindo arquivos do aplicativo...");
+                Report(24, Program.T("Extraindo arquivos do aplicativo...", "Extracting application files..."));
                 ZipFile.ExtractToDirectory(zipPath, extractDir);
 
                 string[] subDirs = Directory.GetDirectories(extractDir);
                 string sourceDir = subDirs.Length == 1 ? subDirs[0] : extractDir;
                 CopyTreePreservingUserData(sourceDir, InstallDir);
-                Report(34, "Arquivos atualizados com seguranca.");
+                Report(34, Program.T("Arquivos atualizados com seguranca.", "Files updated safely."));
             }
             finally
             {
@@ -186,16 +200,16 @@ namespace PetitPlanetHubInstaller
             }
 
             // Step 2: Locate or install Python 3.10+
-            Report(40, "Verificando Python 3.10+...");
+            Report(40, Program.T("Verificando Python 3.10+...", "Checking Python 3.10+..."));
             string pythonExe = FindPythonExe();
             if (string.IsNullOrEmpty(pythonExe))
             {
-                Report(46, "Python nao encontrado. Baixando instalador oficial...");
+                Report(46, Program.T("Python nao encontrado. Baixando instalador oficial...", "Python not found. Downloading official installer..."));
                 string pyTemp = Path.Combine(Path.GetTempPath(), "python-3.13.2-amd64.exe");
                 try
                 {
                     DownloadFile(Program.PythonInstallerUrl, pyTemp);
-                    Report(54, "Instalando Python 3.13 (pode levar 1 minuto)...");
+                    Report(54, Program.T("Instalando Python 3.13 (pode levar 1 minuto)...", "Installing Python 3.13 (may take 1 minute)..."));
                     int rc = RunProcess(pyTemp, "/quiet InstallAllUsers=0 PrependPath=1 Include_pip=1 Include_test=0 Include_doc=0", Path.GetTempPath());
                     Log("Python installer exit code: " + rc);
                     pythonExe = FindPythonExe();
@@ -208,7 +222,9 @@ namespace PetitPlanetHubInstaller
 
             if (string.IsNullOrEmpty(pythonExe))
             {
-                throw new Exception("Nao foi possivel localizar ou instalar o Python 3.10+. Instale manualmente em python.org e tente novamente.");
+                throw new Exception(Program.T(
+                    "Nao foi possivel localizar ou instalar o Python 3.10+. Instale manualmente em python.org e tente novamente.",
+                    "Could not find or install Python 3.10+. Please install it from python.org and try again."));
             }
             Log("Python encontrado: " + pythonExe);
 
@@ -219,30 +235,34 @@ namespace PetitPlanetHubInstaller
 
             if (!File.Exists(venvPython))
             {
-                Report(64, "Criando ambiente isolado (.venv)...");
+                Report(64, Program.T("Criando ambiente isolado (.venv)...", "Creating isolated environment (.venv)..."));
                 int rcVenv = RunProcess(pythonExe, "-m venv \"" + venvDir + "\"", InstallDir);
                 if (rcVenv != 0 || !File.Exists(venvPython))
                 {
-                    throw new Exception("Falha ao criar ambiente Python isolado (.venv). Veja install.log.");
+                    throw new Exception(Program.T(
+                        "Falha ao criar ambiente Python isolado (.venv). Veja install.log.",
+                        "Failed to create isolated Python environment (.venv). Check install.log."));
                 }
             }
 
-            Report(74, "Instalando componentes leves (pywebview + pillow)...");
+            Report(74, Program.T("Instalando componentes leves (pywebview + pillow)...", "Installing lightweight packages (pywebview + pillow)..."));
             string reqPath = Path.Combine(InstallDir, "requirements.txt");
             int rcPip = RunProcess(venvPython, "-m pip install --disable-pip-version-check --no-warn-script-location -r \"" + reqPath + "\"", InstallDir);
             if (rcPip != 0)
             {
-                throw new Exception("Falha ao instalar dependencias (pip). Verifique sua conexao e veja install.log.");
+                throw new Exception(Program.T(
+                    "Falha ao instalar dependencias (pip). Verifique sua conexao e veja install.log.",
+                    "Failed to install dependencies (pip). Check your connection and install.log."));
             }
 
             // Step 4: Ensure data/user_state.json exists with remote_manifest_url (never overwrite existing progress)
-            Report(86, "Configurando atualizacoes automaticas...");
+            Report(86, Program.T("Configurando atualizacoes automaticas...", "Configuring automatic updates..."));
             EnsureUserState();
 
             // Step 5: Shortcuts & optional AutoStart
             if (!HeadlessTest)
             {
-                Report(92, "Criando atalhos...");
+                Report(92, Program.T("Criando atalhos...", "Creating shortcuts..."));
                 string selfExe = Application.ExecutablePath;
                 string uninstCopy = Path.Combine(InstallDir, "Desinstalar_PetitPlanetHub.exe");
                 try
@@ -262,19 +282,19 @@ namespace PetitPlanetHubInstaller
 
                 if (CreateShortcuts)
                 {
-                    CreateShortcut(GetDesktopShortcutPath(), launcher, "\"" + Path.Combine(InstallDir, "app.py") + "\"", InstallDir, iconPath, "Abrir Petit Planet Hub");
+                    CreateShortcut(GetDesktopShortcutPath(), launcher, "\"" + Path.Combine(InstallDir, "app.py") + "\"", InstallDir, iconPath, Program.T("Abrir Petit Planet Hub", "Open Petit Planet Hub"));
                     string smDir = GetStartMenuDir();
                     Directory.CreateDirectory(smDir);
-                    CreateShortcut(Path.Combine(smDir, "Petit Planet Hub.lnk"), launcher, "\"" + Path.Combine(InstallDir, "app.py") + "\"", InstallDir, iconPath, "Abrir Petit Planet Hub");
+                    CreateShortcut(Path.Combine(smDir, "Petit Planet Hub.lnk"), launcher, "\"" + Path.Combine(InstallDir, "app.py") + "\"", InstallDir, iconPath, Program.T("Abrir Petit Planet Hub", "Open Petit Planet Hub"));
                     if (File.Exists(uninstCopy))
                     {
-                        CreateShortcut(Path.Combine(smDir, "Desinstalar Petit Planet Hub.lnk"), uninstCopy, "--uninstall", InstallDir, iconPath, "Desinstalar Petit Planet Hub");
+                        CreateShortcut(Path.Combine(smDir, Program.T("Desinstalar Petit Planet Hub.lnk", "Uninstall Petit Planet Hub.lnk")), uninstCopy, "--uninstall", InstallDir, iconPath, Program.T("Desinstalar Petit Planet Hub", "Uninstall Petit Planet Hub"));
                     }
                 }
 
                 if (EnableAutoStart)
                 {
-                    Report(96, "Ativando inicio automatico junto com o jogo...");
+                    Report(96, Program.T("Ativando inicio automatico junto com o jogo...", "Enabling auto-start with the game..."));
                     string vbsPath = GetStartupVbsPath();
                     string startupDir = Path.GetDirectoryName(vbsPath);
                     Directory.CreateDirectory(startupDir);
@@ -288,7 +308,7 @@ namespace PetitPlanetHubInstaller
                 }
             }
 
-            Report(100, "Tudo pronto! Petit Planet Hub instalado com sucesso.");
+            Report(100, Program.T("Tudo pronto! Petit Planet Hub instalado com sucesso.", "All set! Petit Planet Hub installed successfully."));
         }
 
         private void EnsureUserState()
@@ -315,7 +335,10 @@ namespace PetitPlanetHubInstaller
                 "  \"auto_neighbor_watch\": true,\n" +
                 "  \"auto_hide_on_alt_tab\": true,\n" +
                 "  \"sound_enabled\": true,\n" +
+                "  \"seasonal_fx\": true,\n" +
                 "  \"theme\": \"light\",\n" +
+                "  \"language\": \"auto\",\n" +
+                "  \"onboarding_done\": false,\n" +
                 "  \"remote_manifest_url\": \"" + Program.ManifestUrl + "\",\n" +
                 "  \"auto_check_updates\": true,\n" +
                 "  \"data_version\": \"" + Program.DefaultDataVersion + "\"\n" +
@@ -414,7 +437,7 @@ namespace PetitPlanetHubInstaller
         private void DownloadFile(string url, string destPath)
         {
             HttpWebRequest req = (HttpWebRequest)WebRequest.Create(url);
-            req.UserAgent = "PetitPlanetHub-Installer/0.6.6";
+            req.UserAgent = "PetitPlanetHub-Installer/1.0.0";
             req.AllowAutoRedirect = true;
             req.Timeout = 60000;
             req.ReadWriteTimeout = 60000;
@@ -451,6 +474,7 @@ namespace PetitPlanetHubInstaller
 
                 if (relWin.StartsWith(".git\\", StringComparison.OrdinalIgnoreCase) ||
                     relWin.StartsWith("dist\\", StringComparison.OrdinalIgnoreCase) ||
+                    relWin.StartsWith("tests\\", StringComparison.OrdinalIgnoreCase) ||
                     relWin.StartsWith("data\\img_cache\\", StringComparison.OrdinalIgnoreCase) ||
                     relWin.StartsWith(".venv\\", StringComparison.OrdinalIgnoreCase) ||
                     relWin.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase))
@@ -637,7 +661,7 @@ namespace PetitPlanetHubInstaller
             _alreadyInstalled = InstallerEngine.IsInstalled(_installDir);
             _startInUninstall = startInUninstall;
 
-            Text = Program.AppTitle + " — Instalador";
+            Text = Program.AppTitle + Program.T(" — Instalador", " — Installer");
             ClientSize = new Size(460, 355);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -686,7 +710,9 @@ namespace PetitPlanetHubInstaller
             header.Controls.Add(lblTitle);
 
             Label lblSub = new Label();
-            lblSub.Text = "Guia rápido, Omnifólio, Receitas e Auto-detecção de Vizinhos";
+            lblSub.Text = Program.T(
+                "Guia rápido, Omnifólio, Receitas e Auto-detecção de Vizinhos",
+                "Quick guide, Omnidex, Recipes & Auto Neighbor Detection");
             lblSub.Font = new Font("Segoe UI", 9f);
             lblSub.ForeColor = Color.FromArgb(100, 93, 84);
             lblSub.Location = new Point(94, 50);
@@ -695,14 +721,18 @@ namespace PetitPlanetHubInstaller
 
             // Options
             _chkShortcuts = new CheckBox();
-            _chkShortcuts.Text = "Criar atalho na Área de Trabalho e Menu Iniciar";
+            _chkShortcuts.Text = Program.T(
+                "Criar atalho na Área de Trabalho e Menu Iniciar",
+                "Create Desktop and Start Menu shortcuts");
             _chkShortcuts.Checked = true;
             _chkShortcuts.Location = new Point(24, 118);
             _chkShortcuts.Size = new Size(412, 26);
             Controls.Add(_chkShortcuts);
 
             _chkAutoStart = new CheckBox();
-            _chkAutoStart.Text = "Abrir automaticamente quando o Petit Planet iniciar";
+            _chkAutoStart.Text = Program.T(
+                "Abrir automaticamente quando o Petit Planet iniciar",
+                "Start automatically when Petit Planet launches");
             _chkAutoStart.Checked = true;
             _chkAutoStart.Location = new Point(24, 148);
             _chkAutoStart.Size = new Size(412, 26);
@@ -719,8 +749,8 @@ namespace PetitPlanetHubInstaller
 
             _lblStatus = new Label();
             _lblStatus.Text = _alreadyInstalled
-                ? "Já instalado neste PC. Clique em Atualizar para baixar a última versão."
-                : "Pronto para instalar. Leva menos de 1 minuto.";
+                ? Program.T("Já instalado neste PC. Clique em Atualizar para baixar a última versão.", "Already installed. Click Update to get the latest version.")
+                : Program.T("Pronto para instalar. Leva menos de 1 minuto.", "Ready to install. Takes less than 1 minute.");
             _lblStatus.ForeColor = Color.FromArgb(75, 67, 59);
             _lblStatus.Location = new Point(24, 228);
             _lblStatus.Size = new Size(412, 34);
@@ -728,7 +758,9 @@ namespace PetitPlanetHubInstaller
 
             // Primary button
             _btnPrimary = new Button();
-            _btnPrimary.Text = _alreadyInstalled ? "Atualizar / Reinstalar" : "Instalar agora";
+            _btnPrimary.Text = _alreadyInstalled
+                ? Program.T("Atualizar / Reinstalar", "Update / Reinstall")
+                : Program.T("Instalar agora", "Install now");
             _btnPrimary.BackColor = Color.FromArgb(46, 114, 70); // #2E7246 Sage
             _btnPrimary.ForeColor = Color.White;
             _btnPrimary.FlatStyle = FlatStyle.Flat;
@@ -742,7 +774,7 @@ namespace PetitPlanetHubInstaller
 
             // Uninstall button
             _btnUninstall = new Button();
-            _btnUninstall.Text = "Desinstalar";
+            _btnUninstall.Text = Program.T("Desinstalar", "Uninstall");
             _btnUninstall.BackColor = Color.White;
             _btnUninstall.ForeColor = Color.FromArgb(168, 64, 40); // #A84028 Terra
             _btnUninstall.FlatStyle = FlatStyle.Flat;
@@ -756,7 +788,9 @@ namespace PetitPlanetHubInstaller
 
             // Footer
             Label lblFoot = new Label();
-            lblFoot.Text = "Instala em %LOCALAPPDATA%\\PetitPlanetHub (sem precisar de admin).";
+            lblFoot.Text = Program.T(
+                "Instala em %LOCALAPPDATA%\\PetitPlanetHub (sem precisar de admin).",
+                "Installs to %LOCALAPPDATA%\\PetitPlanetHub (no admin needed).");
             lblFoot.Font = new Font("Segoe UI", 8.2f);
             lblFoot.ForeColor = Color.FromArgb(120, 112, 102);
             lblFoot.Location = new Point(24, 326);
@@ -809,7 +843,7 @@ namespace PetitPlanetHubInstaller
                     BeginInvoke(new MethodInvoker(delegate
                     {
                         _completed = true;
-                        _btnPrimary.Text = "Abrir Petit Planet Hub";
+                        _btnPrimary.Text = Program.T("Abrir Petit Planet Hub", "Open Petit Planet Hub");
                         _btnPrimary.Enabled = true;
                         _btnUninstall.Visible = true;
                         _btnUninstall.Enabled = true;
@@ -821,14 +855,14 @@ namespace PetitPlanetHubInstaller
                     if (IsDisposed) return;
                     BeginInvoke(new MethodInvoker(delegate
                     {
-                        _lblStatus.Text = "Erro: " + ex.Message;
+                        _lblStatus.Text = Program.T("Erro: ", "Error: ") + ex.Message;
                         _btnPrimary.Enabled = true;
                         _btnUninstall.Enabled = true;
                         _chkShortcuts.Enabled = true;
                         _chkAutoStart.Enabled = true;
                         MessageBox.Show(
-                            "Nao foi possivel concluir a instalacao:\n\n" + ex.Message +
-                            "\n\nDetalhes em: " + Path.Combine(_installDir, "install.log"),
+                            Program.T("Nao foi possivel concluir a instalacao:\n\n", "Installation could not be completed:\n\n") + ex.Message +
+                            Program.T("\n\nDetalhes em: ", "\n\nDetails in: ") + Path.Combine(_installDir, "install.log"),
                             Program.AppTitle,
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
@@ -842,7 +876,7 @@ namespace PetitPlanetHubInstaller
         private void OnUninstallClick(object sender, EventArgs e)
         {
             DialogResult confirm = MessageBox.Show(
-                "Deseja desinstalar o Petit Planet Hub deste computador?",
+                Program.T("Deseja desinstalar o Petit Planet Hub deste computador?", "Uninstall Petit Planet Hub from this computer?"),
                 Program.AppTitle,
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
@@ -853,7 +887,7 @@ namespace PetitPlanetHubInstaller
             }
 
             DialogResult keep = MessageBox.Show(
-                "Deseja manter seu progresso salvo (Omnifólio, diárias e configurações)?",
+                Program.T("Deseja manter seu progresso salvo (Omnifólio, diárias e configurações)?", "Keep your saved progress (Omnidex, dailies and settings)?"),
                 Program.AppTitle,
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Information);
@@ -861,8 +895,8 @@ namespace PetitPlanetHubInstaller
             InstallerEngine.RunUninstall(_installDir, keep == DialogResult.Yes);
             MessageBox.Show(
                 keep == DialogResult.Yes
-                    ? "Petit Planet Hub removido! Seu progresso foi mantido em %LOCALAPPDATA%\\PetitPlanetHub\\data."
-                    : "Petit Planet Hub removido completamente.",
+                    ? Program.T("Petit Planet Hub removido! Seu progresso foi mantido em %LOCALAPPDATA%\\PetitPlanetHub\\data.", "Petit Planet Hub removed! Your progress was kept in %LOCALAPPDATA%\\PetitPlanetHub\\data.")
+                    : Program.T("Petit Planet Hub removido completamente.", "Petit Planet Hub completely removed."),
                 Program.AppTitle,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);

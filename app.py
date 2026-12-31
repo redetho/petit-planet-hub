@@ -26,7 +26,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "0.6.3"
+APP_VERSION = "0.6.4"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -41,7 +41,7 @@ MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 # Tight, exact sizes so there is ZERO empty box around the Ghost Pill!
 FULL_SIZE = (410, 680)
 PILL_SIZE = (212, 42)
-PILL_NEIGHBOR_SIZE = (336, 174)
+PILL_NEIGHBOR_SIZE = (368, 214)
 PILL_REST_OPACITY = 0.44
 PILL_ACTIVE_OPACITY = 0.98
 EDGE_MARGIN = 16
@@ -75,6 +75,8 @@ GAME_EXE_NAME = "PetitPlanet.exe"
 FOCUS_POLL_INTERVAL_SEC = 0.65
 GAME_RUNNING_CACHE_TTL_SEC = 4.0
 AUTO_NEIGHBOR_POLL_INTERVAL_SEC = 2.5
+AUTO_NEIGHBOR_ACTIVE_POLL_SEC = 1.8
+NON_GIFTABLE_NPC_IDS = frozenset({"mobai", "elsasani", "trixie", "glenn"})
 AUTO_HIDE_CACHE_TTL_SEC = 2.0
 TRIM_WORKING_SET_INTERVAL_SEC = 30.0
 WEBVIEW2_LEAN_ARGS = (
@@ -938,6 +940,16 @@ class HubController:
                 self.neighbor_card_active = True
             self.apply_window_mode(state, reposition=False)
 
+    def deactivate_neighbor_card_if_pill(self, state: dict[str, Any] | None = None) -> None:
+        if state is None:
+            state = storage.load_state()
+        with self._lock:
+            was_active = self.neighbor_card_active
+            self.neighbor_card_active = False
+            self.pill_hovering = False
+        if state.get("pill_mode") and was_active:
+            self.apply_window_mode(state, reposition=False)
+
     def get_latest_event(self, since: int = 0) -> dict[str, Any]:
         with self._lock:
             filtered = [dict(e) for e in self._events if e["seq"] > since]
@@ -1452,42 +1464,78 @@ def _focus_visibility_loop(controller: HubController) -> None:
             continue
 
 
+def evaluate_auto_neighbor_transition(
+    active_id: str | None,
+    detected_id: str | None,
+    miss_streak: int,
+    *,
+    miss_limit: int = 2,
+) -> tuple[str | None, int, str | None]:
+    """Pure state transition for auto neighbor popup: returns (next_active_id, next_miss, action)."""
+    det = str(detected_id or "").strip().lower()
+    if det and det not in NON_GIFTABLE_NPC_IDS:
+        if det != active_id:
+            return det, 0, "show"
+        return active_id, 0, None
+    if active_id:
+        next_miss = miss_streak + 1
+        if next_miss >= miss_limit:
+            return None, 0, "clear"
+        return active_id, next_miss, None
+    return None, 0, None
+
+
 def _auto_neighbor_watcher_loop(controller: HubController) -> None:
     prev_sig = None
-    last_neighbor_id: str | None = None
-    last_emit_ts = 0.0
+    active_neighbor_id: str | None = None
+    miss_streak = 0
 
-    while not controller.stop_event.wait(AUTO_NEIGHBOR_POLL_INTERVAL_SEC):
+    while True:
+        wait_sec = AUTO_NEIGHBOR_ACTIVE_POLL_SEC if active_neighbor_id else AUTO_NEIGHBOR_POLL_INTERVAL_SEC
+        if controller.stop_event.wait(wait_sec):
+            break
         pil_img = None
         try:
-            if controller.auto_hidden:
-                prev_sig = None
-                continue
-            if not scanner.is_process_foreground(GAME_EXE_NAME):
+            if controller.auto_hidden or not scanner.is_process_foreground(GAME_EXE_NAME):
                 prev_sig = None
                 continue
             state = storage.load_state()
             if not state.get("auto_neighbor_watch", True):
                 prev_sig = None
+                if active_neighbor_id:
+                    active_neighbor_id = None
+                    miss_streak = 0
+                    controller.deactivate_neighbor_card_if_pill(state)
+                    controller.emit_event("neighbor_cleared", {"source": "auto_watcher"})
                 continue
 
             pil_img = scanner.capture_dialogue_roi_image()
             curr_sig = scanner.compute_roi_signature(pil_img)
-            if not scanner.roi_changed(prev_sig, curr_sig):
-                continue
+            changed = scanner.roi_changed(prev_sig, curr_sig)
             prev_sig = curr_sig
 
-            neighbors = storage.load_neighbors()
+            # Skip OCR when screen hasn't changed UNLESS confirming a dialogue close miss
+            if not changed and not (active_neighbor_id and miss_streak > 0):
+                continue
+
+            neighbors = [
+                n for n in storage.load_neighbors()
+                if str(n.get("id", "")).strip().lower() not in NON_GIFTABLE_NPC_IDS
+            ]
             result = scanner.detect_neighbor_from_pil(pil_img, neighbors)
+            detected_id = None
             if result.get("found") and isinstance(result.get("neighbor"), dict):
-                nid = str(result["neighbor"].get("id", ""))
-                now = time.monotonic()
-                if nid == last_neighbor_id and (now - last_emit_ts) < 8.0:
-                    continue
-                last_neighbor_id = nid
-                last_emit_ts = now
+                detected_id = str(result["neighbor"].get("id", "")).strip().lower() or None
+
+            active_neighbor_id, miss_streak, action = evaluate_auto_neighbor_transition(
+                active_neighbor_id, detected_id, miss_streak, miss_limit=2
+            )
+            if action == "show":
                 controller.activate_neighbor_card_if_pill(state)
                 controller.emit_event("neighbor_detected", {"source": "auto_watcher", **result})
+            elif action == "clear":
+                controller.deactivate_neighbor_card_if_pill(state)
+                controller.emit_event("neighbor_cleared", {"source": "auto_watcher"})
         except Exception:
             continue
         finally:

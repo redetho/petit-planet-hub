@@ -69,9 +69,9 @@
       sound_enabled: true,
       theme: "light",
       remote_manifest_url: "",
-      data_version: "2026.12.30.11"
+      data_version: "2026.12.30.12"
     },
-    appVersion: "0.6.3",
+    appVersion: "0.6.4",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -99,6 +99,7 @@
     // Neighbors & Recipes
     neighborSearch: "",
     neighborScanBusy: false,
+    showServiceNpcs: false,
     recipeSearch: "",
     // Overlays & popups
     detail: null,
@@ -302,7 +303,7 @@
 
   function isNonGiftableNpc(n) {
     if (!n) return false;
-    if (["mobai", "elsasani", "trixie"].includes(String(n.id || "").toLowerCase())) return true;
+    if (["mobai", "elsasani", "trixie", "glenn"].includes(String(n.id || "").toLowerCase())) return true;
     const text = `${n.role_pt || ""} ${n.tip_pt || ""}`.toLowerCase();
     return (
       text.includes("não usa trilha") ||
@@ -759,7 +760,7 @@
     $("#pn-avatar").src = av;
     $("#pn-name").textContent = nb.name;
     $("#pn-role").textContent = nb.role_pt || "";
-    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 3).map((g) => giftChip(g, nb, "loved")).join("");
+    $("#pn-gifts").innerHTML = (nb.loved_gifts || []).slice(0, 4).map((g) => giftChip(g, nb, "loved")).join("");
     const pnAvoid = $("#pn-avoid");
     if (hasAvoid) {
       pnAvoid.textContent = avoid;
@@ -1074,7 +1075,7 @@
           ${isNpc
             ? `<span class="npc-badge" style="padding:8px 12px;display:inline-flex;align-items:center">NPC fixo</span>`
             : `<button class="btn-solid ${gifted ? "is-sage" : ""}" id="det-toggle" type="button">${gifted ? `${SVG_CHECK} Presente dado hoje` : "Marcar presente dado"}</button>`}
-          <button class="btn-outline" id="det-pill-preview" type="button" title="Fixar na Pílula (336×174)">Pílula</button>
+          <button class="btn-outline" id="det-pill-preview" type="button" title="Fixar na Pílula (368×214)">Pílula</button>
           <button class="btn-outline" id="det-wiki" type="button">${SVG_EXT} Wiki</button>
         </div>`;
     }
@@ -1518,12 +1519,16 @@
       if (!q) return true;
       return `${n.name} ${n.role_pt || ""} ${(n.loved_gifts || []).join(" ")} ${(n.liked_gifts || []).join(" ")}`.toLowerCase().includes(q);
     });
-    const rows = list.map((n) => {
+    const friendshipList = list.filter((n) => !isNonGiftableNpc(n));
+    const serviceList = list.filter((n) => isNonGiftableNpc(n));
+    const showService = Boolean(state.showServiceNpcs || q);
+
+    const rowHtml = (n) => {
       const isNpc = isNonGiftableNpc(n);
       const gifted = !isNpc && giftedSet.has(n.id);
       const lovedPreview = (n.loved_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
       return `
-        <div class="item-row ${gifted ? "is-done" : ""}" data-open-kind="neighbor" data-open-id="${esc(n.id)}">
+        <div class="item-row ${gifted ? "is-done" : ""} ${isNpc ? "is-service-npc" : ""}" data-open-kind="neighbor" data-open-id="${esc(n.id)}">
           <img class="avatar avatar-md" src="${imgSrc("neighbor", n.name, n.image_url, n.aliases)}" alt="${esc(n.name)}" loading="lazy" decoding="async" />
           <div class="item-body">
             <div class="item-title">${esc(n.name)}</div>
@@ -1533,7 +1538,16 @@
             ? `<span class="npc-badge">NPC</span>`
             : `<button class="check-btn ${gifted ? "is-checked" : ""}" type="button" data-stop data-gift-id="${esc(n.id)}" aria-label="Presente entregue">${gifted ? SVG_CHECK : ""}</button>`}
         </div>`;
-    }).join("");
+    };
+
+    const serviceSectionHtml = serviceList.length ? `
+      <div class="npc-fold-wrap">
+        <button class="npc-fold-btn ${showService ? "is-open" : ""}" id="btn-toggle-service-npcs" type="button" aria-expanded="${showService ? "true" : "false"}">
+          <span>NPCs sem amizade (${serviceList.length})</span>
+          ${SVG_CHEVRON}
+        </button>
+        ${showService ? `<div class="card-section is-service-list">${serviceList.map(rowHtml).join("")}</div>` : ""}
+      </div>` : "";
 
     return `
       <div class="view-stage">
@@ -1545,7 +1559,8 @@
           <span>Presenteados hoje</span>
           <strong class="mono-num" id="nb-gifted-count">${giftedCount} / ${giftable.length}</strong>
         </div>
-        <div class="card-section">${rows || '<div class="empty-state">Nenhum vizinho encontrado.</div>'}</div>
+        <div class="card-section">${friendshipList.length ? friendshipList.map(rowHtml).join("") : '<div class="empty-state">Nenhum vizinho com amizade encontrado.</div>'}</div>
+        ${serviceSectionHtml}
       </div>`;
   }
 
@@ -1791,6 +1806,11 @@
 
     // Vizinhos
     bindSearchInput("inp-nb-search", "btn-clear-nb", "neighborSearch");
+    const btnToggleService = $("#btn-toggle-service-npcs");
+    if (btnToggleService) btnToggleService.addEventListener("click", () => {
+      state.showServiceNpcs = !state.showServiceNpcs;
+      renderTab();
+    });
     const btnScanNb = $("#btn-scan-nb");
     if (btnScanNb) btnScanNb.addEventListener("click", async () => {
       state.neighborScanBusy = true;
@@ -2019,6 +2039,11 @@
       syncChrome();
     } else if (evt.type === "neighbor_detected" && evt.payload?.found && evt.payload?.neighbor) {
       showNeighborPopup(evt.payload.neighbor, evt.payload.source || "auto_watcher");
+    } else if (evt.type === "neighbor_cleared") {
+      if (state.activeNeighbor && state.activeNeighborSource === "Auto") {
+        state.activeNeighbor = null;
+        syncChrome();
+      }
     } else if (evt.type === "visibility") {
       const isHidden = Boolean(evt.payload?.hidden);
       document.body.classList.toggle("is-hidden", isHidden);
@@ -2240,7 +2265,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "0.6.3";
+      state.appVersion = boot.app_version || "0.6.4";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

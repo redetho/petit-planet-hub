@@ -414,7 +414,7 @@ def test_app_constants_and_focus_matrix() -> str:
     assert "cv2" not in sys.modules and "numpy" not in sys.modules, (
         "cv2/numpy leaked into sys.modules before any legacy call"
     )
-    assert hub_app.APP_VERSION == "0.6.3", f"Expected APP_VERSION=0.6.3, got {hub_app.APP_VERSION}"
+    assert hub_app.APP_VERSION == "0.6.4", f"Expected APP_VERSION=0.6.4, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
@@ -484,7 +484,20 @@ def test_app_constants_and_focus_matrix() -> str:
                                 )
                             assert ctrl.manual_open == manual_open
 
-    return f"APP_VERSION=0.6.3, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs OK, {checked}/48 focus cases OK"
+    # Verify auto-neighbor dismiss state machine & non-friendship NPC exclusion
+    assert {"mobai", "elsasani", "trixie", "glenn"}.issubset(hub_app.NON_GIFTABLE_NPC_IDS)
+    aid, miss, act = hub_app.evaluate_auto_neighbor_transition(None, "yunguo", 0)
+    assert (aid, miss, act) == ("yunguo", 0, "show")
+    aid, miss, act = hub_app.evaluate_auto_neighbor_transition(aid, "yunguo", miss)
+    assert (aid, miss, act) == ("yunguo", 0, None)
+    aid, miss, act = hub_app.evaluate_auto_neighbor_transition(aid, None, miss)
+    assert (aid, miss, act) == ("yunguo", 1, None)
+    aid, miss, act = hub_app.evaluate_auto_neighbor_transition(aid, None, miss)
+    assert (aid, miss, act) == (None, 0, "clear")
+    aid, miss, act = hub_app.evaluate_auto_neighbor_transition(None, "mobai", 0)
+    assert (aid, miss, act) == (None, 0, None)
+
+    return f"APP_VERSION=0.6.4, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs+auto-dismiss OK, {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -534,7 +547,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "0.6.3", f"Bad version: {ping}"
+            assert ping["version"] == "0.6.4", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -629,13 +642,13 @@ def test_frontend_and_port_hygiene() -> str:
         "'transition: all' found in web/styles.css"
     )
     for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title", "btn-theme-quick"):
-        assert token in index_html, f"v0.6.3 element '{token}' missing in web/index.html"
+        assert token in index_html, f"v0.6.4 element '{token}' missing in web/index.html"
     for token in (
         "theme-dark", "color-scheme: dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
         ".biome-ocean .detail-ambient::before", "::-webkit-scrollbar", "is-recipe-link",
         "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle", "period-mood-strip",
     ):
-        assert token in styles_css, f"v0.6.3 style '{token}' missing in web/styles.css"
+        assert token in styles_css, f"v0.6.4 style '{token}' missing in web/styles.css"
     assert ".biome-ocean .ambient-layer::before" not in styles_css, (
         "Broken selector .biome-ocean .ambient-layer::before still present"
     )
@@ -643,8 +656,9 @@ def test_frontend_and_port_hygiene() -> str:
         "btn-agora-missing", "data-timer-repeat", "Caçando agora", "Só noite", "Só dia",
         "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
         "SVG_HEART", "Ama (máximo vínculo)", "Gosta (alternativas fáceis)",
+        "neighbor_cleared", "btn-toggle-service-npcs",
     ):
-        assert token in app_js, f"v0.6.3 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v0.6.4 feature '{token}' missing in web/app.js"
     nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
     nb_map = {n["id"]: n for n in nbs}
     core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
@@ -694,9 +708,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "0.6.3",
+            "0.6.4",
             "--data-version",
-            "2026.12.30.11",
+            "2026.12.30.12",
         ],
         capture_output=True,
         text=True,
@@ -706,8 +720,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "0.6.3"
-    assert manifest.get("data_version") == "2026.12.30.11"
+    assert manifest.get("app_version") == "0.6.4"
+    assert manifest.get("data_version") == "2026.12.30.12"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -722,7 +736,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.3, data=2026.12.30.11)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.4, data=2026.12.30.12)"
 
 
 def main() -> int:

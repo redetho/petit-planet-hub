@@ -69,9 +69,9 @@
       sound_enabled: true,
       theme: "light",
       remote_manifest_url: "",
-      data_version: "2026.12.30.1"
+      data_version: "2026.12.30.11"
     },
-    appVersion: "0.6.2",
+    appVersion: "0.6.3",
     dailyMeta: [],
     creatures: [],
     neighbors: [],
@@ -175,9 +175,11 @@
   function _fxLoop() {
     const cv = $("#fx-canvas");
     if (!cv || !_particles.length) {
-      if (cv) {
+      if (cv && (cv.width !== 0 || cv.height !== 0)) {
         const ctx = cv.getContext("2d");
         if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+        cv.width = 0;
+        cv.height = 0;
       }
       _fxRaf = null;
       return;
@@ -541,27 +543,83 @@
     });
   }
 
-  function syncChrome() {
-    const now = new Date();
+  const _clockCache = {
+    clk: "",
+    reset: "",
+    pillExtraKey: "",
+    dotAlert: null
+  };
+
+  function _updateClockAndPeriod(now = new Date()) {
     const clk = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     const p = currentPeriod();
-    const seasonLabel = SEASON_LABELS[state.data.season] || "Inverno";
+    const reset = resetCountdown();
 
     if (state.lastPeriodKey && state.lastPeriodKey !== p) {
       const a = $("#header-alert");
-      a.textContent = p === "day" ? "Dia 06h" : "Noite 18h";
-      a.hidden = false;
-      setTimeout(() => { a.hidden = true; }, 12000);
+      if (a) {
+        a.textContent = p === "day" ? "Dia 06h" : "Noite 18h";
+        a.hidden = false;
+        setTimeout(() => { a.hidden = true; }, 12000);
+      }
     }
     state.lastPeriodKey = p;
 
-    $("#header-clock").textContent = clk;
-    $("#header-season").textContent = seasonLabel;
-    $("#pill-clock").textContent = clk;
-    $("#pill-season").textContent = seasonLabel;
-    $("#pill-status-dot").classList.toggle("is-alert", hasReadyTimer());
+    if (clk !== _clockCache.clk) {
+      _clockCache.clk = clk;
+      const hc = $("#header-clock");
+      if (hc) hc.textContent = clk;
+      const pc = $("#pill-clock");
+      if (pc) pc.textContent = clk;
+    }
+
+    if (reset !== _clockCache.reset) {
+      _clockCache.reset = reset;
+      const rc = $("#reset-countdown");
+      if (rc) rc.textContent = reset;
+    }
+
+    const alert = (state.data.timers || []).length > 0 && hasReadyTimer();
+    if (alert !== _clockCache.dotAlert) {
+      _clockCache.dotAlert = alert;
+      const dot = $("#pill-status-dot");
+      if (dot) dot.classList.toggle("is-alert", alert);
+    }
+
     updatePillExtra();
-    $("#reset-countdown").textContent = resetCountdown();
+  }
+
+  function syncClockTick(force = false) {
+    if (!force && (document.hidden || document.body.classList.contains("is-hidden"))) return;
+    _updateClockAndPeriod();
+
+    const timers = state.data.timers || [];
+    if (timers.length === 0) return;
+
+    const nowSec = Date.now() / 1000;
+    document.querySelectorAll("[data-timer-end]").forEach((el) => {
+      const rem = Math.max(0, Math.floor(Number(el.dataset.timerEnd) - nowSec));
+      const label = rem === 0 ? "Pronto!" : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+      if (el.textContent !== label) el.textContent = label;
+      el.classList.toggle("is-terra", rem === 0);
+      const row = el.closest(".item-row");
+      const dot = row?.querySelector(".status-dot");
+      if (dot) dot.classList.toggle("is-alert", rem === 0);
+      const tid = row?.querySelector("[data-timer-del]")?.dataset.timerDel;
+      if (rem === 0 && tid && !state.alertedTimers.has(tid)) {
+        state.alertedTimers.add(tid);
+        playChime("timer");
+        toast("Um timer de colheita ficou pronto!");
+      }
+    });
+  }
+
+  function syncChrome() {
+    const seasonLabel = SEASON_LABELS[state.data.season] || "Inverno";
+    _updateClockAndPeriod();
+
+    $("#header-season").textContent = seasonLabel;
+    $("#pill-season").textContent = seasonLabel;
 
     const isPill = Boolean(state.data.pill_mode);
     const isDark = state.data.theme === "dark";
@@ -613,6 +671,9 @@
         : rem >= 3600
           ? `${Math.floor(rem / 3600)}h${String(Math.floor((rem % 3600) / 60)).padStart(2, "0")}`
           : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
+      const key = `t:${ready ? "1" : "0"}:${label}`;
+      if (key === _clockCache.pillExtraKey) return;
+      _clockCache.pillExtraKey = key;
       extraEl.textContent = label;
       extraEl.classList.toggle("is-timer", !ready);
       extraEl.classList.toggle("is-alert", ready);
@@ -620,12 +681,17 @@
       if (seasonEl) seasonEl.hidden = true;
       if (sepEl) sepEl.hidden = true;
     } else if (pinnedCount > 0) {
+      const key = `p:${pinnedCount}`;
+      if (key === _clockCache.pillExtraKey) return;
+      _clockCache.pillExtraKey = key;
       extraEl.innerHTML = `${SVG_STAR} ${pinnedCount}`;
       extraEl.classList.remove("is-timer", "is-alert");
       extraEl.hidden = false;
       if (seasonEl) seasonEl.hidden = false;
       if (sepEl) sepEl.hidden = false;
     } else {
+      if (_clockCache.pillExtraKey === "none") return;
+      _clockCache.pillExtraKey = "none";
       extraEl.hidden = true;
       extraEl.classList.remove("is-timer", "is-alert");
       if (seasonEl) seasonEl.hidden = false;
@@ -651,7 +717,7 @@
     const directUrl = icons[text] || icons[clean] || null;
     const recipe = findRecipeByGift(text);
     const tierCls = tier === "liked" ? "is-liked" : "is-loved";
-    const img = `<img class="thumb-xs" src="${imgSrc("gift", clean, directUrl)}" alt="" loading="lazy" />`;
+    const img = `<img class="thumb-xs" src="${imgSrc("gift", clean, directUrl)}" alt="" loading="lazy" decoding="async" />`;
     if (recipe) {
       return `<button class="tag ${tierCls} is-recipe-link no-drag" type="button" data-open-recipe="${esc(recipe.id)}" title="Ver receita: ${esc(recipe.name_pt || recipe.name_en)}">${img}${esc(text)}<span class="recipe-link-dot" aria-hidden="true">${SVG_SPARK}</span></button>`;
     }
@@ -933,7 +999,7 @@
       bodyHtml = `
         <div class="detail-hero biome-${biome}">
           ${ambientBackdropHtml(biome)}
-          <div class="detail-photo-frame is-${rarity}"><img src="${src}" alt="${esc(item.name_pt || item.name_en)}" /></div>
+          <div class="detail-photo-frame is-${rarity}"><img src="${src}" alt="${esc(item.name_pt || item.name_en)}" decoding="async" /></div>
           <div class="detail-badges">
             <span class="rarity-pill is-${rarity}">${RARITY_LABELS[rarity]} ${starsHtml(stars, rarity)}</span>
             <span class="detail-album">${esc(BIOME_LABELS[biome] || biome)}</span>
@@ -965,7 +1031,7 @@
       bodyHtml = `
         <div class="detail-hero biome-${biome}">
           ${ambientBackdropHtml(biome)}
-          <div class="detail-photo-frame is-plant"><img src="${src}" alt="${esc(item.pt || item.en)}" /></div>
+          <div class="detail-photo-frame is-plant"><img src="${src}" alt="${esc(item.pt || item.en)}" decoding="async" /></div>
           <div class="detail-badges">
             <span class="tag is-sage">${kind === "crop" ? "Cultivo" : "Flor"}</span>
           </div>
@@ -988,7 +1054,7 @@
       bodyHtml = `
         <div class="detail-hero biome-neighbor">
           ${ambientBackdropHtml("neighbor")}
-          <div class="detail-photo-frame is-round"><img src="${src}" alt="${esc(item.name)}" /></div>
+          <div class="detail-photo-frame is-round"><img src="${src}" alt="${esc(item.name)}" decoding="async" /></div>
           <div class="detail-name">${esc(item.name)}</div>
           <div class="detail-en">${esc(item.role_pt || "")}</div>
         </div>
@@ -1104,7 +1170,7 @@
     return `
       <div class="item-row ${got ? "is-done" : ""}" data-open-kind="creature" data-open-id="${esc(c.id)}">
         <div class="photo-frame is-${rarity}">
-          <img src="${src}" alt="" loading="lazy" />
+          <img src="${src}" alt="" loading="lazy" decoding="async" />
         </div>
         <div class="item-body">
           <div class="item-title-line">
@@ -1126,7 +1192,7 @@
       <div class="tile is-${rarity} ${got ? "is-caught" : ""}" data-open-kind="creature" data-open-id="${esc(c.id)}" role="button" tabindex="0">
         <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="creature" data-catch-id="${esc(c.id)}" aria-label="Alternar capturado">${got ? SVG_CHECK_SM : ""}</button>
         <div class="tile-img-wrap">
-          <img src="${src}" alt="${esc(c.name_pt || c.name_en)}" loading="lazy" />
+          <img src="${src}" alt="${esc(c.name_pt || c.name_en)}" loading="lazy" decoding="async" />
         </div>
         <div class="tile-meta">
           ${starsHtml(stars, rarity)}
@@ -1144,7 +1210,7 @@
       <div class="tile is-plant ${got ? "is-caught" : ""}" data-open-kind="${kind}" data-open-id="${esc(id)}" role="button" tabindex="0">
         <button class="tile-check ${got ? "is-checked" : ""}" type="button" data-stop data-catch-kind="${kind}" data-catch-id="${esc(id)}" aria-label="Alternar coleção">${got ? SVG_CHECK_SM : ""}</button>
         <div class="tile-img-wrap">
-          <img src="${src}" alt="${esc(p.pt || p.en)}" loading="lazy" />
+          <img src="${src}" alt="${esc(p.pt || p.en)}" loading="lazy" decoding="async" />
         </div>
         <div class="tile-name">${esc(p.pt || p.en)}</div>
       </div>`;
@@ -1182,7 +1248,7 @@
         <div class="hunt-chips">
           ${pinnedList.map((hc) => `
             <div class="hunt-chip" data-open-kind="creature" data-open-id="${esc(hc.id)}" role="button" tabindex="0">
-              <img src="${imgSrc(hc.category || "creature", hc.name_en || hc.name_pt, hc.image_url, [hc.name_en])}" alt="" />
+              <img src="${imgSrc(hc.category || "creature", hc.name_en || hc.name_pt, hc.image_url, [hc.name_en])}" alt="" decoding="async" />
               <span class="hunt-chip-name">${esc(hc.name_pt || hc.name_en)}</span>
               <button class="hunt-chip-x" type="button" data-stop data-unpin-id="${esc(hc.id)}" title="Desafixar">${SVG_CLOSE_SM}</button>
             </div>`).join("")}
@@ -1458,7 +1524,7 @@
       const lovedPreview = (n.loved_gifts || []).slice(0, 2).map(cleanGift).join(" · ");
       return `
         <div class="item-row ${gifted ? "is-done" : ""}" data-open-kind="neighbor" data-open-id="${esc(n.id)}">
-          <img class="avatar avatar-md" src="${imgSrc("neighbor", n.name, n.image_url, n.aliases)}" alt="${esc(n.name)}" loading="lazy" />
+          <img class="avatar avatar-md" src="${imgSrc("neighbor", n.name, n.image_url, n.aliases)}" alt="${esc(n.name)}" loading="lazy" decoding="async" />
           <div class="item-body">
             <div class="item-title">${esc(n.name)}</div>
             <div class="item-sub">${isNpc ? esc(lovedPreview) : `<span class="nb-heart" aria-hidden="true">${SVG_HEART}</span>${esc(lovedPreview)}`}</div>
@@ -1878,7 +1944,7 @@
           ${filtered.map((r) => `
             <div class="recipe-card ${focusId === r.id ? "is-highlight" : ""}" data-recipe-id="${esc(r.id)}">
               <div class="recipe-head">
-                <img class="recipe-img" src="${imgSrc("gift", r.name_en || r.name_pt)}" alt="" loading="lazy" />
+                <img class="recipe-img" src="${imgSrc("gift", r.name_en || r.name_pt)}" alt="" loading="lazy" decoding="async" />
                 <div class="recipe-title-wrap">
                   <div class="recipe-title">${esc(r.name_pt || r.name_en)}</div>
                   <div class="recipe-meta">${esc(r.cookware || "")} · ${esc(r.level || "")}</div>
@@ -1953,6 +2019,10 @@
       syncChrome();
     } else if (evt.type === "neighbor_detected" && evt.payload?.found && evt.payload?.neighbor) {
       showNeighborPopup(evt.payload.neighbor, evt.payload.source || "auto_watcher");
+    } else if (evt.type === "visibility") {
+      const isHidden = Boolean(evt.payload?.hidden);
+      document.body.classList.toggle("is-hidden", isHidden);
+      if (!isHidden) syncClockTick(true);
     }
   };
 
@@ -2144,33 +2214,23 @@
       }
     });
 
-    // Live clock + timer ticker
-    setInterval(() => {
-      syncChrome();
-      const nowSec = Date.now() / 1000;
-      document.querySelectorAll("[data-timer-end]").forEach((el) => {
-        const rem = Math.max(0, Math.floor(Number(el.dataset.timerEnd) - nowSec));
-        el.textContent = rem === 0 ? "Pronto!" : `${String(Math.floor(rem / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}`;
-        el.classList.toggle("is-terra", rem === 0);
-        const row = el.closest(".item-row");
-        const dot = row?.querySelector(".status-dot");
-        if (dot) dot.classList.toggle("is-alert", rem === 0);
-        const tid = row?.querySelector("[data-timer-del]")?.dataset.timerDel;
-        if (rem === 0 && tid && !state.alertedTimers.has(tid)) {
-          state.alertedTimers.add(tid);
-          playChime("timer");
-          toast("Um timer de colheita ficou pronto!");
-        }
-      });
-    }, 1000);
+    document.addEventListener("visibilitychange", () => {
+      const isHidden = Boolean(document.hidden);
+      document.body.classList.toggle("is-hidden", isHidden);
+      if (!isHidden) syncClockTick(true);
+    });
 
-    // Fallback event polling
+    // Live clock + timer ticker (zero DOM churn when idle/unchanged)
+    setInterval(() => syncClockTick(false), 1000);
+
+    // Fallback event polling (skipped while hidden)
     setInterval(async () => {
+      if (document.hidden || document.body.classList.contains("is-hidden")) return;
       try {
         const res = await api(`/api/events?since=${state.lastEventSeq}`);
         for (const ev of (res.events || [])) window.__onHubEvent(ev);
       } catch {}
-    }, 2500);
+    }, 8000);
   }
 
   async function init() {
@@ -2180,7 +2240,7 @@
       state.data = { ...state.data, ...(boot.state || {}) };
       if (state.data.auto_hide_on_alt_tab === undefined) state.data.auto_hide_on_alt_tab = true;
       if (state.data.show_dough_goal === undefined) state.data.show_dough_goal = false;
-      state.appVersion = boot.app_version || "0.6.2";
+      state.appVersion = boot.app_version || "0.6.3";
       state.dailyMeta = boot.daily_meta || [];
       state.creatures = boot.creatures || [];
       state.neighbors = boot.neighbors || [];

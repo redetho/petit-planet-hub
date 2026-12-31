@@ -22,7 +22,9 @@ MEOWDB_INDEX_PATH = DATA_DIR / "meowdb_image_index.json"
 FANDOM_INDEX_PATH = DATA_DIR / "wiki_image_index.json"
 
 INDEX_TTL_SECONDS = 24 * 60 * 60
-MAX_CACHE_DIM = 220
+MAX_ITEM_CACHE_DIM = 160
+MAX_NEIGHBOR_CACHE_DIM = 192
+MAX_CACHE_DIM = MAX_ITEM_CACHE_DIM
 MAX_DOWNLOAD_BYTES = 8 * 1024 * 1024
 
 USER_AGENT = (
@@ -225,23 +227,8 @@ def refresh_wiki_index(force: bool = False) -> dict[str, str]:
 
 
 def warm_index_async() -> None:
-    global _WARMING
-    with _LOCK:
-        if _WARMING:
-            return
-        _WARMING = True
-
-    def _run() -> None:
-        global _WARMING
-        try:
-            refresh_meowdb_index(force=False)
-        except Exception:
-            pass
-        finally:
-            with _LOCK:
-                _WARMING = False
-
-    threading.Thread(target=_run, daemon=True, name="meowdb-index-warm").start()
+    """No-op: image indexes load lazily only when an asset misses data/img_cache."""
+    return None
 
 
 def _candidate_meowdb_urls(kind: str, names: list[str], index: dict[str, str]) -> list[str]:
@@ -343,9 +330,11 @@ def _candidate_fandom_urls(kind: str, names: list[str]) -> list[str]:
     return urls[:4]
 
 
-def _download_and_resize(url: str) -> tuple[bytes, str] | None:
+def _download_and_resize(url: str, max_dim: int | None = None) -> tuple[bytes, str] | None:
     if not _is_allowed_image_url(url):
         return None
+    if max_dim is None:
+        max_dim = MAX_NEIGHBOR_CACHE_DIM if "/neighbors/" in url.lower() else MAX_ITEM_CACHE_DIM
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
     cache_path = CACHE_DIR / f"url_{digest}.png"
@@ -370,14 +359,14 @@ def _download_and_resize(url: str) -> tuple[bytes, str] | None:
         return None
 
     try:
-        with Image.open(io.BytesIO(raw)) as im:
-            im = im.convert("RGBA")
-            if max(im.size) > MAX_CACHE_DIM:
-                resampling = getattr(getattr(Image, "Resampling", Image), "LANCZOS")
-                im.thumbnail((MAX_CACHE_DIM, MAX_CACHE_DIM), resample=resampling)
-            out = io.BytesIO()
-            im.save(out, format="PNG", optimize=True)
-            png_bytes = out.getvalue()
+        with Image.open(io.BytesIO(raw)) as src:
+            with src.convert("RGBA") as im:
+                if max(im.size) > max_dim:
+                    resampling = getattr(getattr(Image, "Resampling", Image), "LANCZOS")
+                    im.thumbnail((max_dim, max_dim), resample=resampling)
+                with io.BytesIO() as out:
+                    im.save(out, format="PNG", optimize=True)
+                    png_bytes = out.getvalue()
         tmp = cache_path.with_suffix(".tmp")
         tmp.write_bytes(png_bytes)
         tmp.replace(cache_path)
@@ -435,8 +424,9 @@ def resolve_image(
             candidate_urls.extend(_candidate_meowdb_urls(kind_norm, names, meow_idx))
             candidate_urls.extend(_candidate_fandom_urls(kind_norm, names))
 
+        target_dim = MAX_NEIGHBOR_CACHE_DIM if kind_norm == "neighbor" else MAX_ITEM_CACHE_DIM
         for u in candidate_urls:
-            hit = _download_and_resize(u)
+            hit = _download_and_resize(u, max_dim=target_dim)
             if hit:
                 img_bytes, mime = hit
                 try:
@@ -475,9 +465,21 @@ def cache_stats() -> dict[str, Any]:
                 except OSError:
                     pass
     idx_count = 0
-    if MEOWDB_INDEX_PATH.exists():
+    if _MEOW_MEM is not None:
+        idx_count = len(_MEOW_MEM)
+    elif MEOWDB_INDEX_PATH.exists():
         try:
-            idx_count = int(json.loads(MEOWDB_INDEX_PATH.read_text(encoding="utf-8")).get("count", 0))
+            with MEOWDB_INDEX_PATH.open("rb") as fh:
+                head = fh.read(256).decode("utf-8", errors="ignore")
+                m = re.search(r'"count"\s*:\s*(\d+)', head)
+                if not m:
+                    fh.seek(0, io.SEEK_END)
+                    size = fh.tell()
+                    fh.seek(max(0, size - 256))
+                    tail = fh.read(256).decode("utf-8", errors="ignore")
+                    m = re.search(r'"count"\s*:\s*(\d+)', tail)
+                if m:
+                    idx_count = int(m.group(1))
         except Exception:
             pass
     return {

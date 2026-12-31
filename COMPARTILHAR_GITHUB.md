@@ -14,11 +14,11 @@ Quando seus amigos clicarem em **Ajustes (⚙) → Verificar → Atualizar**, o 
 
 ## Como lançar uma atualização nova (3 comandos)
 ```powershell
-python updater.py --build-manifest --app-version 0.6.2 --data-version 2026.12.30.8
-git add . && git commit -m "v0.6.2: ..." && git push
+python updater.py --build-manifest --app-version 0.6.3 --data-version 2026.12.30.11
+git add . && git commit -m "v0.6.3: ..." && git push
 ```
 *(Se alterar o instalador ou quiser um novo download na página de Releases:)*
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build_installer.ps1
-gh release create v0.6.2 dist\PetitPlanetHub-Instalador.exe dist\PetitPlanetHub-v0.6.2-Portatil.zip --title "Petit Planet Hub v0.6.2"
+gh release create v0.6.3 dist\PetitPlanetHub-Instalador.exe dist\PetitPlanetHub-v0.6.3-Portatil.zip --title "Petit Planet Hub v0.6.3"
 ```

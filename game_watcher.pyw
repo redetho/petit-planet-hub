@@ -20,7 +20,7 @@ MUTEX_NAME = r"Local\PetitPlanetHub_Watcher_Mutex"
 GAME_EXE_NAME = "PetitPlanet.exe"
 ALLOWED_GAME_EXES = frozenset({"petitplanet.exe"})
 HUB_PORTS = [8799] + list(range(8800, 8820))
-POLL_INTERVAL_SEC = 4.0
+POLL_INTERVAL_SEC = 5.0
 
 ERROR_ALREADY_EXISTS = 183
 TH32CS_SNAPPROCESS = 0x00000002
@@ -165,7 +165,7 @@ def has_visible_game_window(exe_name: str = GAME_EXE_NAME) -> bool:
     return found[0]
 
 
-def ping_hub_port(port: int, timeout: float = 0.4) -> dict | None:
+def ping_hub_port(port: int, timeout: float = 0.15) -> dict | None:
     """Return /api/ping payload if Petit Planet Hub is responding on this port."""
     if port == 8765:
         return None
@@ -294,7 +294,10 @@ def run_watcher() -> int:
             allowed_exe = is_allowed_game_executable(GAME_EXE_NAME)
             proc_running = allowed_exe and is_game_running(GAME_EXE_NAME)
             game_ready = proc_running and has_visible_game_window(GAME_EXE_NAME)
-            hub_port = find_running_hub_port()
+            need_hub_check = proc_running or (
+                launched_for_current_game_session and we_auto_launched
+            )
+            hub_port = find_running_hub_port() if need_hub_check else None
 
             if game_ready:
                 if hub_port is not None:

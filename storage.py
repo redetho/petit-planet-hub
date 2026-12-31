@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import math
 import threading
@@ -16,6 +17,9 @@ RECIPES_PATH = DATA_DIR / "recipes.json"
 STATE_PATH = DATA_DIR / "user_state.json"
 
 _LOCK = threading.RLock()
+_JSON_CACHE: dict[Path, tuple[int, int, Any]] = {}
+_STATE_CACHE_KEY: tuple[Path, int, int, str] | None = None
+_STATE_CACHE_VAL: dict[str, Any] | None = None
 
 RESET_HOUR = 8
 VALID_SEASONS = {"spring", "summer", "autumn", "winter"}
@@ -75,7 +79,7 @@ def default_state(now: datetime | None = None) -> dict[str, Any]:
         "theme": "light",
         "remote_manifest_url": "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json",
         "auto_check_updates": True,
-        "data_version": "2026.12.30.10",
+        "data_version": "2026.12.30.11",
     }
 
 
@@ -293,13 +297,29 @@ def _merge_and_sanitize(loaded: Any, now: datetime | None = None) -> dict[str, A
 
 
 def _load_json(path: Path, fallback: Any) -> Any:
-    if not path.exists():
-        return fallback
-    try:
-        with path.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
-    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
-        return fallback
+    """Load JSON with thread-safe (resolved_path, mtime_ns, size) cache.
+
+    Callers treat loaded catalog data as read-only; returns a shallow copy of
+    top-level containers to prevent accidental container mutation without the
+    CPU cost of deep-copying large catalogs on every request.
+    """
+    with _LOCK:
+        try:
+            resolved = path.resolve()
+            st = resolved.stat()
+        except OSError:
+            return fallback
+        cached = _JSON_CACHE.get(resolved)
+        if cached is not None and cached[0] == st.st_mtime_ns and cached[1] == st.st_size:
+            data = cached[2]
+            return data.copy() if isinstance(data, (list, dict)) else data
+        try:
+            with resolved.open("r", encoding="utf-8") as fh:
+                parsed = json.load(fh)
+        except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+            return fallback
+        _JSON_CACHE[resolved] = (st.st_mtime_ns, st.st_size, parsed)
+        return parsed.copy() if isinstance(parsed, (list, dict)) else parsed
 
 
 def load_creatures() -> list[dict[str, Any]]:
@@ -331,23 +351,43 @@ def load_all_creatures(state: dict[str, Any] | None = None) -> list[dict[str, An
 
 
 def _save_state_unlocked(state: dict[str, Any]) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    global _STATE_CACHE_KEY, _STATE_CACHE_VAL
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = STATE_PATH.with_suffix(".tmp")
     with tmp_path.open("w", encoding="utf-8") as fh:
         json.dump(state, fh, ensure_ascii=False, indent=2)
     tmp_path.replace(STATE_PATH)
+    try:
+        st = STATE_PATH.stat()
+        current_key = compute_reset_key()
+        if state.get("last_reset_key") == current_key:
+            _STATE_CACHE_KEY = (STATE_PATH.resolve(), st.st_mtime_ns, st.st_size, current_key)
+            _STATE_CACHE_VAL = copy.deepcopy(state)
+        else:
+            _STATE_CACHE_KEY = None
+            _STATE_CACHE_VAL = None
+    except OSError:
+        _STATE_CACHE_KEY = None
+        _STATE_CACHE_VAL = None
 
 
 def load_state() -> dict[str, Any]:
+    global _STATE_CACHE_KEY, _STATE_CACHE_VAL
     with _LOCK:
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        if not STATE_PATH.exists():
+        reset_key = compute_reset_key()
+        try:
+            resolved = STATE_PATH.resolve()
+            st = STATE_PATH.stat()
+        except OSError:
             state = default_state()
             _save_state_unlocked(state)
-            return state
+            return copy.deepcopy(state)
+        cache_key = (resolved, st.st_mtime_ns, st.st_size, reset_key)
+        if _STATE_CACHE_KEY == cache_key and _STATE_CACHE_VAL is not None:
+            return copy.deepcopy(_STATE_CACHE_VAL)
         corrupted = False
         try:
-            with STATE_PATH.open("r", encoding="utf-8") as fh:
+            with resolved.open("r", encoding="utf-8") as fh:
                 loaded = json.load(fh)
             if not isinstance(loaded, dict):
                 corrupted = True
@@ -357,8 +397,11 @@ def load_state() -> dict[str, Any]:
             loaded = {}
         merged = _merge_and_sanitize(loaded)
         merged, was_reset = check_and_apply_daily_reset(merged)
-        if was_reset or corrupted or not STATE_PATH.exists():
+        if was_reset or corrupted:
             _save_state_unlocked(merged)
+        else:
+            _STATE_CACHE_KEY = cache_key
+            _STATE_CACHE_VAL = copy.deepcopy(merged)
         return merged
 
 
@@ -374,16 +417,25 @@ def update_state(patch: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(patch, dict):
         return load_state()
     with _LOCK:
-        if STATE_PATH.exists():
-            try:
-                with STATE_PATH.open("r", encoding="utf-8") as fh:
-                    raw = json.load(fh)
-            except (json.JSONDecodeError, OSError, UnicodeDecodeError):
-                raw = {}
-        else:
-            raw = {}
-        state = _merge_and_sanitize(raw)
-        state, _ = check_and_apply_daily_reset(state)
+        reset_key = compute_reset_key()
+        state: dict[str, Any] | None = None
+        try:
+            resolved = STATE_PATH.resolve()
+            st = STATE_PATH.stat()
+            cache_key = (resolved, st.st_mtime_ns, st.st_size, reset_key)
+            if _STATE_CACHE_KEY == cache_key and _STATE_CACHE_VAL is not None:
+                state = copy.deepcopy(_STATE_CACHE_VAL)
+            else:
+                try:
+                    with resolved.open("r", encoding="utf-8") as fh:
+                        raw = json.load(fh)
+                except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+                    raw = {}
+                state = _merge_and_sanitize(raw)
+                state, _ = check_and_apply_daily_reset(state)
+        except OSError:
+            state = _merge_and_sanitize({})
+            state, _ = check_and_apply_daily_reset(state)
 
         for key, value in patch.items():
             if key == "dailies" and isinstance(value, dict):

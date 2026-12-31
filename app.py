@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 import ctypes
 import ctypes.wintypes as wintypes
+import gc
+import hashlib
 import json
 import mimetypes
 import os
@@ -24,7 +26,7 @@ import scanner
 import storage
 import updater
 
-APP_VERSION = "0.6.2"
+APP_VERSION = "0.6.3"
 APP_TITLE = "Petit Planet Hub"
 APP_USER_MODEL_ID = "TommyInkz.PetitPlanetHub"
 BASE_DIR = Path(__file__).resolve().parent
@@ -70,8 +72,19 @@ SW_HIDE = 0
 SW_SHOWNOACTIVATE = 4
 SW_SHOW = 5
 GAME_EXE_NAME = "PetitPlanet.exe"
-FOCUS_POLL_INTERVAL_SEC = 0.45
+FOCUS_POLL_INTERVAL_SEC = 0.65
+GAME_RUNNING_CACHE_TTL_SEC = 4.0
+AUTO_NEIGHBOR_POLL_INTERVAL_SEC = 2.5
 AUTO_HIDE_CACHE_TTL_SEC = 2.0
+TRIM_WORKING_SET_INTERVAL_SEC = 30.0
+WEBVIEW2_LEAN_ARGS = (
+    "--disable-extensions "
+    "--disable-background-networking "
+    "--disable-sync "
+    "--disable-component-update "
+    "--disable-features=Translate,OptimizationHints,MediaRouter "
+    "--js-flags=--max-old-space-size=96"
+)
 MONITOR_DEFAULTTONEAREST = 2
 _DESKTOP_SHELL_CLASSES = frozenset({"Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"})
 TH32CS_SNAPPROCESS = 0x00000002
@@ -97,6 +110,67 @@ PM_NOREMOVE = 0x0000
 
 HOTKEY_ID_TOGGLE_PILL = 1
 HOTKEY_ID_SCAN_NEIGHBOR = 2
+
+
+_trim_lock = threading.Lock()
+_last_trim_ts: float | None = None
+
+
+def _trim_working_set(*, force: bool = False) -> bool:
+    """Run gc.collect() + Windows EmptyWorkingSet, throttled to at most once per 30s."""
+    global _last_trim_ts
+    now = time.monotonic()
+    with _trim_lock:
+        if (
+            not force
+            and _last_trim_ts is not None
+            and (now - _last_trim_ts) < TRIM_WORKING_SET_INTERVAL_SEC
+        ):
+            return False
+        _last_trim_ts = now
+    try:
+        gc.collect()
+    except Exception:
+        pass
+    if sys.platform == "win32":
+        try:
+            k32 = ctypes.windll.kernel32
+            k32.GetCurrentProcess.argtypes = []
+            k32.GetCurrentProcess.restype = wintypes.HANDLE
+            proc = k32.GetCurrentProcess()
+            if hasattr(k32, "K32EmptyWorkingSet"):
+                k32.K32EmptyWorkingSet.argtypes = [wintypes.HANDLE]
+                k32.K32EmptyWorkingSet.restype = wintypes.BOOL
+                k32.K32EmptyWorkingSet(proc)
+            else:
+                psapi = ctypes.windll.psapi
+                psapi.EmptyWorkingSet.argtypes = [wintypes.HANDLE]
+                psapi.EmptyWorkingSet.restype = wintypes.BOOL
+                psapi.EmptyWorkingSet(proc)
+        except Exception:
+            pass
+    return True
+
+
+def _trim_working_set_async() -> None:
+    threading.Thread(target=_trim_working_set, daemon=True).start()
+
+
+def _etag_matches(header_val: str | None, etag: str) -> bool:
+    if not header_val:
+        return False
+    target = etag.strip()
+    if target.startswith("W/"):
+        target = target[2:].strip()
+    for part in header_val.split(","):
+        candidate = part.strip()
+        if candidate == "*":
+            return True
+        if candidate.startswith("W/"):
+            candidate = candidate[2:].strip()
+        if candidate == target:
+            return True
+    return False
 
 
 def _is_valid_wiki_url(url: str) -> tuple[bool, str]:
@@ -521,6 +595,8 @@ class HubController:
                 "opacity": applied["opacity"],
             },
         )
+        if new_mode:
+            _trim_working_set_async()
         return {
             "ok": True,
             "pill_mode": new_mode,
@@ -773,6 +849,9 @@ class HubController:
         want_hide = bool(hidden)
         with self._lock:
             self.auto_hidden = want_hide
+        self.emit_event("visibility", {"hidden": want_hide})
+        if want_hide:
+            _trim_working_set_async()
         if self.headless or self.window is None:
             return
         opacity = self.current_target_opacity()
@@ -913,14 +992,39 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
             self.wfile.write(body)
 
         def _send_bytes(
-            self, status: int, content_type: str, body: bytes, cache_control: str = "no-store"
+            self,
+            status: int,
+            content_type: str,
+            body: bytes,
+            cache_control: str = "no-store",
+            etag: str | None = None,
         ) -> None:
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", cache_control)
+            if etag:
+                self.send_header("ETag", etag)
+            if self.close_connection:
+                self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(body)
+
+        def _send_not_modified(self, etag: str, cache_control: str) -> None:
+            self.send_response(HTTPStatus.NOT_MODIFIED)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cache_control)
+            if self.close_connection:
+                self.send_header("Connection", "close")
+            self.end_headers()
+
+        def _send_cached_image(self, content_type: str, body: bytes) -> None:
+            etag = f'"{hashlib.sha1(body).hexdigest()[:16]}"'
+            cache_control = "public, max-age=604800, immutable"
+            if _etag_matches(self.headers.get("If-None-Match"), etag):
+                self._send_not_modified(etag, cache_control)
+                return
+            self._send_bytes(HTTPStatus.OK, content_type, body, cache_control=cache_control, etag=etag)
 
         def _read_json_body(
             self, max_bytes: int = 16 * 1024 * 1024
@@ -968,7 +1072,27 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
                 ctype = "application/javascript; charset=utf-8"
             elif ctype.startswith("text/") and "charset=" not in ctype:
                 ctype = f"{ctype}; charset=utf-8"
-            self._send_bytes(HTTPStatus.OK, ctype, candidate.read_bytes())
+            try:
+                st = candidate.stat()
+            except OSError:
+                self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "Não encontrado."})
+                return
+            etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+            cache_control = (
+                "public, max-age=3600"
+                if clean_path.lower() in ("/icon.png", "/app.ico")
+                else "no-cache"
+            )
+            if _etag_matches(self.headers.get("If-None-Match"), etag):
+                self._send_not_modified(etag, cache_control)
+                return
+            self._send_bytes(
+                HTTPStatus.OK,
+                ctype,
+                candidate.read_bytes(),
+                cache_control=cache_control,
+                etag=etag,
+            )
 
         def do_GET(self) -> None:
             parsed_url = urllib.parse.urlparse(self.path)
@@ -1036,15 +1160,15 @@ def make_handler_class(controller: HubController) -> type[BaseHTTPRequestHandler
                 if direct_url and image_resolver._is_allowed_image_url(direct_url):
                     hit = image_resolver._download_and_resize(direct_url)
                     if hit:
-                        self._send_bytes(HTTPStatus.OK, hit[1], hit[0], "public, max-age=86400")
+                        self._send_cached_image(hit[1], hit[0])
                         return
                 if not name:
                     body, mime = image_resolver.make_fallback_svg(kind, "?")
-                    self._send_bytes(HTTPStatus.OK, mime, body, "public, max-age=86400")
+                    self._send_cached_image(mime, body)
                     return
                 fallbacks = [x.strip() for x in alt.split("|") if x.strip()] if alt else None
                 body, mime = image_resolver.resolve_image(kind, name, fallbacks)
-                self._send_bytes(HTTPStatus.OK, mime, body, "public, max-age=86400")
+                self._send_cached_image(mime, body)
                 return
 
             if path == "/api/update/check":
@@ -1292,12 +1416,28 @@ def _safe_hotkey_neighbor_scan(controller: HubController) -> None:
 
 def _focus_visibility_loop(controller: HubController) -> None:
     """Auto-hide Hub when Alt+Tabbing away from PetitPlanet.exe or another fullscreen app is active."""
+    cached_game_running = False
+    game_running_checked_at: float | None = None
     while not controller.stop_event.wait(FOCUS_POLL_INTERVAL_SEC):
         try:
             auto_hide_enabled = controller.get_auto_hide_enabled()
             fg_kind = controller.get_foreground_kind()
-            game_running = (fg_kind == "game") or is_game_running(GAME_EXE_NAME)
-            other_fullscreen = (fg_kind == "other") and controller.is_foreground_fullscreen_other()
+            now = time.monotonic()
+            if fg_kind == "game":
+                cached_game_running = True
+                game_running_checked_at = now
+            elif (
+                game_running_checked_at is None
+                or (now - game_running_checked_at) >= GAME_RUNNING_CACHE_TTL_SEC
+            ):
+                cached_game_running = is_game_running(GAME_EXE_NAME)
+                game_running_checked_at = now
+            game_running = cached_game_running
+            other_fullscreen = (
+                (fg_kind == "other")
+                and (not controller.auto_hidden)
+                and controller.is_foreground_fullscreen_other()
+            )
             action = controller.evaluate_focus_visibility(
                 fg_kind,
                 game_running,
@@ -1317,13 +1457,17 @@ def _auto_neighbor_watcher_loop(controller: HubController) -> None:
     last_neighbor_id: str | None = None
     last_emit_ts = 0.0
 
-    while not controller.stop_event.wait(2.0):
+    while not controller.stop_event.wait(AUTO_NEIGHBOR_POLL_INTERVAL_SEC):
+        pil_img = None
         try:
-            state = storage.load_state()
-            if not state.get("auto_neighbor_watch", True):
+            if controller.auto_hidden:
                 prev_sig = None
                 continue
-            if not scanner.is_process_foreground("PetitPlanet.exe"):
+            if not scanner.is_process_foreground(GAME_EXE_NAME):
+                prev_sig = None
+                continue
+            state = storage.load_state()
+            if not state.get("auto_neighbor_watch", True):
                 prev_sig = None
                 continue
 
@@ -1346,6 +1490,12 @@ def _auto_neighbor_watcher_loop(controller: HubController) -> None:
                 controller.emit_event("neighbor_detected", {"source": "auto_watcher", **result})
         except Exception:
             continue
+        finally:
+            if pil_img is not None:
+                try:
+                    pil_img.close()
+                except Exception:
+                    pass
 
 
 def _shutdown_background(controller: HubController, httpd: ThreadingHTTPServer) -> None:
@@ -1405,6 +1555,7 @@ def main(argv: list[str] | None = None) -> int:
             _shutdown_background(controller, httpd)
         return 0
 
+    os.environ.setdefault("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", WEBVIEW2_LEAN_ARGS)
     import webview
 
     state = storage.load_state()

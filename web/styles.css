@@ -535,6 +535,9 @@ body.is-pill.is-neighbor-card .pill-neighbor-card { display: flex !important; }
   padding: 8px 11px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 58px;
+  contain: layout style;
   transition: background 120ms var(--ease-micro), opacity 180ms var(--ease-micro);
 }
 .item-row:last-child { border-bottom: none; }
@@ -749,6 +752,7 @@ body.is-pill.is-neighbor-card .pill-neighbor-card { display: flex !important; }
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: hidden;
+  contain: layout style;
   box-shadow: var(--shadow-soft);
 }
 .album-head {
@@ -824,6 +828,9 @@ body.is-pill.is-neighbor-card .pill-neighbor-card { display: flex !important; }
   border: 1.5px solid var(--r-common-border);
   cursor: pointer;
   text-align: center;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 116px;
+  contain: layout style;
   transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-micro), opacity 180ms var(--ease-micro);
 }
 .tile:hover { transform: translateY(-1px); }
@@ -1665,6 +1672,8 @@ kbd {
 .detail-photo-frame {
   transform: perspective(420px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
+}
+.detail-photo-frame:hover {
   will-change: transform;
 }
 .detail-pin-btn {
@@ -2434,6 +2443,7 @@ body.theme-dark .toast {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  contain: layout style;
 }
 .recipe-card.is-highlight {
   background: var(--r-legend-bg);
@@ -2630,9 +2640,12 @@ body.theme-dark .detail-hero::after {
     radial-gradient(circle at 67% 32%, rgba(255, 244, 204, 0.38) 0 1.1px, transparent 1.7px),
     radial-gradient(circle at 86% 22%, rgba(220, 232, 255, 0.30) 0 0.9px, transparent 1.5px),
     radial-gradient(circle at 52% 68%, rgba(255, 248, 224, 0.22) 0 0.9px, transparent 1.4px);
+  opacity: 0.72;
+  z-index: 0;
+}
+body.theme-dark #detail-sheet:not([hidden]) .detail-hero::after {
   animation: starTwinkle 5.8s ease-in-out infinite alternate;
   opacity: 0.7;
-  z-index: 0;
 }
 body.theme-dark .topbar > * {
   position: relative;
@@ -2926,4 +2939,14 @@ body.theme-dark .islet-lock-badge {
   background: rgba(244, 198, 83, 0.14);
   border-color: rgba(244, 198, 83, 0.34);
   color: #F7D47A;
+}
+
+/* Zero Idle GPU Burn: pause all CSS animations when hidden or collapsed to pill */
+body.is-hidden *,
+body.is-hidden *::before,
+body.is-hidden *::after,
+body.is-pill #app-shell *,
+body.is-pill #app-shell *::before,
+body.is-pill #app-shell *::after {
+  animation-play-state: paused !important;
 }

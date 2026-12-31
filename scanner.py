@@ -13,14 +13,6 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-try:
-    import cv2  # type: ignore
-except ImportError:
-    cv2 = None  # type: ignore
-try:
-    import numpy as np  # type: ignore
-except ImportError:
-    np = None  # type: ignore
 from PIL import Image, ImageGrab
 
 _DPI_INITIALIZED = False
@@ -536,8 +528,13 @@ def _match_entries(
 
 
 def _analyze_tile_saturation(image_path: str) -> dict[str, int]:
-    if cv2 is None or np is None:
-        raise RuntimeError("opencv-python/numpy não instalados (recurso legado desativado).")
+    try:
+        import cv2  # type: ignore
+        import numpy as np  # type: ignore
+    except ImportError as exc:
+        raise RuntimeError(
+            "opencv-python/numpy não instalados (recurso legado desativado)."
+        ) from exc
     data = np.fromfile(image_path, dtype=np.uint8)
     img = cv2.imdecode(data, cv2.IMREAD_COLOR)
     if img is None:
@@ -763,21 +760,23 @@ def capture_dialogue_roi_image(
             img = None
     if img is None:
         img = ImageGrab.grab()
-    w, h = img.size
-    x0_f, y0_f, x1_f, y1_f = crop_box
-    x0 = max(0, min(w - 1, int(round(w * x0_f))))
-    y0 = max(0, min(h - 1, int(round(h * y0_f))))
-    x1 = max(x0 + 1, min(w, int(round(w * x1_f))))
-    y1 = max(y0 + 1, min(h, int(round(h * y1_f))))
-    return img.crop((x0, y0, x1, y1))
+    try:
+        w, h = img.size
+        x0_f, y0_f, x1_f, y1_f = crop_box
+        x0 = max(0, min(w - 1, int(round(w * x0_f))))
+        y0 = max(0, min(h - 1, int(round(h * y0_f))))
+        x1 = max(x0 + 1, min(w, int(round(w * x1_f))))
+        y1 = max(y0 + 1, min(h, int(round(h * y1_f))))
+        return img.crop((x0, y0, x1, y1))
+    finally:
+        img.close()
 
 
-def compute_roi_signature(pil_img: Image.Image) -> Any:
+def compute_roi_signature(pil_img: Image.Image) -> bytes:
     resampling = getattr(getattr(Image, "Resampling", Image), "BILINEAR")
-    thumb = pil_img.convert("L").resize((128, 32), resample=resampling)
-    if np is not None:
-        return np.asarray(thumb, dtype=np.uint8)
-    return thumb.tobytes()
+    with pil_img.convert("L") as gray:
+        with gray.resize((128, 32), resample=resampling) as thumb:
+            return thumb.tobytes()
 
 
 def roi_changed(
@@ -787,7 +786,9 @@ def roi_changed(
 ) -> bool:
     if prev_sig is None or curr_sig is None:
         return True
-    if np is not None and hasattr(prev_sig, "shape") and hasattr(curr_sig, "shape"):
+    if hasattr(prev_sig, "shape") and hasattr(curr_sig, "shape"):
+        import numpy as np  # type: ignore
+
         if prev_sig.shape != curr_sig.shape:
             return True
         diff = np.abs(prev_sig.astype(np.int16) - curr_sig.astype(np.int16))
@@ -835,8 +836,8 @@ def capture_screen_to_temp(save_dir: str | None = None) -> str:
     ) as tmp:
         out_path = tmp.name
     try:
-        img = ImageGrab.grab()
-        img.save(out_path, format="PNG")
+        with ImageGrab.grab() as img:
+            img.save(out_path, format="PNG")
     except Exception:
         safe_unlink(out_path)
         raise

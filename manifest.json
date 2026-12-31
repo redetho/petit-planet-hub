@@ -1,8 +1,8 @@
 {
   "app_name": "Petit Planet Hub",
-  "app_version": "0.6.2",
-  "data_version": "2026.12.30.10",
-  "updated_at": "2026-12-30T22:47:07",
+  "app_version": "0.6.3",
+  "data_version": "2026.12.30.11",
+  "updated_at": "2026-12-30T23:24:15",
   "notes": "Atualização do Petit Planet Hub.",
   "files": {
     "data/creatures.json": {
@@ -26,18 +26,18 @@
       "kind": "data"
     },
     "web/index.html": {
-      "sha256": "00591eaed6d4a59a0ed86d22d0f14f9757eb747166cfd98355cc9f38308ddbf4",
+      "sha256": "d92608a22e6013e5ea4f4889a1595cc60662bff32d8d0d717d6e13ad6df1425e",
       "size": 9898,
       "kind": "app"
     },
     "web/styles.css": {
-      "sha256": "352960e252b1a2b811e7bb4e78103fc7ef7f8167f6d0613f3d0c2bb0f8051b39",
-      "size": 75658,
+      "sha256": "ec194577d417380d49eea408a51658624d1e39f1ed112b62e4f57cd9a555a2d6",
+      "size": 76294,
       "kind": "app"
     },
     "web/app.js": {
-      "sha256": "896721725d96b4e287d000b21a35a4d3e30155693620766c200ddc2905423057",
-      "size": 109994,
+      "sha256": "cb2f3e53e55e6c4962766959acadf268932c48e9b6a46db3c6e2b88eb50f1ac3",
+      "size": 112092,
       "kind": "app"
     },
     "web/icon.png": {
@@ -51,23 +51,23 @@
       "kind": "app"
     },
     "app.py": {
-      "sha256": "0310b862e4b74859a72f66627d64e961ca62f91ceecae2605c75c0dcdc2965a4",
-      "size": 59254,
+      "sha256": "3682bd47001466c2c3c431e5f430b95e58871082ceae319d3877887dbaff06fd",
+      "size": 64425,
       "kind": "app"
     },
     "scanner.py": {
-      "sha256": "54efb15e213d3f3003c66926f99fd69cfb34c3be82b6102f91a040be51921dad",
-      "size": 30308,
+      "sha256": "2ab9ecb0c2360c67c77d89dba5e510a068b5dabafd81cb7d5dbcac06bfef116e",
+      "size": 30320,
       "kind": "app"
     },
     "storage.py": {
-      "sha256": "ccd7143678b909484673e3ae305756a975f334ac882b83140240ad4d2f246e9a",
-      "size": 18408,
+      "sha256": "41163e8e7a6978fe62b49a0547c49b807f4bd2eeca23d6bdce742fabf9ed2268",
+      "size": 20798,
       "kind": "app"
     },
     "image_resolver.py": {
-      "sha256": "39ea01eaa63fbdb2fa32fd240fbc3c14240135fe2197965825aca9509f3ac5c6",
-      "size": 17126,
+      "sha256": "43e7e68bd26c6cc5c683489626c59113872b6a6ea2a138528342fdf9b43f3d8f",
+      "size": 17691,
       "kind": "app"
     },
     "updater.py": {
@@ -76,8 +76,8 @@
       "kind": "app"
     },
     "game_watcher.pyw": {
-      "sha256": "64192006eb75288a8324586d634819d3a1583857b2cc0a383bae6ac015176894",
-      "size": 11387,
+      "sha256": "d14812adfc0c9a9c6575f8ad12be69406c39c9a42835e9614d73bb00873b1edc",
+      "size": 11548,
       "kind": "app"
     }
   }

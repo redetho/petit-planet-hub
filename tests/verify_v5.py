@@ -25,8 +25,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import app as hub_app
+import scanner
 import storage
 import updater
+
+# Lazy-import check: heavy CV/NumPy libraries must NOT be imported at startup
+assert "cv2" not in sys.modules and "numpy" not in sys.modules, (
+    f"Heavy modules eagerly imported at startup: cv2={'cv2' in sys.modules}, numpy={'numpy' in sys.modules}"
+)
 
 DATA_DIR = ROOT / "data"
 WEB_DIR = ROOT / "web"
@@ -341,13 +347,15 @@ def test_storage_reset_and_defaults() -> str:
     assert "glenn_hot_pick" not in defaults.get("dailies", {})
     assert "glenn_hot_pick" not in storage.DAILY_TASK_IDS
 
-    # Isolated temp-dir persistence test (never touches real user_state.json)
+    # Isolated temp-dir persistence + cache invalidation test (never touches real user_state.json)
     orig_data_dir = storage.DATA_DIR
     orig_state_path = storage.STATE_PATH
     with tempfile.TemporaryDirectory(prefix="pph_storage_test_") as td:
         tmp_dir = Path(td)
+        tmp_a = tmp_dir / "user_state.json"
+        tmp_b = tmp_dir / "user_state_b.json"
         storage.DATA_DIR = tmp_dir
-        storage.STATE_PATH = tmp_dir / "user_state.json"
+        storage.STATE_PATH = tmp_a
         try:
             loaded = storage.load_state()
             assert storage.STATE_PATH.is_file()
@@ -358,11 +366,35 @@ def test_storage_reset_and_defaults() -> str:
             reloaded = storage.load_state()
             assert reloaded["auto_hide_on_alt_tab"] is False
             assert reloaded["dough_current"] == 1234
+
+            # External edit detection (bump size + mtime_ns)
+            ext_data = json.loads(tmp_a.read_text(encoding="utf-8"))
+            ext_data["dough_current"] = 987654
+            tmp_a.write_text(json.dumps(ext_data, indent=2), encoding="utf-8")
+            st_a = tmp_a.stat()
+            os.utime(tmp_a, ns=(st_a.st_atime_ns, st_a.st_mtime_ns + 1_000_000))
+            after_ext = storage.load_state()
+            assert after_ext["dough_current"] == 987654, (
+                f"load_state cache failed to detect external edit: {after_ext['dough_current']}"
+            )
+
+            # Isolated STATE_PATH swap detection
+            storage.STATE_PATH = tmp_b
+            swapped = storage.load_state()
+            assert swapped["dough_current"] == 0, (
+                f"load_state cache leaked across STATE_PATH swap: {swapped['dough_current']}"
+            )
+            storage.update_state({"dough_current": 555})
+            storage.STATE_PATH = tmp_a
+            back_to_a = storage.load_state()
+            assert back_to_a["dough_current"] == 987654, (
+                f"load_state cache leaked back into tmp_a: {back_to_a['dough_current']}"
+            )
         finally:
             storage.DATA_DIR = orig_data_dir
             storage.STATE_PATH = orig_state_path
 
-    return "RESET_HOUR=8, 07:59 keeps / 08:00 resets dailies+custom+gifts, defaults OK, isolated temp I/O OK"
+    return "RESET_HOUR=8, 07:59 keeps / 08:00 resets dailies+custom+gifts, defaults OK, isolated temp I/O + cache invalidation OK"
 
 
 def test_real_user_state_integrity() -> str:
@@ -379,7 +411,10 @@ def test_real_user_state_integrity() -> str:
 
 
 def test_app_constants_and_focus_matrix() -> str:
-    assert hub_app.APP_VERSION == "0.6.2", f"Expected APP_VERSION=0.6.2, got {hub_app.APP_VERSION}"
+    assert "cv2" not in sys.modules and "numpy" not in sys.modules, (
+        "cv2/numpy leaked into sys.modules before any legacy call"
+    )
+    assert hub_app.APP_VERSION == "0.6.3", f"Expected APP_VERSION=0.6.3, got {hub_app.APP_VERSION}"
     assert hub_app.PILL_SIZE == (212, 42), f"Expected PILL_SIZE=(212, 42), got {hub_app.PILL_SIZE}"
     app_src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "easy_drag=False" in app_src, "easy_drag=False not found in app.py"
@@ -449,7 +484,7 @@ def test_app_constants_and_focus_matrix() -> str:
                                 )
                             assert ctrl.manual_open == manual_open
 
-    return f"APP_VERSION=0.6.2, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs OK, {checked}/48 focus cases OK"
+    return f"APP_VERSION=0.6.3, lazy cv2/numpy OK, easy_drag=False, AppUserModelID OK, PILL_SIZE=(212,42), strict exe+fs OK, {checked}/48 focus cases OK"
 
 
 def test_headless_server_and_rss() -> str:
@@ -499,7 +534,7 @@ def test_headless_server_and_rss() -> str:
             assert code == 200, f"/api/ping status={code}"
             ping = json.loads(raw.decode("utf-8"))
             assert ping["ok"] is True
-            assert ping["version"] == "0.6.2", f"Bad version: {ping}"
+            assert ping["version"] == "0.6.3", f"Bad version: {ping}"
             for key in ("auto_hide_on_alt_tab", "manual_open", "auto_hidden"):
                 assert key in ping, f"/api/ping missing {key}"
 
@@ -594,13 +629,13 @@ def test_frontend_and_port_hygiene() -> str:
         "'transition: all' found in web/styles.css"
     )
     for token in ("fx-canvas", "opt-dark-theme", "opt-sound", "pill-extra", "guide-modal-title", "btn-theme-quick"):
-        assert token in index_html, f"v0.6.2 element '{token}' missing in web/index.html"
+        assert token in index_html, f"v0.6.3 element '{token}' missing in web/index.html"
     for token in (
         "theme-dark", "color-scheme: dark", "hunt-strip", "urgency-chip", "detail-pin-btn", "btn-repeat",
         ".biome-ocean .detail-ambient::before", "::-webkit-scrollbar", "is-recipe-link",
         "omni-cat-stats", "sort-pill", "pill-extra", "starTwinkle", "period-mood-strip",
     ):
-        assert token in styles_css, f"v0.6.2 style '{token}' missing in web/styles.css"
+        assert token in styles_css, f"v0.6.3 style '{token}' missing in web/styles.css"
     assert ".biome-ocean .ambient-layer::before" not in styles_css, (
         "Broken selector .biome-ocean .ambient-layer::before still present"
     )
@@ -609,7 +644,7 @@ def test_frontend_and_port_hygiene() -> str:
         "openRecipesModal", "btn-agora-window", "btn-agora-sort", "det-prev", "is-recipe-link",
         "SVG_HEART", "Ama (máximo vínculo)", "Gosta (alternativas fáceis)",
     ):
-        assert token in app_js, f"v0.6.2 feature '{token}' missing in web/app.js"
+        assert token in app_js, f"v0.6.3 feature '{token}' missing in web/app.js"
     nbs = json.loads((DATA_DIR / "neighbors.json").read_text(encoding="utf-8"))
     nb_map = {n["id"]: n for n in nbs}
     core_nbs = ("yunguo", "isaki", "msafiri", "dorjelang", "manna", "harpeno", "tika", "heyu", "medowlyn", "rebella")
@@ -659,9 +694,9 @@ def test_manifest_rebuild_and_hashes() -> str:
             str(ROOT / "updater.py"),
             "--build-manifest",
             "--app-version",
-            "0.6.2",
+            "0.6.3",
             "--data-version",
-            "2026.12.30.10",
+            "2026.12.30.11",
         ],
         capture_output=True,
         text=True,
@@ -671,8 +706,8 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert res.returncode == 0, f"updater.py failed ({res.returncode}): {res.stderr}"
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assert manifest.get("app_version") == "0.6.2"
-    assert manifest.get("data_version") == "2026.12.30.10"
+    assert manifest.get("app_version") == "0.6.3"
+    assert manifest.get("data_version") == "2026.12.30.11"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -687,7 +722,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.10)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.3, data=2026.12.30.11)"
 
 
 def main() -> int:

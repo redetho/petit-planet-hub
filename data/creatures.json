@@ -21,7 +21,8 @@
     "tip": "Vara • Lago da Montanha · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/obscure-pufferfish.webp",
     "game_id": 41083,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "fish_goldfish",
@@ -45,7 +46,8 @@
     "tip": "Vara • Rio · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/goldfish.webp",
     "game_id": 41084,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "fish_yellowfin_seabream",
@@ -69,7 +71,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/yellowfin-seabream.webp",
     "game_id": 41303,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "fish_cherry_salmon",
@@ -93,7 +96,8 @@
     "tip": "Vara • Base da Cachoeira · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/cherry-salmon.webp",
     "game_id": 41080,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "fish_zebrafish",
@@ -117,7 +121,8 @@
     "tip": "Vara • Rio · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/zebrafish.webp",
     "game_id": 41081,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "fish_rainbow_shiner",
@@ -141,7 +146,8 @@
     "tip": "Vara • Lago da Montanha · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/rainbow-shiner.webp",
     "game_id": 41086,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "fish_silver_pacu",
@@ -166,7 +172,8 @@
     "tip": "Vara • Rio · Sombra média · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/silver-pacu.webp",
     "game_id": 41087,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "fish_gold_leopard_dojo_loach",
@@ -191,7 +198,8 @@
     "tip": "Vara • Rio · Sombra média · Hexia · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/gold-leopard-dojo-loach.webp",
     "game_id": 41088,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "fish_cod",
@@ -215,7 +223,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/cod.webp",
     "game_id": 41298,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "fish_tiger_puffer",
@@ -240,7 +249,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Hexia · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/tiger-puffer.webp",
     "game_id": 41299,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "fish_smallscale_toothfish",
@@ -265,7 +275,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/smallscale-toothfish.webp",
     "game_id": 41301,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "fish_red_stingray",
@@ -292,7 +303,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-stingray.webp",
     "game_id": 41304,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "fish_snowflake_moray",
@@ -316,7 +328,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/snowflake-moray.webp",
     "game_id": 41305,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "fish_leopard_coral_grouper",
@@ -343,7 +356,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/leopard-coral-grouper.webp",
     "game_id": 41309,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "fish_kaluga",
@@ -368,7 +382,8 @@
     "tip": "Vara • Lago da Planície · Sombra grande · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/kaluga.webp",
     "game_id": 41077,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "fish_arapaima",
@@ -393,7 +408,8 @@
     "tip": "Vara • Rio · Sombra grande · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/arapaima.webp",
     "game_id": 41079,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "fish_alligator_gar",
@@ -417,7 +433,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/alligator-gar.webp",
     "game_id": 41085,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "fish_orangeback_fairy_wrasse",
@@ -442,7 +459,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/orangeback-fairy-wrasse.webp",
     "game_id": 41300,
-    "album_order": 18
+    "album_order": 18,
+    "is_islet": false
   },
   {
     "id": "fish_seagrass_wrasse",
@@ -467,7 +485,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Taffeh · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/seagrass-wrasse.webp",
     "game_id": 41302,
-    "album_order": 19
+    "album_order": 19,
+    "is_islet": false
   },
   {
     "id": "fish_ocean_sunfish",
@@ -491,7 +510,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/ocean-sunfish.webp",
     "game_id": 41307,
-    "album_order": 20
+    "album_order": 20,
+    "is_islet": false
   },
   {
     "id": "fish_golden_threadfin_bream",
@@ -508,7 +528,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 16,
     "size": "16-32 cm",
     "shadow": "Média",
@@ -518,7 +538,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/golden-threadfin-bream.webp",
     "game_id": 41251,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_silver_pomfret",
@@ -535,7 +556,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 16,
     "size": "20-40 cm",
     "shadow": "Média",
@@ -545,7 +566,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/silver-pomfret.webp",
     "game_id": 41254,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_sardine",
@@ -562,7 +584,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 15,
     "size": "3-5 cm",
     "shadow": "Pequena",
@@ -572,7 +594,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/sardine.webp",
     "game_id": 41263,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_bay_salmon",
@@ -589,7 +612,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 14,
     "size": "36-72 cm",
     "shadow": "Grande",
@@ -599,7 +622,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bay-salmon.webp",
     "game_id": 41270,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_milkfish",
@@ -616,7 +640,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 16,
     "size": "12-24 cm",
     "shadow": "Média",
@@ -626,7 +650,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/milkfish.webp",
     "game_id": 41286,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_regal_tang",
@@ -643,7 +668,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 44,
     "size": "8-16 cm",
     "shadow": "Média",
@@ -653,7 +678,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/regal-tang.webp",
     "game_id": 41256,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_blue_blanquillo",
@@ -670,7 +696,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 31,
     "size": "20-40 cm",
     "shadow": "Média",
@@ -680,7 +706,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blue-blanquillo.webp",
     "game_id": 41258,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_emperor_angelfish",
@@ -697,7 +724,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 37,
     "size": "20-40 cm",
     "shadow": "Média",
@@ -707,7 +734,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/emperor-angelfish.webp",
     "game_id": 41261,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_large_yellow_croaker",
@@ -724,7 +752,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 38,
     "size": "36-72 cm",
     "shadow": "Grande",
@@ -734,7 +762,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/large-yellow-croaker.webp",
     "game_id": 41262,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": true
   },
   {
     "id": "fish_yellow_boxfish",
@@ -751,7 +780,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 38,
     "size": "6-10 cm",
     "shadow": "",
@@ -761,7 +790,8 @@
     "tip": "Vara • Águas Costeiras · Chuva · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/yellow-boxfish.webp",
     "game_id": 41285,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": true
   },
   {
     "id": "fish_clownfish",
@@ -778,7 +808,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 36,
     "size": "1.50-2.50 cm",
     "shadow": "",
@@ -788,7 +818,8 @@
     "tip": "Vara • Águas Costeiras",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/clownfish.webp",
     "game_id": 41287,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": true
   },
   {
     "id": "fish_barred_spinefoot",
@@ -805,7 +836,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 40,
     "size": "20-40 cm",
     "shadow": "Média",
@@ -815,7 +846,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/barred-spinefoot.webp",
     "game_id": 41288,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": true
   },
   {
     "id": "fish_blackspot_tuskfish",
@@ -832,7 +864,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 197,
     "size": "36-72 cm",
     "shadow": "Grande",
@@ -842,7 +874,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blackspot-tuskfish.webp",
     "game_id": 41253,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": true
   },
   {
     "id": "fish_longtail_butterfly_ray",
@@ -859,7 +892,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 177,
     "size": "75-150 cm",
     "shadow": "Grande",
@@ -869,7 +902,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/longtail-butterfly-ray.webp",
     "game_id": 41255,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": true
   },
   {
     "id": "fish_moonfish",
@@ -886,7 +920,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 189,
     "size": "110-209 cm",
     "shadow": "Grande",
@@ -896,7 +930,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/moonfish.webp",
     "game_id": 41259,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": true
   },
   {
     "id": "fish_ornate_angelfish",
@@ -913,7 +948,7 @@
       "autumn",
       "winter"
     ],
-    "region": "all",
+    "region": "islet",
     "price": 189,
     "size": "8-16 cm",
     "shadow": "Média",
@@ -923,7 +958,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/ornate-angelfish.webp",
     "game_id": 41267,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": true
   },
   {
     "id": "fish_grass_carp",
@@ -950,7 +986,8 @@
     "tip": "Vara • Rio · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/grass-carp.webp",
     "game_id": 41002,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "fish_mosquitofish",
@@ -977,7 +1014,8 @@
     "tip": "Vara • Rio · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/mosquitofish.webp",
     "game_id": 41006,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "fish_black_tilapia",
@@ -1004,7 +1042,8 @@
     "tip": "Vara • Rio · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/black-tilapia.webp",
     "game_id": 41019,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "fish_eel_loach",
@@ -1031,7 +1070,8 @@
     "tip": "Vara • Base da Cachoeira",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/eel-loach.webp",
     "game_id": 41059,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "fish_hooksnout_carp",
@@ -1058,7 +1098,8 @@
     "tip": "Vara • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/hooksnout-carp.webp",
     "game_id": 41061,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "fish_rainbow_trout",
@@ -1085,7 +1126,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/rainbow-trout.webp",
     "game_id": 41003,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "fish_red_line_torpedo_barb",
@@ -1112,7 +1154,8 @@
     "tip": "Vara • Lago da Planície · Sombra pequena · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-line-torpedo-barb.webp",
     "game_id": 41007,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "fish_bluegill",
@@ -1139,7 +1182,8 @@
     "tip": "Vara • Rio · Sombra média · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bluegill.webp",
     "game_id": 41011,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "fish_rice_fish",
@@ -1166,7 +1210,8 @@
     "tip": "Vara • Lago da Planície · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/rice-fish.webp",
     "game_id": 41013,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "fish_shadow_bass",
@@ -1193,7 +1238,8 @@
     "tip": "Vara • Rio · Sombra média · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/shadow-bass.webp",
     "game_id": 41014,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "fish_red_spotted_loach",
@@ -1220,7 +1266,8 @@
     "tip": "Vara • Lago da Montanha · Chuva · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-spotted-loach.webp",
     "game_id": 41058,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "fish_yellow_dappled_koi",
@@ -1247,7 +1294,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/yellow-dappled-koi.webp",
     "game_id": 41060,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "fish_lights_bitterling",
@@ -1274,7 +1322,8 @@
     "tip": "Vara • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/lights-bitterling.webp",
     "game_id": 41062,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "fish_red_striped_perch",
@@ -1301,7 +1350,8 @@
     "tip": "Vara • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-striped-perch.webp",
     "game_id": 41069,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "fish_spined_loach",
@@ -1328,7 +1378,8 @@
     "tip": "Vara • Rio · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/spined-loach.webp",
     "game_id": 41070,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "fish_chum_salmon",
@@ -1352,7 +1403,8 @@
     "tip": "Vara • Rio · Sombra grande · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/chum-salmon.webp",
     "game_id": 41074,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "fish_pond_smelt",
@@ -1376,7 +1428,8 @@
     "tip": "Vara • Rio · Sombra pequena · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/pond-smelt.webp",
     "game_id": 41075,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "fish_redmoon_snakehead",
@@ -1403,7 +1456,8 @@
     "tip": "Vara • Base da Cachoeira · Sombra grande · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/redmoon-snakehead.webp",
     "game_id": 41008,
-    "album_order": 18
+    "album_order": 18,
+    "is_islet": false
   },
   {
     "id": "fish_golden_rainbow_trout",
@@ -1430,7 +1484,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/golden-rainbow-trout.webp",
     "game_id": 41017,
-    "album_order": 19
+    "album_order": 19,
+    "is_islet": false
   },
   {
     "id": "fish_sockeye_salmon",
@@ -1457,7 +1512,8 @@
     "tip": "Vara • Rio · Sombra grande · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/sockeye-salmon.webp",
     "game_id": 41018,
-    "album_order": 20
+    "album_order": 20,
+    "is_islet": false
   },
   {
     "id": "fish_black_carp",
@@ -1484,7 +1540,8 @@
     "tip": "Vara • Rio · Sombra grande · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/black-carp.webp",
     "game_id": 41012,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "fish_piranha",
@@ -1511,7 +1568,8 @@
     "tip": "Vara • Rio · Sombra média · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/piranha.webp",
     "game_id": 41048,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "fish_bluelined_angelfish",
@@ -1538,7 +1596,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bluelined-angelfish.webp",
     "game_id": 41268,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "fish_anchovy",
@@ -1565,7 +1624,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/anchovy.webp",
     "game_id": 41277,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "fish_white_cloud_minnow",
@@ -1592,7 +1652,8 @@
     "tip": "Vara • Lago da Planície · Sombra pequena · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/white-cloud-minnow.webp",
     "game_id": 41015,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "fish_oscar",
@@ -1619,7 +1680,8 @@
     "tip": "Vara • Lago da Planície · Sombra média · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/oscar.webp",
     "game_id": 41050,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "fish_pink_square_anthias",
@@ -1646,7 +1708,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Hexia · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/pink-square-anthias.webp",
     "game_id": 41264,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "fish_red_hind",
@@ -1673,7 +1736,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Taffeh · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-hind.webp",
     "game_id": 41280,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "fish_pinktail_triggerfish",
@@ -1700,7 +1764,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/pinktail-triggerfish.webp",
     "game_id": 41318,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_brown_marbled_grouper",
@@ -1727,7 +1792,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/brown-marbled-grouper.webp",
     "game_id": 41319,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_king_salmon",
@@ -1754,7 +1820,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/king-salmon.webp",
     "game_id": 41320,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_orangeside_triggerfish",
@@ -1781,7 +1848,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/orangeside-triggerfish.webp",
     "game_id": 41321,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_half_and_half_chromis",
@@ -1808,7 +1876,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/half-and-half-chromis.webp",
     "game_id": 41322,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_leopard_flounder",
@@ -1835,7 +1904,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/leopard-flounder.webp",
     "game_id": 41323,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_peacock_sole",
@@ -1862,7 +1932,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/peacock-sole.webp",
     "game_id": 41324,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_bluespotted_ribbontail_ray",
@@ -1889,7 +1960,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bluespotted-ribbontail-ray.webp",
     "game_id": 41325,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_round_ribbontail_ray",
@@ -1916,7 +1988,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/round-ribbontail-ray.webp",
     "game_id": 41326,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": true
   },
   {
     "id": "fish_peacock_flounder",
@@ -1943,7 +2016,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/peacock-flounder.webp",
     "game_id": 41327,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": true
   },
   {
     "id": "fish_bluefin_tuna",
@@ -1970,7 +2044,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bluefin-tuna.webp",
     "game_id": 41328,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": true
   },
   {
     "id": "fish_sheepshead_wrasse",
@@ -1997,7 +2072,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/sheepshead-wrasse.webp",
     "game_id": 41329,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": true
   },
   {
     "id": "fish_noodlefish",
@@ -2024,7 +2100,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/noodlefish.webp",
     "game_id": 41082,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_red_garra",
@@ -2051,7 +2128,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-garra.webp",
     "game_id": 41097,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_mint_tetra",
@@ -2078,7 +2156,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/mint-tetra.webp",
     "game_id": 41098,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_burtons_mouthbrooder",
@@ -2105,7 +2184,8 @@
     "tip": "Vara • Rio · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/burtons-mouthbrooder.webp",
     "game_id": 41099,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_lyretail_killifish",
@@ -2132,7 +2212,8 @@
     "tip": "Vara • Rio · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/lyretail-killifish.webp",
     "game_id": 41100,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_redfin_pickerel",
@@ -2159,7 +2240,8 @@
     "tip": "Vara • Rio · Sombra média · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/redfin-pickerel.webp",
     "game_id": 41101,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_shiro_utsuri_koi",
@@ -2186,7 +2268,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/shiro-utsuri-koi.webp",
     "game_id": 41102,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_argus_snakehead",
@@ -2213,7 +2296,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/argus-snakehead.webp",
     "game_id": 41103,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_silver_arowana",
@@ -2240,7 +2324,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/silver-arowana.webp",
     "game_id": 41104,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": true
   },
   {
     "id": "fish_giant_freshwater_stingray",
@@ -2267,7 +2352,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/giant-freshwater-stingray.webp",
     "game_id": 41105,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": true
   },
   {
     "id": "fish_whitespotted_pike",
@@ -2294,7 +2380,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/whitespotted-pike.webp",
     "game_id": 41106,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": true
   },
   {
     "id": "fish_blackspotted_pike",
@@ -2321,7 +2408,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blackspotted-pike.webp",
     "game_id": 41107,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": true
   },
   {
     "id": "fish_sweetfish",
@@ -2346,7 +2434,8 @@
     "tip": "Vara • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/sweetfish.webp",
     "game_id": 41024,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "fish_sharpbelly",
@@ -2371,7 +2460,8 @@
     "tip": "Vara • Lago da Montanha",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/sharpbelly.webp",
     "game_id": 41067,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "fish_yellowback_demoiselle",
@@ -2396,7 +2486,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/yellowback-demoiselle.webp",
     "game_id": 41252,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "fish_target_puffer",
@@ -2421,7 +2512,8 @@
     "tip": "Vara • Rio · Sombra média · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/target-puffer.webp",
     "game_id": 41004,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "fish_golden_puffer",
@@ -2446,7 +2538,8 @@
     "tip": "Vara • Rio · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/golden-puffer.webp",
     "game_id": 41005,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "fish_fire_eel",
@@ -2471,7 +2564,8 @@
     "tip": "Vara • Lago da Planície · Sombra grande · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/fire-eel.webp",
     "game_id": 41009,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "fish_rose_danio",
@@ -2496,7 +2590,8 @@
     "tip": "Vara • Lago da Planície · Sombra pequena · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/rose-danio.webp",
     "game_id": 41010,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "fish_neon_tetra",
@@ -2521,7 +2616,8 @@
     "tip": "Vara • Rio · Sombra pequena · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/neon-tetra.webp",
     "game_id": 41049,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "fish_whitetail_dascyllus",
@@ -2546,7 +2642,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/whitetail-dascyllus.webp",
     "game_id": 41257,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "fish_golden_pinecone_fish",
@@ -2571,7 +2668,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/golden-pinecone-fish.webp",
     "game_id": 41260,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "fish_spiny_hatchetfish",
@@ -2596,7 +2694,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/spiny-hatchetfish.webp",
     "game_id": 41265,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "fish_canary_wrasse",
@@ -2621,7 +2720,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/canary-wrasse.webp",
     "game_id": 41266,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "fish_leatherjacket_fish",
@@ -2646,7 +2746,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/leatherjacket-fish.webp",
     "game_id": 41278,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "fish_taimen",
@@ -2671,7 +2772,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/taimen.webp",
     "game_id": 41016,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "fish_obscure_snakehead",
@@ -2696,7 +2798,8 @@
     "tip": "Vara • Lago da Montanha · Sombra grande · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/obscure-snakehead.webp",
     "game_id": 41051,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "fish_river_trout",
@@ -2721,7 +2824,8 @@
     "tip": "Vara • Base da Cachoeira · Sombra grande",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/river-trout.webp",
     "game_id": 41068,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "fish_peppermint_angelfish",
@@ -2746,7 +2850,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Hexia · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/peppermint-angelfish.webp",
     "game_id": 41269,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "fish_bluecheek_butterflyfish",
@@ -2771,7 +2876,8 @@
     "tip": "Vara • Águas Costeiras · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/bluecheek-butterflyfish.webp",
     "game_id": 41279,
-    "album_order": 18
+    "album_order": 18,
+    "is_islet": false
   },
   {
     "id": "fish_black_saddled_coral_grouper",
@@ -2796,7 +2902,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/black-saddled-coral-grouper.webp",
     "game_id": 41293,
-    "album_order": 19
+    "album_order": 19,
+    "is_islet": false
   },
   {
     "id": "fish_small_yellow_croaker",
@@ -2823,7 +2930,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/small-yellow-croaker.webp",
     "game_id": 41271,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_turbot",
@@ -2850,7 +2958,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/turbot.webp",
     "game_id": 41292,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_blue_trim_parrotfish",
@@ -2877,7 +2986,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blue-trim-parrotfish.webp",
     "game_id": 41272,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_red_breasted_wrasse",
@@ -2904,7 +3014,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-breasted-wrasse.webp",
     "game_id": 41273,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_royal_angelfish",
@@ -2931,7 +3042,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/royal-angelfish.webp",
     "game_id": 41274,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_leopard_whipray",
@@ -2958,7 +3070,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/leopard-whipray.webp",
     "game_id": 41275,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_giant_bluefin_tuna",
@@ -2985,7 +3098,8 @@
     "tip": "Vara • Águas Costeiras · Ilhotas · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/giant-bluefin-tuna.webp",
     "game_id": 41289,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_fairy_basslet",
@@ -3012,7 +3126,8 @@
     "tip": "Vara • Águas Costeiras · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/fairy-basslet.webp",
     "game_id": 41290,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_gray_angelfish",
@@ -3039,7 +3154,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/gray-angelfish.webp",
     "game_id": 41295,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_largetooth_flounder",
@@ -3066,7 +3182,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/largetooth-flounder.webp",
     "game_id": 41296,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_blue_tang",
@@ -3093,7 +3210,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blue-tang.webp",
     "game_id": 41276,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_four_line_wrasse",
@@ -3120,7 +3238,8 @@
     "tip": "Vara • Águas Costeiras · Sombra pequena · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/four-line-wrasse.webp",
     "game_id": 41281,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_unicorn_sole",
@@ -3147,7 +3266,8 @@
     "tip": "Vara • Águas Costeiras · Sombra média · Ilhotas · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/unicorn-sole.webp",
     "game_id": 41297,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_yellowfin_tuna",
@@ -3174,7 +3294,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/yellowfin-tuna.webp",
     "game_id": 41282,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_rainbow_parrotfish",
@@ -3201,7 +3322,8 @@
     "tip": "Vara • Águas Costeiras · Ilhotas · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/rainbow-parrotfish.webp",
     "game_id": 41283,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_whiptail_stingray",
@@ -3228,7 +3350,8 @@
     "tip": "Vara • Águas Costeiras · Sombra grande · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/whiptail-stingray.webp",
     "game_id": 41284,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_red_tilapia",
@@ -3255,7 +3378,8 @@
     "tip": "Vara • Rio · Sombra média · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/red-tilapia.webp",
     "game_id": 41020,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_calico_koi",
@@ -3282,7 +3406,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/calico-koi.webp",
     "game_id": 41001,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_golden_wonder_killifish",
@@ -3309,7 +3434,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/golden-wonder-killifish.webp",
     "game_id": 41021,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_phoenix_barb",
@@ -3336,7 +3462,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/phoenix-barb.webp",
     "game_id": 41022,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_giant_snakehead",
@@ -3363,7 +3490,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/giant-snakehead.webp",
     "game_id": 41023,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_river_tonguesole",
@@ -3390,7 +3518,8 @@
     "tip": "Vara • Rio · Ilhota Hexia H83 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/river-tonguesole.webp",
     "game_id": 41064,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_dwarf_snakehead",
@@ -3417,7 +3546,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/dwarf-snakehead.webp",
     "game_id": 41066,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_spaghetti_eel",
@@ -3444,7 +3574,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhotas",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/spaghetti-eel.webp",
     "game_id": 41119,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "fish_electric_yellow_cichlid",
@@ -3471,7 +3602,8 @@
     "tip": "Vara • Rio · Ilhota Taffeh T31 · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/electric-yellow-cichlid.webp",
     "game_id": 41071,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "fish_blackfin_pearlfish",
@@ -3498,7 +3630,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blackfin-pearlfish.webp",
     "game_id": 41052,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "fish_speckled_peacock_bass",
@@ -3525,7 +3658,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/speckled-peacock-bass.webp",
     "game_id": 41053,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "fish_hummingbird_tetra",
@@ -3552,7 +3686,8 @@
     "tip": "Vara • Rio · Ilhota Taffeh T31 · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/hummingbird-tetra.webp",
     "game_id": 41072,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "fish_ropefish",
@@ -3579,7 +3714,8 @@
     "tip": "Vara • Rio · Sombra média · Ilhota Taffeh T31 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/ropefish.webp",
     "game_id": 41054,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "fish_blue_neon_cichlid",
@@ -3606,7 +3742,8 @@
     "tip": "Vara • Rio · Sombra pequena · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/blue-neon-cichlid.webp",
     "game_id": 41055,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "fish_orange_blotched_pacu",
@@ -3633,7 +3770,8 @@
     "tip": "Vara • Rio · Sombra grande · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/orange-blotched-pacu.webp",
     "game_id": 41056,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "fish_royal_tetra",
@@ -3660,7 +3798,8 @@
     "tip": "Vara • Rio · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/fish/royal-tetra.webp",
     "game_id": 41073,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "ins_redbase_jezebel",
@@ -3687,7 +3826,8 @@
     "tip": "Rede • Aéreo · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/redbase-jezebel.webp",
     "game_id": 44079,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "ins_sixbar_swordtail",
@@ -3714,7 +3854,8 @@
     "tip": "Rede • Aéreo · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/sixbar-swordtail.webp",
     "game_id": 44080,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "ins_crimson_marsh_glider",
@@ -3741,7 +3882,8 @@
     "tip": "Rede • Rio · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/crimson-marsh-glider.webp",
     "game_id": 44057,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "ins_green_flat_horned_leaf_beetle",
@@ -3768,7 +3910,8 @@
     "tip": "Rede • Tronco de Árvore · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/green-flat-horned-leaf-beetle.webp",
     "game_id": 44081,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "ins_common_flangetail",
@@ -3795,7 +3938,8 @@
     "tip": "Rede • Aéreo · Ilhota Hexia H83 · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-flangetail.webp",
     "game_id": 44109,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "ins_common_red_stag_beetle",
@@ -3822,7 +3966,8 @@
     "tip": "Rede • Aéreo · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-red-stag-beetle.webp",
     "game_id": 44110,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "ins_common_mapwing",
@@ -3849,7 +3994,8 @@
     "tip": "Rede • Perto de Flores · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-mapwing.webp",
     "game_id": 44111,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "ins_empress_butterfly",
@@ -3876,7 +4022,8 @@
     "tip": "Rede • Aéreo · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/empress-butterfly.webp",
     "game_id": 44082,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "ins_cape_honey_bee",
@@ -3903,7 +4050,8 @@
     "tip": "Rede • Perto de Flores · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/cape-honey-bee.webp",
     "game_id": 44089,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "ins_giant_helicopter_damselfly",
@@ -3930,7 +4078,8 @@
     "tip": "Rede • Aéreo · Ilhota Taffeh T31 · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/giant-helicopter-damselfly.webp",
     "game_id": 44115,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "ins_metallic_wood_boring_beetle",
@@ -3957,7 +4106,8 @@
     "tip": "Rede • Tronco de Árvore · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/metallic-wood-boring-beetle.webp",
     "game_id": 44088,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "ins_red_false_acraea",
@@ -3984,7 +4134,8 @@
     "tip": "Rede • Aéreo · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/red-false-acraea.webp",
     "game_id": 44090,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "ins_goliath_beetle",
@@ -4011,7 +4162,8 @@
     "tip": "Rede • Tronco de Árvore · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/goliath-beetle.webp",
     "game_id": 44091,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "ins_giant_flower_beetle",
@@ -4038,7 +4190,8 @@
     "tip": "Rede • Aéreo · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/giant-flower-beetle.webp",
     "game_id": 44116,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "ins_ghostly_silkmoth",
@@ -4065,7 +4218,8 @@
     "tip": "Rede • Aéreo · Ilhota Taffeh T31 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/ghostly-silkmoth.webp",
     "game_id": 44117,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "ins_owl_butterfly",
@@ -4092,7 +4246,8 @@
     "tip": "Rede • Aéreo · Ilhota Taffeh T31 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/owl-butterfly.webp",
     "game_id": 44092,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "ins_morgans_sphinx_moth",
@@ -4117,7 +4272,8 @@
     "tip": "Rede • Aéreo · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/morgans-sphinx-moth.webp",
     "game_id": 44121,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_scarlet_skimmer",
@@ -4142,7 +4298,8 @@
     "tip": "Rede • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/scarlet-skimmer.webp",
     "game_id": 44125,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_dark_bee",
@@ -4167,7 +4324,8 @@
     "tip": "Rede • Perto de Flores",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/dark-bee.webp",
     "game_id": 44126,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_butterfly_dragonfly",
@@ -4192,7 +4350,8 @@
     "tip": "Rede • Rio · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/butterfly-dragonfly.webp",
     "game_id": 44068,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_squeaking_silkmoth",
@@ -4216,7 +4375,8 @@
     "tip": "Rede • Aéreo · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/squeaking-silkmoth.webp",
     "game_id": 44098,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_jupiter_isopod",
@@ -4241,7 +4401,8 @@
     "tip": "Rede • Minérios / Pedras",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/jupiter-isopod.webp",
     "game_id": 44122,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_clown_isopod",
@@ -4265,7 +4426,8 @@
     "tip": "Rede • Minérios / Pedras",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/clown-isopod.webp",
     "game_id": 44123,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_spider_wasp",
@@ -4289,7 +4451,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/spider-wasp.webp",
     "game_id": 44127,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_yeti_isopod",
@@ -4313,7 +4476,8 @@
     "tip": "Rede • Minérios / Pedras · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/yeti-isopod.webp",
     "game_id": 44128,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "ins_odorous_house_ant",
@@ -4337,7 +4501,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/odorous-house-ant.webp",
     "game_id": 44129,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "ins_satin_moth",
@@ -4361,7 +4526,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/satin-moth.webp",
     "game_id": 44133,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "ins_yellow_headed_yellowjacket",
@@ -4385,7 +4551,8 @@
     "tip": "Rede • Perto de Flores",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/yellow-headed-yellowjacket.webp",
     "game_id": 44138,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "ins_corrugated_leaf_beetle",
@@ -4410,7 +4577,8 @@
     "tip": "Rede • Perto de Arbustos",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/corrugated-leaf-beetle.webp",
     "game_id": 44139,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "ins_guava_skipper",
@@ -4434,7 +4602,8 @@
     "tip": "Rede • Gramado · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/guava-skipper.webp",
     "game_id": 44118,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "ins_candy_red_pill_millipede",
@@ -4459,7 +4628,8 @@
     "tip": "Rede • Minérios / Pedras",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/candy-red-pill-millipede.webp",
     "game_id": 44130,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "ins_metallic_comb_clawed_beetle",
@@ -4483,7 +4653,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/metallic-comb-clawed-beetle.webp",
     "game_id": 44132,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "ins_stinky_giant_mountain_ant",
@@ -4508,7 +4679,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/stinky-giant-mountain-ant.webp",
     "game_id": 44140,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "ins_white_scarab_beetle",
@@ -4532,7 +4704,8 @@
     "tip": "Rede • Perto de Arbustos · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/white-scarab-beetle.webp",
     "game_id": 44155,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "ins_giant_hornet",
@@ -4559,7 +4732,8 @@
     "tip": "Rede • Tronco de Árvore · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/giant-hornet.webp",
     "game_id": 44156,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "ins_pale_grass_blue",
@@ -4586,7 +4760,8 @@
     "tip": "Rede • Aéreo · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/pale-grass-blue.webp",
     "game_id": 44157,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "ins_giant_land_snail",
@@ -4613,7 +4788,8 @@
     "tip": "Rede • Minérios / Pedras · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/giant-land-snail.webp",
     "game_id": 44158,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "ins_spotless_ladybug",
@@ -4640,7 +4816,8 @@
     "tip": "Rede • Perto de Arbustos · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/spotless-ladybug.webp",
     "game_id": 44124,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "ins_blushing_snail",
@@ -4667,7 +4844,8 @@
     "tip": "Rede • Perto de Flores · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/blushing-snail.webp",
     "game_id": 44134,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "ins_blue_dasher",
@@ -4694,7 +4872,8 @@
     "tip": "Rede • Rio · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/blue-dasher.webp",
     "game_id": 44159,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "ins_gold_spotted_flower_chafer",
@@ -4721,7 +4900,8 @@
     "tip": "Rede • Tronco de Árvore · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/gold-spotted-flower-chafer.webp",
     "game_id": 44160,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "ins_army_ant",
@@ -4748,7 +4928,8 @@
     "tip": "Rede • Gramado · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/army-ant.webp",
     "game_id": 44161,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": true
   },
   {
     "id": "ins_golden_emperor_moth",
@@ -4775,7 +4956,8 @@
     "tip": "Rede • Aéreo · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/golden-emperor-moth.webp",
     "game_id": 44162,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": true
   },
   {
     "id": "ins_great_purple_hairstreak",
@@ -4802,7 +4984,8 @@
     "tip": "Rede • Aéreo · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/great-purple-hairstreak.webp",
     "game_id": 44163,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": true
   },
   {
     "id": "ins_blizzard_leopard_gecko",
@@ -4829,7 +5012,8 @@
     "tip": "Rede • Perto de Penhascos · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/blizzard-leopard-gecko.webp",
     "game_id": 44164,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": true
   },
   {
     "id": "ins_unicolored_scarab_beetle",
@@ -4853,7 +5037,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/unicolored-scarab-beetle.webp",
     "game_id": 44063,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_crimson_tip",
@@ -4878,7 +5063,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/crimson-tip.webp",
     "game_id": 44065,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_small_tortoiseshell",
@@ -4903,7 +5089,8 @@
     "tip": "Rede • Aéreo · Hexia · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/small-tortoiseshell.webp",
     "game_id": 44113,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_honey_bee",
@@ -4928,7 +5115,8 @@
     "tip": "Rede • Perto de Flores · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/honey-bee.webp",
     "game_id": 44058,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_five_bar_swordtail",
@@ -4953,7 +5141,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/five-bar-swordtail.webp",
     "game_id": 44059,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_oleander_hawk_moth",
@@ -4978,7 +5167,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/oleander-hawk-moth.webp",
     "game_id": 44060,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_coffee_clearwing_moth",
@@ -5003,7 +5193,8 @@
     "tip": "Rede • Perto de Flores · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/coffee-clearwing-moth.webp",
     "game_id": 44070,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_milu_stag_beetle",
@@ -5028,7 +5219,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/milu-stag-beetle.webp",
     "game_id": 44071,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_jewel_beetle",
@@ -5053,7 +5245,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/jewel-beetle.webp",
     "game_id": 44072,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "ins_green_banded_urania",
@@ -5078,7 +5271,8 @@
     "tip": "Rede • Perto de Flores · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/green-banded-urania.webp",
     "game_id": 44086,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "ins_banded_skimmer",
@@ -5103,7 +5297,8 @@
     "tip": "Rede • Rio · Chuva · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/banded-skimmer.webp",
     "game_id": 44095,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "ins_rimmed_window_firefly",
@@ -5128,7 +5323,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/rimmed-window-firefly.webp",
     "game_id": 44097,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "ins_orchid_mantis",
@@ -5153,7 +5349,8 @@
     "tip": "Rede • Perto de Arbustos · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/orchid-mantis.webp",
     "game_id": 44056,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "ins_constable_butterfly",
@@ -5178,7 +5375,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/constable-butterfly.webp",
     "game_id": 44075,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "ins_jade_baron",
@@ -5203,7 +5401,8 @@
     "tip": "Rede • Aéreo · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/jade-baron.webp",
     "game_id": 44076,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "ins_moon_moth",
@@ -5228,7 +5427,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/moon-moth.webp",
     "game_id": 44077,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "ins_helena_morpho",
@@ -5253,7 +5453,8 @@
     "tip": "Rede • Aéreo · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/helena-morpho.webp",
     "game_id": 44085,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "ins_common_tiger",
@@ -5280,7 +5481,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-tiger.webp",
     "game_id": 44054,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_firefly",
@@ -5307,7 +5509,8 @@
     "tip": "Rede • Aéreo · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/firefly.webp",
     "game_id": 44062,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_wandering_glider",
@@ -5334,7 +5537,8 @@
     "tip": "Rede • Rio",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/wandering-glider.webp",
     "game_id": 44094,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_red_necked_longhorn_beetle",
@@ -5361,7 +5565,8 @@
     "tip": "Rede • Aéreo · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/red-necked-longhorn-beetle.webp",
     "game_id": 44100,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_woolly_aphid",
@@ -5385,7 +5590,8 @@
     "tip": "Rede • Aéreo · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/woolly-aphid.webp",
     "game_id": 44135,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_azure_metallic_hedge_blue",
@@ -5412,7 +5618,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/azure-metallic-hedge-blue.webp",
     "game_id": 44066,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_common_bluebottle",
@@ -5439,7 +5646,8 @@
     "tip": "Rede • Aéreo",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-bluebottle.webp",
     "game_id": 44069,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_blue_riverdamselfly",
@@ -5466,7 +5674,8 @@
     "tip": "Rede • Aéreo · Chuva · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/blue-riverdamselfly.webp",
     "game_id": 44101,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_snowy_window_firefly",
@@ -5490,7 +5699,8 @@
     "tip": "Rede • Aéreo · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/snowy-window-firefly.webp",
     "game_id": 44136,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "ins_mantis",
@@ -5517,7 +5727,8 @@
     "tip": "Rede • Perto de Arbustos · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/mantis.webp",
     "game_id": 44055,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_six_spot_ground_beetle",
@@ -5544,7 +5755,8 @@
     "tip": "Rede • Gramado · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/six-spot-ground-beetle.webp",
     "game_id": 44084,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_dark_stag_beetle",
@@ -5571,7 +5783,8 @@
     "tip": "Rede • Gramado · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/dark-stag-beetle.webp",
     "game_id": 44114,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_dung_beetle",
@@ -5598,7 +5811,8 @@
     "tip": "Rede • Gramado · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/dung-beetle.webp",
     "game_id": 44120,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_sunset_moth",
@@ -5625,7 +5839,8 @@
     "tip": "Rede • Perto de Flores · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/sunset-moth.webp",
     "game_id": 44087,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_aurora_swallowtail",
@@ -5652,7 +5867,8 @@
     "tip": "Rede • Aéreo · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/aurora-swallowtail.webp",
     "game_id": 44074,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_hummingbird_hawkmoth",
@@ -5679,7 +5895,8 @@
     "tip": "Rede • Aéreo · Hexia · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/hummingbird-hawkmoth.webp",
     "game_id": 44099,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_savagei_stag_beetle",
@@ -5706,7 +5923,8 @@
     "tip": "Rede • Aéreo · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/savagei-stag-beetle.webp",
     "game_id": 44119,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_silk_moth",
@@ -5733,7 +5951,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/silk-moth.webp",
     "game_id": 44061,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_indigo_beetle",
@@ -5760,7 +5979,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/indigo-beetle.webp",
     "game_id": 44064,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_kabuto_beetle",
@@ -5787,7 +6007,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/kabuto-beetle.webp",
     "game_id": 44052,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_elephant_hawk_moth",
@@ -5814,7 +6035,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/elephant-hawk-moth.webp",
     "game_id": 44067,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_green_tortoise_beetle",
@@ -5841,7 +6063,8 @@
     "tip": "Rede • Tronco de Árvore",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/green-tortoise-beetle.webp",
     "game_id": 44096,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_veil_hook_moth",
@@ -5868,7 +6091,8 @@
     "tip": "Rede • Tronco de Árvore · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/veil-hook-moth.webp",
     "game_id": 44078,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_leopard_gecko",
@@ -5895,7 +6119,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/leopard-gecko.webp",
     "game_id": 44107,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_rosalia_longhorn_beetle",
@@ -5919,7 +6144,8 @@
     "tip": "Rede • Tronco de Árvore · Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/rosalia-longhorn-beetle.webp",
     "game_id": 44137,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_ground_beetle",
@@ -5946,7 +6172,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/ground-beetle.webp",
     "game_id": 44053,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "ins_black_chafer_beetle",
@@ -5973,7 +6200,8 @@
     "tip": "Rede • Perto de Plantações",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/black-chafer-beetle.webp",
     "game_id": 44083,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "ins_honeypot_ant",
@@ -6000,7 +6228,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/honeypot-ant.webp",
     "game_id": 44102,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "ins_harvester_ant",
@@ -6027,7 +6256,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/harvester-ant.webp",
     "game_id": 44103,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "ins_white_lipped_snail",
@@ -6054,7 +6284,8 @@
     "tip": "Rede • Gramado · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/white-lipped-snail.webp",
     "game_id": 44106,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "ins_common_yellow_swallowtail",
@@ -6081,7 +6312,8 @@
     "tip": "Rede • Perto de Flores",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/common-yellow-swallowtail.webp",
     "game_id": 44112,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "ins_bumblebee",
@@ -6108,7 +6340,8 @@
     "tip": "Rede • Perto de Flores · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/bumblebee.webp",
     "game_id": 44093,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "ins_bombardier_beetle",
@@ -6135,7 +6368,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/bombardier-beetle.webp",
     "game_id": 44108,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "ins_forest_caterpillar_hunter",
@@ -6162,7 +6396,8 @@
     "tip": "Rede • Gramado",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/bugs/forest-caterpillar-hunter.webp",
     "game_id": 44073,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "shore_blue_crab",
@@ -6186,7 +6421,8 @@
     "tip": "Praia • Praia (Caranguejo) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/blue-crab.webp",
     "game_id": 43079,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "shore_sea_pineapple",
@@ -6211,7 +6447,8 @@
     "tip": "Praia • Praia (Outros) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/sea-pineapple.webp",
     "game_id": 43083,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "shore_royal_cloak_scallop",
@@ -6236,7 +6473,8 @@
     "tip": "Praia • Praia (Conchas) · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/royal-cloak-scallop.webp",
     "game_id": 43073,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "shore_strawberry_crab",
@@ -6260,7 +6498,8 @@
     "tip": "Praia • Praia (Caranguejo) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/strawberry-crab.webp",
     "game_id": 43077,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "shore_langoustine",
@@ -6284,7 +6523,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/langoustine.webp",
     "game_id": 43080,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "shore_three_spot_swimming_crab",
@@ -6309,7 +6549,8 @@
     "tip": "Praia • Praia (Caranguejo) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/three-spot-swimming-crab.webp",
     "game_id": 43090,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "shore_brown_crab",
@@ -6333,7 +6574,8 @@
     "tip": "Praia • Praia (Caranguejo)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/brown-crab.webp",
     "game_id": 43091,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "shore_milky_fiddler_crab",
@@ -6358,7 +6600,8 @@
     "tip": "Praia • Praia (Caranguejo) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/milky-fiddler-crab.webp",
     "game_id": 43095,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "shore_spear_lobster",
@@ -6382,7 +6625,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/spear-lobster.webp",
     "game_id": 43096,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "shore_melo_melo",
@@ -6406,7 +6650,8 @@
     "tip": "Praia • Praia (Conchas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/melo-melo.webp",
     "game_id": 43075,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "shore_purple_reef_lobster",
@@ -6430,7 +6675,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/purple-reef-lobster.webp",
     "game_id": 43076,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "shore_red_spiny_lobster",
@@ -6455,7 +6701,8 @@
     "tip": "Praia • Praia (Lagosta) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/red-spiny-lobster.webp",
     "game_id": 43092,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "shore_green_rock_lobster",
@@ -6479,7 +6726,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/green-rock-lobster.webp",
     "game_id": 43093,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "shore_argus_spiny_lobster",
@@ -6504,7 +6752,8 @@
     "tip": "Praia • Praia (Lagosta) · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/argus-spiny-lobster.webp",
     "game_id": 43094,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "shore_whiteleg_shrimp",
@@ -6531,7 +6780,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/whiteleg-shrimp.webp",
     "game_id": 43112,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "shore_calling_fiddler_crab",
@@ -6558,7 +6808,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/calling-fiddler-crab.webp",
     "game_id": 43113,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "shore_stained_collector_urchin",
@@ -6585,7 +6836,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/stained-collector-urchin.webp",
     "game_id": 43114,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "shore_crystal_crab",
@@ -6612,7 +6864,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/crystal-crab.webp",
     "game_id": 43069,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "shore_electric_blue_hermit_crab",
@@ -6639,7 +6892,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/electric-blue-hermit-crab.webp",
     "game_id": 43072,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "shore_green_abalone",
@@ -6666,7 +6920,8 @@
     "tip": "Praia • Praia (Conchas) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/green-abalone.webp",
     "game_id": 43115,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "shore_red_swimming_crab",
@@ -6693,7 +6948,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/red-swimming-crab.webp",
     "game_id": 43116,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "shore_calico_box_crab",
@@ -6720,7 +6976,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/calico-box-crab.webp",
     "game_id": 43117,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "shore_deep_sea_clawed_lobster",
@@ -6747,7 +7004,8 @@
     "tip": "Praia • Praia (Lagosta) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/deep-sea-clawed-lobster.webp",
     "game_id": 43118,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": true
   },
   {
     "id": "shore_regal_thorny_oyster",
@@ -6774,7 +7032,8 @@
     "tip": "Praia • Praia (Conchas) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/regal-thorny-oyster.webp",
     "game_id": 43119,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": true
   },
   {
     "id": "shore_giant_isopod",
@@ -6801,7 +7060,8 @@
     "tip": "Praia • Praia (Outros) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/giant-isopod.webp",
     "game_id": 43120,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": true
   },
   {
     "id": "shore_round_bald_crab",
@@ -6828,7 +7088,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota de Neve",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/round-bald-crab.webp",
     "game_id": 43121,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": true
   },
   {
     "id": "shore_hermit_crab",
@@ -6855,7 +7116,8 @@
     "tip": "Praia • Praia (Caranguejo)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/hermit-crab.webp",
     "game_id": 43007,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "shore_tiger_prawn",
@@ -6882,7 +7144,8 @@
     "tip": "Praia • Praia (Camarão)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/tiger-prawn.webp",
     "game_id": 43011,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "shore_sea_urchin",
@@ -6909,7 +7172,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/sea-urchin.webp",
     "game_id": 43014,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "shore_red_egg_crab",
@@ -6936,7 +7200,8 @@
     "tip": "Praia • Praia (Caranguejo)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/red-egg-crab.webp",
     "game_id": 43017,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "shore_pearl_oyster",
@@ -6963,7 +7228,8 @@
     "tip": "Praia • Praia (Conchas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/pearl-oyster.webp",
     "game_id": 43029,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "shore_moon_crab",
@@ -6990,7 +7256,8 @@
     "tip": "Praia • Praia (Caranguejo)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/moon-crab.webp",
     "game_id": 43036,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "shore_scalloped_spiny_lobster",
@@ -7017,7 +7284,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/scalloped-spiny-lobster.webp",
     "game_id": 43062,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "shore_bubble_tip_anemone",
@@ -7041,7 +7309,8 @@
     "tip": "Praia • Praia (Outros) · Neve · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/bubble-tip-anemone.webp",
     "game_id": 43070,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "shore_tuberculate_pebble_crab",
@@ -7068,7 +7337,8 @@
     "tip": "Praia • Praia (Caranguejo) · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/tuberculate-pebble-crab.webp",
     "game_id": 43133,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "shore_true_lobster",
@@ -7095,7 +7365,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/true-lobster.webp",
     "game_id": 43004,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "shore_heart_cockle",
@@ -7122,7 +7393,8 @@
     "tip": "Praia • Praia (Conchas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/heart-cockle.webp",
     "game_id": 43018,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "shore_flat_rock_crab",
@@ -7149,7 +7421,8 @@
     "tip": "Praia • Praia (Caranguejo) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/flat-rock-crab.webp",
     "game_id": 43020,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "shore_tuxedo_sea_urchin",
@@ -7176,7 +7449,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/tuxedo-sea-urchin.webp",
     "game_id": 43023,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "shore_banded_coral_shrimp",
@@ -7203,7 +7477,8 @@
     "tip": "Praia • Praia (Camarão)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/banded-coral-shrimp.webp",
     "game_id": 43043,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   },
   {
     "id": "shore_sea_cactus",
@@ -7230,7 +7505,8 @@
     "tip": "Praia • Praia (Outros) · Chuva",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/sea-cactus.webp",
     "game_id": 43068,
-    "album_order": 15
+    "album_order": 15,
+    "is_islet": false
   },
   {
     "id": "shore_keeltail_mantis_shrimp",
@@ -7254,7 +7530,8 @@
     "tip": "Praia • Praia (Camarão) · Neve · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/keeltail-mantis-shrimp.webp",
     "game_id": 43097,
-    "album_order": 16
+    "album_order": 16,
+    "is_islet": false
   },
   {
     "id": "shore_neptune_lobster",
@@ -7281,7 +7558,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/neptune-lobster.webp",
     "game_id": 43030,
-    "album_order": 17
+    "album_order": 17,
+    "is_islet": false
   },
   {
     "id": "shore_fire_urchin",
@@ -7308,7 +7586,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/fire-urchin.webp",
     "game_id": 43032,
-    "album_order": 18
+    "album_order": 18,
+    "is_islet": false
   },
   {
     "id": "shore_spiny_blind_lobster",
@@ -7335,7 +7614,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/spiny-blind-lobster.webp",
     "game_id": 43034,
-    "album_order": 19
+    "album_order": 19,
+    "is_islet": false
   },
   {
     "id": "shore_deep_sea_coral_crab",
@@ -7362,7 +7642,8 @@
     "tip": "Praia • Praia (Caranguejo) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/deep-sea-coral-crab.webp",
     "game_id": 43035,
-    "album_order": 20
+    "album_order": 20,
+    "is_islet": false
   },
   {
     "id": "shore_thorny_oyster",
@@ -7389,7 +7670,8 @@
     "tip": "Praia • Praia (Conchas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/thorny-oyster.webp",
     "game_id": 43044,
-    "album_order": 21
+    "album_order": 21,
+    "is_islet": false
   },
   {
     "id": "shore_fiddler_crab",
@@ -7416,7 +7698,8 @@
     "tip": "Praia • Praia (Caranguejo) · Chuva · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/fiddler-crab.webp",
     "game_id": 43064,
-    "album_order": 22
+    "album_order": 22,
+    "is_islet": false
   },
   {
     "id": "shore_sally_lightfoot_crab",
@@ -7443,7 +7726,8 @@
     "tip": "Praia • Praia (Caranguejo) · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/sally-lightfoot-crab.webp",
     "game_id": 43052,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "shore_pink_spiny_lobster",
@@ -7470,7 +7754,8 @@
     "tip": "Praia • Praia (Lagosta) · Taffeh",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/pink-spiny-lobster.webp",
     "game_id": 43053,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "shore_ornate_rock_lobster",
@@ -7497,7 +7782,8 @@
     "tip": "Praia • Praia (Lagosta) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/ornate-rock-lobster.webp",
     "game_id": 43005,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "shore_red_spotted_porcelain_crab",
@@ -7524,7 +7810,8 @@
     "tip": "Praia • Praia (Caranguejo) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/red-spotted-porcelain-crab.webp",
     "game_id": 43026,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "shore_black_crab",
@@ -7551,7 +7838,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/black-crab.webp",
     "game_id": 43041,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "shore_cushion_star",
@@ -7578,7 +7866,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/cushion-star.webp",
     "game_id": 43042,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "shore_striped_hermit_crab",
@@ -7605,7 +7894,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/striped-hermit-crab.webp",
     "game_id": 43037,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "shore_six_rayed_star",
@@ -7632,7 +7922,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/six-rayed-star.webp",
     "game_id": 43038,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "shore_candy_striped_shrimp",
@@ -7659,7 +7950,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/candy-striped-shrimp.webp",
     "game_id": 43039,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "shore_morning_sun_star",
@@ -7686,7 +7978,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Ilhota Hexia H83 · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/morning-sun-star.webp",
     "game_id": 43061,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "shore_rainbow_mantis_shrimp",
@@ -7713,7 +8006,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Hexia H83",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/rainbow-mantis-shrimp.webp",
     "game_id": 43040,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "shore_pronghorn_spiny_lobster",
@@ -7740,7 +8034,8 @@
     "tip": "Praia • Praia (Lagosta) · Ilhota Hexia H83 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/pronghorn-spiny-lobster.webp",
     "game_id": 43063,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "shore_flower_crab",
@@ -7767,7 +8062,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/flower-crab.webp",
     "game_id": 43065,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": true
   },
   {
     "id": "shore_disk_abalone",
@@ -7794,7 +8090,8 @@
     "tip": "Praia • Praia (Conchas) · Ilhota Taffeh T31 · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/disk-abalone.webp",
     "game_id": 43067,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": true
   },
   {
     "id": "shore_purple_scallop",
@@ -7821,7 +8118,8 @@
     "tip": "Praia • Praia (Conchas) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/purple-scallop.webp",
     "game_id": 43054,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": true
   },
   {
     "id": "shore_angel_red_shrimp",
@@ -7848,7 +8146,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/angel-red-shrimp.webp",
     "game_id": 43055,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": true
   },
   {
     "id": "shore_hingebeak_shrimp",
@@ -7875,7 +8174,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/hingebeak-shrimp.webp",
     "game_id": 43057,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": true
   },
   {
     "id": "shore_flat_clawed_hermit_crab",
@@ -7902,7 +8202,8 @@
     "tip": "Praia • Praia (Caranguejo) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/flat-clawed-hermit-crab.webp",
     "game_id": 43060,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": true
   },
   {
     "id": "shore_zebra_mantis_shrimp",
@@ -7929,7 +8230,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Taffeh T31",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/zebra-mantis-shrimp.webp",
     "game_id": 43059,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": true
   },
   {
     "id": "shore_peacock_mantis_shrimp",
@@ -7956,7 +8258,8 @@
     "tip": "Praia • Praia (Camarão) · Ilhota Taffeh T31 · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/peacock-mantis-shrimp.webp",
     "game_id": 43066,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": true
   },
   {
     "id": "shore_mantis_shrimp",
@@ -7980,7 +8283,8 @@
     "tip": "Praia • Praia (Camarão) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/mantis-shrimp.webp",
     "game_id": 43024,
-    "album_order": 1
+    "album_order": 1,
+    "is_islet": false
   },
   {
     "id": "shore_razor_clam",
@@ -8005,7 +8309,8 @@
     "tip": "Praia • Praia (Conchas)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/razor-clam.webp",
     "game_id": 43086,
-    "album_order": 2
+    "album_order": 2,
+    "is_islet": false
   },
   {
     "id": "shore_pea_pebble_crab",
@@ -8030,7 +8335,8 @@
     "tip": "Praia • Praia (Caranguejo) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/pea-pebble-crab.webp",
     "game_id": 43001,
-    "album_order": 3
+    "album_order": 3,
+    "is_islet": false
   },
   {
     "id": "shore_skunk_cleaner_shrimp",
@@ -8055,7 +8361,8 @@
     "tip": "Praia • Praia (Camarão)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/skunk-cleaner-shrimp.webp",
     "game_id": 43016,
-    "album_order": 4
+    "album_order": 4,
+    "is_islet": false
   },
   {
     "id": "shore_green_sea_urchin",
@@ -8079,7 +8386,8 @@
     "tip": "Praia • Praia (Ouriços & Estrelas) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/green-sea-urchin.webp",
     "game_id": 43025,
-    "album_order": 5
+    "album_order": 5,
+    "is_islet": false
   },
   {
     "id": "shore_striped_bumblebee_shrimp",
@@ -8104,7 +8412,8 @@
     "tip": "Praia • Praia (Camarão) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/striped-bumblebee-shrimp.webp",
     "game_id": 43031,
-    "album_order": 6
+    "album_order": 6,
+    "is_islet": false
   },
   {
     "id": "shore_magnificent_anemone_shrimp",
@@ -8129,7 +8438,8 @@
     "tip": "Praia • Praia (Camarão) · Taffeh · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/magnificent-anemone-shrimp.webp",
     "game_id": 43056,
-    "album_order": 7
+    "album_order": 7,
+    "is_islet": false
   },
   {
     "id": "shore_blue_lobster",
@@ -8154,7 +8464,8 @@
     "tip": "Praia • Praia (Lagosta) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/blue-lobster.webp",
     "game_id": 43085,
-    "album_order": 8
+    "album_order": 8,
+    "is_islet": false
   },
   {
     "id": "shore_golden_mantis_shrimp",
@@ -8179,7 +8490,8 @@
     "tip": "Praia • Praia (Camarão) · Dia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/golden-mantis-shrimp.webp",
     "game_id": 43088,
-    "album_order": 9
+    "album_order": 9,
+    "is_islet": false
   },
   {
     "id": "shore_painted_lobster",
@@ -8203,7 +8515,8 @@
     "tip": "Praia • Praia (Lagosta)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/painted-lobster.webp",
     "game_id": 43027,
-    "album_order": 10
+    "album_order": 10,
+    "is_islet": false
   },
   {
     "id": "shore_multicolored_spiny_oyster",
@@ -8228,7 +8541,8 @@
     "tip": "Praia • Praia (Conchas) · Hexia",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/multicolored-spiny-oyster.webp",
     "game_id": 43033,
-    "album_order": 11
+    "album_order": 11,
+    "is_islet": false
   },
   {
     "id": "shore_ribbed_cockle",
@@ -8253,7 +8567,8 @@
     "tip": "Praia • Praia (Conchas) · Taffeh · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/ribbed-cockle.webp",
     "game_id": 43058,
-    "album_order": 12
+    "album_order": 12,
+    "is_islet": false
   },
   {
     "id": "shore_sand_striker",
@@ -8278,7 +8593,8 @@
     "tip": "Praia • Praia (Outros) · Noite",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/sand-striker.webp",
     "game_id": 43087,
-    "album_order": 13
+    "album_order": 13,
+    "is_islet": false
   },
   {
     "id": "shore_skeleton_panda_sea_squirt",
@@ -8303,6 +8619,7 @@
     "tip": "Praia • Praia (Outros)",
     "image_url": "https://meowdb.com/db/petit-planet/aquatic/shore/skeleton-panda-sea-squirt.webp",
     "game_id": 43089,
-    "album_order": 14
+    "album_order": 14,
+    "is_islet": false
   }
 ]

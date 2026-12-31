@@ -25,7 +25,7 @@ namespace PetitPlanetHubInstaller
         public const string ManifestUrl = "https://raw.githubusercontent.com/redetho/petit-planet-hub/main/manifest.json";
         public const string PythonInstallerUrl = "https://www.python.org/ftp/python/3.13.2/python-3.13.2-amd64.exe";
         public const string AppTitle = "Petit Planet Hub v0.6.2";
-        public const string DefaultDataVersion = "2026.12.30.9";
+        public const string DefaultDataVersion = "2026.12.30.10";
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool AttachConsole(int dwProcessId);

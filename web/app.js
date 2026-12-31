@@ -84,6 +84,7 @@
     rarityFilter: "all",
     agoraOnlyMissing: false,
     agoraOnlyWindow: false,
+    agoraArea: "all",
     agoraSort: "price",
     search: "",
     timerLabelDraft: "",
@@ -311,6 +312,13 @@
 
   function giftableNeighbors() {
     return state.neighbors.filter((n) => !isNonGiftableNpc(n));
+  }
+
+  function isIsletCreature(c) {
+    if (typeof c?.is_islet === "boolean") return c.is_islet;
+    if (String(c?.region || "").toLowerCase() === "islet") return true;
+    const alb = String(c?.album_pt || "").toLowerCase();
+    return alb.includes("ilhota") || alb.includes("banho de neve") || alb.includes("floresta nevada");
   }
 
   function albumSortRank(albumName, season) {
@@ -929,6 +937,7 @@
           <div class="detail-badges">
             <span class="rarity-pill is-${rarity}">${RARITY_LABELS[rarity]} ${starsHtml(stars, rarity)}</span>
             <span class="detail-album">${esc(BIOME_LABELS[biome] || biome)}</span>
+            ${isIsletCreature(item) ? `<span class="islet-lock-badge">Ilhota · Timelock</span>` : ""}
             ${item.price ? `<span class="tag is-gold mono-num">${fmt(item.price)} Dough</span>` : ""}
           </div>
           <div class="detail-name">${esc(item.name_pt || item.name_en)}</div>
@@ -1199,6 +1208,53 @@
       ? `<div class="period-mood-strip is-night" role="note">${SVG_MOON}<span>Noite tranquila · Bom momento para raros noturnos</span></div>`
       : `<div class="period-mood-strip is-day" role="note">${SVG_SUN}<span>Dia claro · Bom momento para insetos e rio</span></div>`;
 
+    const mainList = list.filter((c) => !isIsletCreature(c));
+    const isletList = list.filter((c) => isIsletCreature(c));
+    const areaCounts = { all: list.length, main: mainList.length, islet: isletList.length };
+
+    const sortBtnHtml = `<button class="sort-pill" id="btn-agora-sort" type="button" title="Trocar ordenação">${sortLabels[state.agoraSort] || "Preço ↓"}</button>`;
+    const sectionsHtml = (() => {
+      if (!list.length) {
+        return `<div class="card-section"><div class="empty-state">Nenhum animal com esse filtro agora.</div></div>`;
+      }
+      if (state.agoraArea === "main") {
+        return `
+          <div class="section-label">
+            <span>Ilhas principais <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
+            ${sortBtnHtml}
+          </div>
+          <div class="card-section">
+            ${mainList.length ? mainList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhas principais com esse filtro.</div>'}
+          </div>`;
+      }
+      if (state.agoraArea === "islet") {
+        return `
+          <div class="section-label">
+            <span>Ilhotas · Timelock <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
+            ${sortBtnHtml}
+          </div>
+          <div class="card-section">
+            ${isletList.length ? isletList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhotas com esse filtro.</div>'}
+          </div>`;
+      }
+      return `
+        <div class="section-label">
+          <span>Ilhas principais <span class="mono-num" style="margin-left:4px;opacity:0.75">${mainList.length}</span></span>
+          ${sortBtnHtml}
+        </div>
+        <div class="card-section">
+          ${mainList.length ? mainList.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal nas ilhas principais com esse filtro.</div>'}
+        </div>
+        ${isletList.length ? `
+          <div class="section-label is-islet-label">
+            <span>Ilhotas · Timelock <span class="mono-num" style="margin-left:4px;opacity:0.75">${isletList.length}</span></span>
+            <span class="islet-lock-badge">Starsea Voyage</span>
+          </div>
+          <div class="card-section">
+            ${isletList.map(creatureRowHtml).join("")}
+          </div>` : ""}`;
+    })();
+
     return `
       <div class="view-stage">
         ${doughHtml}
@@ -1219,14 +1275,13 @@
           </div>
           <span class="period-badge">${p === "day" ? SVG_SUN : SVG_MOON} ${periodShiftCountdown()}</span>
         </div>
+        <div class="area-seg" role="group" aria-label="Filtrar área">
+          <button class="area-seg-btn ${state.agoraArea === "all" ? "is-active" : ""}" id="btn-area-all" type="button" data-area="all">Todas <span class="mono-num">${areaCounts.all}</span></button>
+          <button class="area-seg-btn ${state.agoraArea === "main" ? "is-active" : ""}" id="btn-area-main" type="button" data-area="main">Ilhas <span class="mono-num">${areaCounts.main}</span></button>
+          <button class="area-seg-btn ${state.agoraArea === "islet" ? "is-active" : ""}" id="btn-area-islet" type="button" data-area="islet">Ilhotas <span class="mono-num">${areaCounts.islet}</span></button>
+        </div>
         ${moodHtml}
-        <div class="section-label">
-          <span>Disponíveis agora <span class="mono-num" style="margin-left:4px;opacity:0.75">${list.length}</span></span>
-          <button class="sort-pill" id="btn-agora-sort" type="button" title="Trocar ordenação">${sortLabels[state.agoraSort] || "Preço ↓"}</button>
-        </div>
-        <div class="card-section">
-          ${list.length ? list.map(creatureRowHtml).join("") : '<div class="empty-state">Nenhum animal com esse filtro agora.</div>'}
-        </div>
+        ${sectionsHtml}
       </div>`;
   }
 
@@ -1624,6 +1679,9 @@
     if (btnAgoraMiss) btnAgoraMiss.addEventListener("click", () => { state.agoraOnlyMissing = !state.agoraOnlyMissing; renderTab(); });
     const btnAgoraWin = $("#btn-agora-window");
     if (btnAgoraWin) btnAgoraWin.addEventListener("click", () => { state.agoraOnlyWindow = !state.agoraOnlyWindow; renderTab(); });
+    c.querySelectorAll("[data-area]").forEach((el) => {
+      el.addEventListener("click", () => { state.agoraArea = el.dataset.area; playChime("click"); renderTab(); });
+    });
     const btnAgoraSort = $("#btn-agora-sort");
     if (btnAgoraSort) btnAgoraSort.addEventListener("click", () => {
       const order = ["price", "rarity", "name"];

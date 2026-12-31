@@ -284,9 +284,15 @@ def test_creatures_schema_and_albums() -> str:
     assert len(ordered_albums["Canção da Floresta Nevada"]) == 12
     assert len(ordered_albums["Maré Torrencial: Banho de Neve"]) == 12
 
+    islet_count = sum(1 for c in data if c.get("is_islet") is True)
+    main_count = sum(1 for c in data if c.get("is_islet") is False)
+    assert islet_count == 128 and main_count == 189, (
+        f"Expected islet=128/main=189, got islet={islet_count}/main={main_count}"
+    )
+
     return (
-        f"317 entries (fish=139, insect=96, shore=82), 27 exact albums (11/9/7), "
-        f"0 dups, 18/18 fields + game_id + album_order OK, Print 1 (5/5) & Print 3 (12/12 exact order) OK"
+        f"317 entries (fish=139, insect=96, shore=82; main={main_count}, islet={islet_count}), "
+        f"27 exact albums (11/9/7), 0 dups, 18/18 fields + game_id + album_order + is_islet OK"
     )
 
 
@@ -655,7 +661,7 @@ def test_manifest_rebuild_and_hashes() -> str:
             "--app-version",
             "0.6.2",
             "--data-version",
-            "2026.12.30.9",
+            "2026.12.30.10",
         ],
         capture_output=True,
         text=True,
@@ -666,7 +672,7 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     assert manifest.get("app_version") == "0.6.2"
-    assert manifest.get("data_version") == "2026.12.30.9"
+    assert manifest.get("data_version") == "2026.12.30.10"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -681,7 +687,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.9)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.10)"
 
 
 def main() -> int:

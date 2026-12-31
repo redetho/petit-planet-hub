@@ -71,7 +71,7 @@ PRINT_1_FISH = [
     "Ciclídeo Incubador",
     "Killi Cauda de Lira",
 ]
-# Print 3 (media_1798667595627_bdc8c610.jpg): 11 ocean snow fish
+# Print 3 (official 12-fish Over the Abyssal Deeps: Snowfall album in exact slot order)
 PRINT_3_ALBUM = "Salto do Abismo Oceânico: Banho de Neve"
 PRINT_3_FISH = [
     "Cangulo-de-cauda-rosa",
@@ -79,12 +79,13 @@ PRINT_3_FISH = [
     "Rei Salmão",
     "Peixe-porco Laranja",
     "Chromis-do-mediterrâneo",
+    "Linguado Leopardo",
     "Solha Pavão",
+    "Arraia-fita Pintas-azuis",
     "Arraia-fita-redonda",
     "Linguado-pavão",
-    "Atum-rabilho Gigante",
+    "Atum-rabilho",
     "Bodião-cabeça-de-cavalo",
-    "Cabeça-de-cobra Lua Vermelha",
 ]
 
 
@@ -256,16 +257,36 @@ def test_creatures_schema_and_albums() -> str:
     p3_missing = [n for n in PRINT_3_FISH if n not in by_album[PRINT_3_ALBUM]]
     assert not p3_missing, f"Print 3 fish missing from '{PRINT_3_ALBUM}': {p3_missing}"
 
-    # Informational note: check biome consistency inside ocean/river snow albums
-    cross_biome_notes = []
+    # Verify exact 27 official albums & exact slot ordering
+    ordered_albums: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    cat_albums: dict[str, set[str]] = collections.defaultdict(set)
     for c in data:
-        if c.get("album_pt") == PRINT_3_ALBUM and c.get("biome") != "snow":
-            cross_biome_notes.append(f"{c['name_pt']} (biome={c['biome']})")
-    note = f"; note non-snow biome in Print 3 album: {cross_biome_notes}" if cross_biome_notes else ""
+        assert isinstance(c.get("album_order"), int) and c["album_order"] >= 1, f"Bad album_order on {c['id']}"
+        assert isinstance(c.get("game_id"), int) and c["game_id"] >= 1, f"Bad game_id on {c['id']}"
+        ordered_albums[c["album_pt"]].append(c)
+        cat_albums[c["category"]].add(c["album_pt"])
+    for alb in ordered_albums:
+        ordered_albums[alb].sort(key=lambda x: x["album_order"])
+
+    assert len(ordered_albums) == 27, f"Expected 27 official albums, got {len(ordered_albums)}"
+    assert len(cat_albums["fish"]) == 11, f"Expected 11 fish albums, got {len(cat_albums['fish'])}"
+    assert len(cat_albums["insect"]) == 9, f"Expected 9 insect albums, got {len(cat_albums['insect'])}"
+    assert len(cat_albums["shore"]) == 7, f"Expected 7 shore albums, got {len(cat_albums['shore'])}"
+
+    p3_names = [c["name_pt"] for c in ordered_albums[PRINT_3_ALBUM]]
+    assert p3_names == PRINT_3_FISH, f"Exact slot order mismatch in '{PRINT_3_ALBUM}': {p3_names}"
+
+    p1_names = [c["name_pt"] for c in ordered_albums[PRINT_1_ALBUM]]
+    assert len(p1_names) == 12, f"Expected 12 in '{PRINT_1_ALBUM}', got {len(p1_names)}"
+    assert p1_names[:5] == PRINT_1_FISH, f"First 5 slot order mismatch in '{PRINT_1_ALBUM}': {p1_names[:5]}"
+
+    assert len(ordered_albums["Peixes das Quatro Estações"]) == 20
+    assert len(ordered_albums["Canção da Floresta Nevada"]) == 12
+    assert len(ordered_albums["Maré Torrencial: Banho de Neve"]) == 12
 
     return (
-        f"317 entries (fish=139, insect=96, shore=82), 0 dups, 18/18 fields, "
-        f"enums/stars/meowdb OK, 4 snow albums OK, Print 1 (5/5) & Print 3 (11/11) OK{note}"
+        f"317 entries (fish=139, insect=96, shore=82), 27 exact albums (11/9/7), "
+        f"0 dups, 18/18 fields + game_id + album_order OK, Print 1 (5/5) & Print 3 (12/12 exact order) OK"
     )
 
 
@@ -634,7 +655,7 @@ def test_manifest_rebuild_and_hashes() -> str:
             "--app-version",
             "0.6.2",
             "--data-version",
-            "2026.12.30.8",
+            "2026.12.30.9",
         ],
         capture_output=True,
         text=True,
@@ -645,7 +666,7 @@ def test_manifest_rebuild_and_hashes() -> str:
     assert MANIFEST_PATH.is_file(), "manifest.json not created"
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     assert manifest.get("app_version") == "0.6.2"
-    assert manifest.get("data_version") == "2026.12.30.8"
+    assert manifest.get("data_version") == "2026.12.30.9"
     files = manifest.get("files", {})
     assert len(files) == len(updater.TRACKED_FILES), (
         f"Expected {len(updater.TRACKED_FILES)} tracked files, got {len(files)}"
@@ -660,7 +681,7 @@ def test_manifest_rebuild_and_hashes() -> str:
         assert files[rel]["size"] == actual_size, f"Size mismatch for {rel}"
     for prot in updater.PROTECTED_PATHS:
         assert prot not in files, f"Protected path leaked into manifest: {prot}"
-    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.8)"
+    return f"{len(files)}/{len(updater.TRACKED_FILES)} files hashed OK (app=0.6.2, data=2026.12.30.9)"
 
 
 def main() -> int:

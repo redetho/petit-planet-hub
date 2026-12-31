@@ -1,13 +1,13 @@
 {
   "app_name": "Petit Planet Hub",
   "app_version": "0.6.2",
-  "data_version": "2026.12.30.8",
-  "updated_at": "2026-12-30T22:25:46",
+  "data_version": "2026.12.30.9",
+  "updated_at": "2026-12-30T22:38:48",
   "notes": "Atualização do Petit Planet Hub.",
   "files": {
     "data/creatures.json": {
-      "sha256": "c5bca7310cbd428a9432b1aa9d06268b4707627184493d544c0e79b2a6fc4c80",
-      "size": 207898,
+      "sha256": "ce3eabd3f938f7013f850c0fefc0438f9105c3efa7c666fc7e15627f0f8273d2",
+      "size": 222329,
       "kind": "data"
     },
     "data/neighbors.json": {
@@ -36,8 +36,8 @@
       "kind": "app"
     },
     "web/app.js": {
-      "sha256": "e8b20444d640f3befd43f9d5997f30c754a5993a127b2991631539445eeb11a4",
-      "size": 106264,
+      "sha256": "26aa9a0d0e84389626f4fb5b5b0aaaa893fbb5e87b7712712f8aba8ad97cda5b",
+      "size": 106751,
       "kind": "app"
     },
     "web/icon.png": {
@@ -61,7 +61,7 @@
       "kind": "app"
     },
     "storage.py": {
-      "sha256": "b13b59114fb6aed9688a4ca935b79ba44d85b5540b1b9a58ee1afdf034316f68",
+      "sha256": "d3f9ef7deeb058ec2441be2d094abc5258e498805b3e7896984b05f6cb46786d",
       "size": 18407,
       "kind": "app"
     },

@@ -315,21 +315,27 @@
 
   function albumSortRank(albumName, season) {
     const low = String(albumName || "").toLowerCase();
+    const isSpec = low.includes(": especiais") ? 0.5 : 0;
     if (season === "winter") {
-      if (low.includes("neve") || low.includes("nevada")) return 0;
-      if (low.includes("quatro estações")) return 1;
-      if (low.includes("galáxias") || low.includes("ilhotas")) return 2;
-      return 3;
+      if (low.includes("banho de neve") || low.includes("floresta nevada")) {
+        return low.includes("abismo") ? 0 : low.includes("rio") ? 0.2 : 0.4;
+      }
+      if (low.includes("quatro estações")) return 1 + isSpec;
+      if (low.includes("inverno")) return 2;
+      if (low.includes("mar aberto") || low.includes("ilhota")) return 3;
+      if (low.includes("primavera") || low.includes("verão")) return 4;
+      return 5;
     }
     if (season === "spring" || season === "summer") {
       if (low.includes("primavera") || low.includes("verão")) return 0;
-      if (low.includes("quatro estações")) return 1;
-      if (low.includes("galáxias") || low.includes("ilhotas")) return 2;
-      return 3;
+      if (low.includes("quatro estações")) return 1 + isSpec;
+      if (low.includes("mar aberto") || low.includes("ilhota")) return 2;
+      if (low.includes("inverno") || low.includes("neve") || low.includes("nevada")) return 3;
+      return 4;
     }
-    if (low.includes("quatro estações")) return 0;
-    if (low.includes("galáxias") || low.includes("ilhotas")) return 1;
-    if (low.includes("neve") || low.includes("nevada")) return 2;
+    if (low.includes("quatro estações")) return 0 + isSpec;
+    if (low.includes("mar aberto") || low.includes("ilhota")) return 1;
+    if (low.includes("inverno") || low.includes("neve") || low.includes("nevada")) return 2;
     return 3;
   }
 
@@ -1316,7 +1322,7 @@
             if (q && !`${c.name_pt || ""} ${c.name_en || ""} ${c.habitat || ""} ${albumName}`.toLowerCase().includes(q)) return false;
             return true;
           })
-          .sort((a, b) => getStars(b) - getStars(a) || (b.price || 0) - (a.price || 0));
+          .sort((a, b) => (a.album_order ?? 9999) - (b.album_order ?? 9999) || (a.game_id ?? 999999) - (b.game_id ?? 999999) || getStars(a) - getStars(b));
 
         if ((q || state.omniOnlyMissing || state.omniRarity !== "all") && !visible.length) return "";
 

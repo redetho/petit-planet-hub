@@ -2,7 +2,7 @@
   "app_name": "Petit Planet Hub",
   "app_version": "0.6.2",
   "data_version": "2026.12.30.8",
-  "updated_at": "2026-12-30T22:12:56",
+  "updated_at": "2026-12-30T22:25:46",
   "notes": "Atualização do Petit Planet Hub.",
   "files": {
     "data/creatures.json": {
@@ -41,13 +41,13 @@
       "kind": "app"
     },
     "web/icon.png": {
-      "sha256": "605f03ef7e892d7283cb3a4f1d20dba97db2ca3113fe13d03f4600608896677f",
-      "size": 122772,
+      "sha256": "bc2053d32eb6b95e69c486111494dda9b62cd5d03bd394b1542cdb9fad52d1f8",
+      "size": 104390,
       "kind": "app"
     },
     "web/app.ico": {
-      "sha256": "34c9cec038a370f8f012ede686616721ff6a6a414a189fdae113964e2483ee66",
-      "size": 178195,
+      "sha256": "7a9f183f356b2fd2bf426ba07711d39ccd1acdfa2231904f25d55d757f9dd6a1",
+      "size": 158480,
       "kind": "app"
     },
     "app.py": {
